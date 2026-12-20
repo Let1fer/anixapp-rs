@@ -65,7 +65,17 @@ jobs:
             targets: wasm32-unknown-unknown
     runs-on: ${{ matrix.os }}
     steps:
-      - uses: actions/checkout@v4
+      # actions/checkout не умеет SHA-256 (репозиторий на GitHub создан так):
+      # он заводит SHA-1-репозиторий и не находит коммит. Поэтому руками.
+      - name: Checkout (SHA-256)
+        shell: bash
+        env:
+          TOKEN: ${{ github.token }}
+        run: |
+          git init -q --object-format=sha256 .
+          git remote add origin "https://x-access-token:${TOKEN}@github.com/${{ github.repository }}.git"
+          git fetch -q --depth=1 origin "${{ github.ref }}"
+          git checkout -q FETCH_HEAD
       - uses: dtolnay/rust-toolchain@stable
         with:
           targets: ${{ matrix.targets }}
@@ -105,7 +115,17 @@ jobs:
     env:
       NDK_VERSION: 26.3.11579264
     steps:
-      - uses: actions/checkout@v4
+      # actions/checkout не умеет SHA-256 (репозиторий на GitHub создан так):
+      # он заводит SHA-1-репозиторий и не находит коммит. Поэтому руками.
+      - name: Checkout (SHA-256)
+        shell: bash
+        env:
+          TOKEN: ${{ github.token }}
+        run: |
+          git init -q --object-format=sha256 .
+          git remote add origin "https://x-access-token:${TOKEN}@github.com/${{ github.repository }}.git"
+          git fetch -q --depth=1 origin "${{ github.ref }}"
+          git checkout -q FETCH_HEAD
       - uses: dtolnay/rust-toolchain@stable
         with:
           targets: aarch64-linux-android,wasm32-unknown-unknown

@@ -17,7 +17,17 @@ jobs:
     # macOS: ядру Tauri здесь не нужны системные библиотеки, как на Linux.
     runs-on: macos-latest
     steps:
-      - uses: actions/checkout@v4
+      # actions/checkout не умеет SHA-256 (репозиторий на GitHub создан так):
+      # он заводит SHA-1-репозиторий и не находит коммит. Поэтому руками.
+      - name: Checkout (SHA-256)
+        shell: bash
+        env:
+          TOKEN: ${{ github.token }}
+        run: |
+          git init -q --object-format=sha256 .
+          git remote add origin "https://x-access-token:${TOKEN}@github.com/${{ github.repository }}.git"
+          git fetch -q --depth=1 origin "${{ github.ref }}"
+          git checkout -q FETCH_HEAD
       - uses: dtolnay/rust-toolchain@stable
         with:
           targets: wasm32-unknown-unknown
