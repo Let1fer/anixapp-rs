@@ -138,6 +138,9 @@ jobs:
         with:
           distribution: temurin
           java-version: 21
+      # Кэш зависимостей Gradle: без него каждый релиз качает Kotlin и AGP
+      # с Maven Central заново, а тот отвечает сборщикам GitHub 429.
+      - uses: gradle/actions/setup-gradle@v4
       - uses: pnpm/action-setup@v4
         with:
           version: 10
@@ -164,7 +167,12 @@ jobs:
           ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
         run: |
           pnpm --dir harness install --frozen-lockfile
-          cargo tauri android build --target aarch64 --apk true
+          # Maven Central временами отвечает 429 — повторить с паузой.
+          for attempt in 1 2 3; do
+            cargo tauri android build --target aarch64 --apk true && exit 0
+            echo "попытка $attempt не удалась, жду"; sleep $((attempt * 60))
+          done
+          exit 1
       - name: Проверка подписи и загрузка
         env:
           GH_TOKEN: ${{ github.token }}
