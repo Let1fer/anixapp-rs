@@ -268,7 +268,7 @@ pub async fn resolve(http: &reqwest::Client, embed: &str) -> Result<Playable, Re
             url: ftor.to_string(),
         });
     }
-    variants.sort_by(|a, b| b.quality.cmp(&a.quality));
+    variants.sort_by_key(|a| std::cmp::Reverse(a.quality));
     Ok(Playable { variants, skip })
 }
 

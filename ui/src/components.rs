@@ -2048,7 +2048,13 @@ where
                 layout.heights.resize(blocks, 0.0);
             }
             layout.heights.truncate(blocks);
-            for block in start..blocks {
+            for (block, slot) in layout
+                .heights
+                .iter_mut()
+                .enumerate()
+                .take(blocks)
+                .skip(start)
+            {
                 let at = (block - start) * size;
                 let Some(&(top, _)) = tops.get(at) else {
                     break;
@@ -2067,7 +2073,7 @@ where
                     }
                 };
                 if height > 0.0 {
-                    layout.heights[block] = height;
+                    *slot = height;
                 }
             }
         });

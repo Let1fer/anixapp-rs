@@ -234,7 +234,7 @@ impl Demuxer {
         let Some(body) = section.get(8..section.len().saturating_sub(4)) else {
             return;
         };
-        for entry in body.chunks_exact(4) {
+        for entry in body.as_chunks::<4>().0 {
             let program = (u16::from(entry[0]) << 8) | u16::from(entry[1]);
             let pid = (u16::from(entry[2] & 0x1F) << 8) | u16::from(entry[3]);
             // Программа 0 — это NIT, не PMT.

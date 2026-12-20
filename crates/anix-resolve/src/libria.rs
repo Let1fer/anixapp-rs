@@ -53,7 +53,7 @@ fn parse_file_field(raw: &str) -> Vec<Variant> {
         variants.push(Variant { quality: 720, url });
     }
 
-    variants.sort_by(|a, b| b.quality.cmp(&a.quality));
+    variants.sort_by_key(|a| std::cmp::Reverse(a.quality));
     variants.dedup_by(|a, b| a.quality == b.quality);
     variants
 }

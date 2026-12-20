@@ -340,7 +340,7 @@ impl Store {
             .iter()
             .filter(|(_, progress)| progress.is_resumable())
             .collect();
-        entries.sort_by(|a, b| b.1.updated_at.cmp(&a.1.updated_at));
+        entries.sort_by_key(|entry| std::cmp::Reverse(entry.1.updated_at));
 
         let mut seen = std::collections::BTreeSet::new();
         entries

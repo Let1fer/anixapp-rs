@@ -58,7 +58,7 @@ async fn media_playlist(client: &reqwest::Client, url: &Url) -> Option<(Url, Str
 /// PTS первого PES в начале TS-сегмента, в секундах. Только чтобы сравнить
 /// качества между собой — точность до кадра не нужна.
 fn first_pts(ts: &[u8]) -> Option<f64> {
-    for packet in ts.chunks_exact(188) {
+    for packet in ts.as_chunks::<188>().0 {
         if packet[0] != 0x47 || packet[1] & 0x40 == 0 {
             continue;
         }
