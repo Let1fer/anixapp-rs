@@ -1,0 +1,14 @@
+{
+  "name": "anixapp-harness",
+  "private": true,
+  "type": "module",
+  "description": "Самопроверка приложения: работает через DOM и мост, не зависит от фронта",
+  "scripts": {
+    "build": "esbuild src/index.ts --bundle --format=esm --target=safari17 --outfile=../ui/public/probe.js",
+    "check": "tsc --noEmit && tsc --noEmit --allowJs --checkJs --target es2022 --module es2022 --moduleResolution bundler --lib es2022,dom --skipLibCheck ../ui/src/player/engine.js"
+  },
+  "devDependencies": {
+    "esbuild": "^0.25.0",
+    "typescript": "^5.9.0"
+  }
+}

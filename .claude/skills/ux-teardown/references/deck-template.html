@@ -1,0 +1,370 @@
+<!doctype html>
+<html lang="en">
+<!-- ═══════════════════════════════════════════════════════════════════
+     UX-TEARDOWN DECK — unbranded starter.  Spec: references/deliverable-deck.md
+     Ships with the ux-teardown skill. No client's or employer's brand in it: the
+     tokens below are a neutral sand/black/amber set — replace them with your own.
+
+     HOW TO START   clone this file → edit (1) <title> (2) the cover (3) the ACTS
+                    array in the script (4) content pages.
+
+     FOUR RULES the spec calls non-negotiable:
+       1  floating TOC (#toc + #tocpill + #prog), driven by ACTS
+       2  content runs full-bleed; the TOC OVERLAYS it — no reserved right gutter
+       3  captures open on click (.shotframe → lightbox), annotations included
+       4  every numbered finding carries a capture; when you don't have one, ship a
+          NAMED empty slot (.shotmiss) — never a mock-up passed off as a screenshot
+     Every page is a full-viewport <section class="pg"> inside #deck.
+     ═══════════════════════════════════════════════════════════════════ -->
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title><!-- EDIT: report title --></title>
+<style>
+:root{--black:#191919;--sand:#F9F7F3;--amber:#FFA600;--grey:#8A857C;--line:rgba(25,25,25,.14);--linefaint:rgba(25,25,25,.08);
+--display:"Century Gothic","Jost",sans-serif;--body:"Calibri","Hanken Grotesk",sans-serif;}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:auto;}
+body{background:var(--sand);color:var(--black);font-family:var(--body);}
+#deck{height:100dvh;overflow-y:scroll;scroll-snap-type:y mandatory;}
+section.pg{min-height:100dvh;scroll-snap-align:start;position:relative;display:flex;flex-direction:column;justify-content:center;padding:94px clamp(28px,7vw,110px) 88px clamp(28px,7vw,110px);}
+section.dark{background:var(--black);color:var(--sand);}
+section.dark .lede{color:rgba(249,247,243,.72);}
+section.dark .foot{color:rgba(249,247,243,.4);border-color:rgba(249,247,243,.14);}
+.eyebrow{font-family:var(--display);font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--amber);font-weight:600;margin-bottom:18px;}
+h1{font-family:var(--display);font-weight:700;font-size:clamp(27px,3.6vw,46px);line-height:1.12;letter-spacing:-.01em;max-width:20ch;margin-bottom:18px;}
+h1 .am{color:var(--amber);}
+.lede{font-size:clamp(14px,1.35vw,17px);line-height:1.55;color:#5b5750;max-width:64ch;margin-bottom:26px;}
+.lede b,.lede strong{color:inherit;}
+.grid{display:grid;gap:14px;}
+.g2{grid-template-columns:repeat(auto-fit,minmax(280px,1fr));}
+.g3{grid-template-columns:repeat(auto-fit,minmax(230px,1fr));}
+.card{border:1px solid var(--line);border-radius:10px;padding:18px 20px;background:rgba(255,255,255,.5);}
+section.dark .card{background:rgba(249,247,243,.045);border-color:rgba(249,247,243,.14);}
+.card h3{font-family:var(--display);font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--amber);margin-bottom:10px;font-weight:600;}
+.card p,.card li{font-size:13.5px;line-height:1.5;color:#6a6864;}
+section.dark .card p,section.dark .card li{color:rgba(249,247,243,.66);}
+.card b,.card strong{color:var(--black);font-weight:600;}
+section.dark .card b,section.dark .card strong{color:var(--sand);}
+.card ul{list-style:none;}
+.card li{padding-left:14px;position:relative;margin-bottom:7px;}
+.card li:before{content:"—";position:absolute;left:0;color:var(--amber);}
+table.tb{border-collapse:collapse;width:100%;font-size:13px;line-height:1.45;}
+.tb th{font-family:var(--display);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--grey);text-align:left;padding:7px 12px;border-bottom:1.5px solid var(--line);font-weight:600;}
+.tb td{padding:7px 12px;border-bottom:1px solid var(--linefaint);color:#6a6864;vertical-align:top;}
+.tb td b{color:var(--black);font-weight:600;}
+section.dark .tb td{color:rgba(249,247,243,.66);border-color:rgba(249,247,243,.1);}
+section.dark .tb td b{color:var(--sand);}
+section.dark .tb th{border-color:rgba(249,247,243,.2);}
+.tag{display:inline-block;font-size:11px;line-height:1;padding:4px 8px;border-radius:20px;border:1px solid var(--line);color:var(--grey);margin-right:6px;white-space:nowrap;}
+.tier{font-size:11px;color:var(--grey);}
+.foot{position:absolute;left:clamp(28px,7vw,110px);right:clamp(28px,7vw,110px);bottom:26px;display:flex;justify-content:space-between;gap:16px;font-family:var(--display);font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:#a49e93;border-top:1px solid var(--line);padding-top:12px;}
+.foot .agency{color:var(--grey);}
+.kicker{border-left:3px solid var(--amber);padding:10px 16px;background:rgba(255,166,0,.07);font-size:13.5px;line-height:1.5;color:#4c4842;max-width:70ch;border-radius:0 8px 8px 0;margin-top:20px;}
+section.dark .kicker{color:rgba(249,247,243,.8);background:rgba(255,166,0,.1);}
+.kicker b{color:var(--black);}section.dark .kicker b{color:var(--sand);}
+/* ═══ SCROLL PROGRESS ═══ */
+#prog{position:fixed;left:0;top:57px;height:3px;width:0;background:var(--amber);z-index:96;transition:width .12s linear;pointer-events:none;}
+/* ═══ SUITE TOP BAR ═══ */
+#topbar{position:fixed;top:0;left:0;right:0;height:58px;z-index:95;display:flex;align-items:stretch;gap:22px;padding:0 24px 0 30px;
+font-family:"Century Gothic","Jost",sans-serif;border-bottom:1px solid var(--line);background:var(--sand);
+overflow-x:auto;overflow-y:hidden;scrollbar-width:none;}
+#topbar::-webkit-scrollbar{display:none;}
+#topbar > *{flex:none;}
+#topbar .klogo{height:47px;width:auto;display:block;align-self:center;margin-right:8px;flex:none;}
+#topbar a.file{display:flex;align-items:center;font-size:12.5px;font-weight:600;text-decoration:none;color:var(--grey);
+  border-bottom:2px solid transparent;margin-bottom:-1px;transition:color .15s;}
+#topbar a.file:hover{color:var(--amber);}
+#topbar a.file.cur{color:var(--amber);border-bottom-color:var(--amber);}
+#topbar .lang{margin-left:auto;display:flex;align-items:center;gap:6px;}
+#topbar .lang button{font-family:var(--display);font-size:11px;font-weight:600;letter-spacing:.06em;padding:4px 13px;
+  cursor:pointer;background:transparent;border:1px solid var(--line);border-radius:20px;color:var(--grey);transition:.15s;}
+#topbar .lang button:hover{color:var(--amber);border-color:rgba(255,166,0,.5);}
+#topbar .lang button.on{color:var(--amber);border-color:var(--amber);}
+
+/* ═══ FLOATING TOC CARD ═══ */
+#toc{position:fixed;right:24px;top:76px;width:216px;max-height:calc(100dvh - 92px);overflow-y:auto;z-index:88;border-radius:10px;padding:12px 14px;
+background:var(--sand);border:1px solid rgba(25,25,25,.22);transition:background .25s,border-color .25s;font-family:var(--display);
+box-shadow:0 6px 26px rgba(25,25,25,.13);backdrop-filter:blur(7px);
+scrollbar-width:thin;scrollbar-color:rgba(25,25,25,.2) transparent;}
+#toc.dk{background:var(--black);border-color:rgba(249,247,243,.28);scrollbar-color:rgba(249,247,243,.2) transparent;}
+#toc::-webkit-scrollbar{width:4px;}#toc::-webkit-scrollbar-thumb{background:rgba(138,133,124,.4);border-radius:2px;}
+#toc .hd{display:flex;align-items:center;margin-bottom:8px;}
+#toc .hd span{font-size:9px;letter-spacing:.16em;color:#a49e93;font-weight:600;}
+#toc.dk .hd span{color:#6b675f;}
+#toc .hd button{margin-left:auto;background:none;border:none;color:#a49e93;font-size:14px;cursor:pointer;line-height:1;padding:0 3px;}
+#toc .hd button:hover{color:var(--amber);}
+#toc ul{list-style:none;}
+#toc li{font-size:12px;line-height:1.45;padding:3.5px 0;color:var(--grey);cursor:pointer;transition:color .15s;}
+#toc li:hover{color:var(--amber);}
+#toc li.act{font-weight:600;}
+#toc li.act.on{color:var(--amber);}
+#toc li.sub{padding-left:17px;font-size:11.5px;font-weight:400;color:#a8a299;display:none;}
+#toc.dk li.sub{color:#78746b;}
+#toc li.sub.show{display:block;}
+#toc li.sub.on{color:var(--black);font-weight:600;}
+#toc.dk li.sub.on{color:var(--sand);}
+#toc li.sub.on::before{content:"● ";color:var(--amber);font-size:9px;}
+#tocpill{position:fixed;right:24px;top:76px;z-index:88;display:none;align-items:center;gap:9px;border-radius:20px;padding:8px 15px;
+font-family:var(--display);font-size:12px;cursor:pointer;background:var(--sand);border:1px solid rgba(25,25,25,.25);color:var(--grey);
+box-shadow:0 4px 18px rgba(25,25,25,.12);}
+#tocpill.dk{background:var(--black);border-color:rgba(249,247,243,.3);}
+#tocpill b{color:var(--amber);font-weight:600;}
+body.tocoff #toc{display:none;}
+body.tocoff #tocpill{display:flex;}
+/* nothing to re-flow when the rail collapses — the content was never inset for it */
+.stack{display:flex;flex-direction:column;gap:0;max-width:560px;font-size:13.5px;}
+.stack .lay{padding:12px 18px;border:1px solid var(--line);display:flex;justify-content:space-between;gap:14px;align-items:baseline;}
+.stack .lay:first-child{border-radius:10px 10px 0 0;}
+.stack .lay:last-child{border-radius:0 0 10px 10px;border-top:none;}
+.stack .lay+.lay{border-top:none;}
+.stack .lay b{font-family:var(--display);font-size:12.5px;letter-spacing:.06em;text-transform:uppercase;}
+.stack .lay span{color:var(--grey);font-size:12.5px;text-align:right;}
+.stack .base{background:var(--black);color:var(--sand);border-color:var(--black);}
+.stack .base span{color:rgba(249,247,243,.6);}
+.flywheel{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-family:var(--display);font-size:12.5px;letter-spacing:.04em;margin:18px 0 6px;}
+.flywheel .node{border:1.5px solid var(--amber);border-radius:24px;padding:9px 16px;font-weight:600;}
+.flywheel .arr{color:var(--amber);font-size:16px;}
+.testcard{border:1.5px solid var(--amber);border-radius:12px;max-width:640px;overflow:hidden;margin-top:6px;}
+.testcard .row{display:grid;grid-template-columns:150px 1fr;border-top:1px solid var(--linefaint);}
+.testcard .row:first-child{border-top:none;}
+.testcard .k{font-family:var(--display);font-size:11px;letter-spacing:.1em;text-transform:uppercase;padding:12px 14px;color:var(--amber);font-weight:600;background:rgba(255,166,0,.06);}
+.testcard .v{padding:12px 16px;font-size:13.5px;line-height:1.5;color:#4c4842;}
+section.dark .testcard .v{color:rgba(249,247,243,.78);}
+/* ═══ COVER ═══ */
+#cover .foot{border-top:none;padding-top:0;align-items:flex-end;}
+#cover .foot .sec{font-family:var(--display);font-size:clamp(10px,.85vw,12px);letter-spacing:.24em;text-transform:uppercase;color:var(--grey);}
+#cover .foot .klogo{height:clamp(30px,3.2vw,46px);width:auto;display:block;margin:0;align-self:auto;}
+
+#cover{justify-content:flex-start;padding-top:clamp(88px,21vh,190px)}  /* covers share one vertical rhythm across every deck — the meta line lands     at the same offset whatever the cover's content height */
+#cover .meta{font-family:var(--display);font-size:clamp(11px,1.1vw,14px);letter-spacing:.2em;text-transform:uppercase;color:#8a8378;}
+#cover .rule{width:64px;height:4px;background:var(--amber);border-radius:3px;margin:clamp(16px,2.6vh,30px) 0;}
+#cover h1{font-size:clamp(34px,5.2vw,68px);line-height:1.06;max-width:16ch;margin-bottom:0;}
+#cover .coversub{font-size:clamp(15px,1.5vw,21px);color:#D9D3C8;margin-top:clamp(14px,2.2vh,26px);max-width:52ch;line-height:1.42;}
+#cover .coversub b{color:var(--sand);font-weight:600;}
+#cover .cmeta{margin-top:clamp(26px,4.4vh,50px);display:flex;gap:26px;flex-wrap:wrap;font-family:var(--display);
+  font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#7d786e;}
+#cover .cmeta b{color:#C9C4BB;font-weight:600;}
+/* ═══ SCR BLOCK (verdict) ═══ */
+.scr{display:flex;flex-direction:column;gap:11px;max-width:72ch;margin:2px 0 26px;}
+.scr .r{display:grid;grid-template-columns:120px 1fr;gap:18px;align-items:baseline;}
+.scr .k{font-family:var(--display);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--amber);font-weight:600;}
+.scr .v{font-size:clamp(14px,1.3vw,16px);line-height:1.6;color:#5b5750;}
+section.dark .scr .v{color:rgba(249,247,243,.75);}
+.scr .v b{color:var(--black);font-weight:600;}
+section.dark .scr .v b{color:var(--sand);}
+@media (max-width:640px){.scr .r{grid-template-columns:1fr;gap:3px;}}
+/* ═══ CONTENTS PAGE ═══ */
+.acts{display:flex;flex-direction:column;max-width:760px;margin-top:4px;}
+.acts a{display:grid;grid-template-columns:34px 1fr auto;gap:16px;align-items:baseline;padding:9px 8px 9px 2px;
+  border-top:1px solid var(--line);text-decoration:none;color:inherit;transition:background .15s;}
+.acts a:last-child{border-bottom:1px solid var(--line);}
+.acts a:hover{background:rgba(255,166,0,.07);}
+section.dark .acts a{border-color:rgba(249,247,243,.14);}
+section.dark .acts a:hover{background:rgba(255,166,0,.09);}
+.acts .num{font-family:var(--display);font-size:16px;font-weight:700;color:var(--amber);line-height:1.25;}
+.acts .ttl{font-family:var(--display);font-size:16px;font-weight:600;display:block;line-height:1.3;}
+.acts .cnt{font-family:var(--display);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--grey);white-space:nowrap;}
+@media (max-width:640px){.acts a{grid-template-columns:26px 1fr;gap:11px;} .acts .cnt{display:none;}}
+.idx{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:22px;max-width:900px;}
+.idx a{text-decoration:none;border:1px solid var(--line);border-radius:8px;padding:10px 13px;color:inherit;transition:.15s;}
+.idx a:hover{border-color:var(--amber);}
+.idx .n{font-family:var(--display);font-size:10px;letter-spacing:.16em;color:var(--amber);text-transform:uppercase;display:block;margin-bottom:4px;font-weight:600;}
+.idx .t{font-size:12.5px;line-height:1.35;color:#5b5750;}
+section.dark .idx .t{color:rgba(249,247,243,.7);}
+.reveal{opacity:0;transform:translateY(14px);transition:opacity .5s ease,transform .5s ease;}
+.reveal.in{opacity:1;transform:none;}
+@media (max-width:1080px){#toc{display:none;} #tocpill{display:flex;}
+  body.tocopen #toc{display:block;} body.tocopen #tocpill{display:none;}}
+@media (max-width:760px){.foot{font-size:8.5px;letter-spacing:.1em;bottom:20px;} .testcard .row{grid-template-columns:1fr;} .testcard .k{padding-bottom:2px;}
+}
+
+/* ═══ CAPTURES, CALLOUTS, LIGHTBOX  (rules 3 and 4) ═══════════════════════════
+   .mkw establishes a percentage coordinate space over the image; every .mk box is
+   positioned in % so it scales with the capture and stays right in the lightbox.
+   CONVENTION: a solid digit means this capture carries a box for that finding; a
+   hollow digit (.mk.nb) means it does not. Never draw a box that isn't really there. */
+.shotframe{cursor:zoom-in;position:relative;max-width:var(--capw,100%);}
+.shotframe:focus-visible{outline:2px solid var(--amber);outline-offset:3px;}
+.mkw{position:relative;display:block;}
+.mkw img{display:block;width:100%;height:auto;border-radius:6px;border:1px solid var(--line);}
+.mk{position:absolute;border:2px solid var(--amber);border-radius:4px;
+    box-shadow:0 0 0 2px rgba(255,166,0,.16);pointer-events:none;}
+.mk i{position:absolute;top:-9px;left:-9px;width:18px;height:18px;border-radius:50%;
+  background:var(--amber);color:#191919;font-family:var(--display);font-weight:700;
+  font-size:11px;font-style:normal;display:flex;align-items:center;justify-content:center;}
+.mk.nb{border-style:dashed;}
+.mk.nb i{background:transparent;border:2px solid var(--amber);color:var(--amber);}
+.zoomhint{position:absolute;right:8px;bottom:8px;font-family:var(--display);font-size:9px;
+  letter-spacing:.14em;text-transform:uppercase;color:#fff;background:rgba(25,25,25,.62);
+  border-radius:12px;padding:3px 9px;opacity:0;transition:opacity .15s;}
+.shotframe:hover .zoomhint{opacity:1;}
+.shotcap{font-size:clamp(10px,.84vw,12.2px);line-height:1.45;color:var(--grey);margin-top:6px;
+  max-width:var(--capw,100%);}
+.shotcap b{color:var(--black);}
+/* A capture you do not have yet. Name it — never let a finding ship evidence-free and
+   never substitute a drawing for a screenshot. */
+.shotmiss{border:1px dashed var(--line);border-radius:6px;background:rgba(25,25,25,.02);
+  display:flex;flex-direction:column;gap:6px;justify-content:center;align-items:center;
+  text-align:center;padding:9% 8%;}
+.shotmiss .mk-id{font-family:var(--display);font-size:11px;letter-spacing:.1em;color:var(--amber);}
+.shotmiss .mk-what{font-size:clamp(10px,.84vw,12px);line-height:1.45;color:var(--grey);max-width:44ch;}
+#lb{position:fixed;inset:0;z-index:120;display:none;background:rgba(25,25,25,.88);
+  align-items:center;justify-content:center;padding:28px;cursor:zoom-out;}
+#lb.on{display:flex;}
+#lb .box{max-width:100%;}
+#lb .lbcap{color:#D9D3C8;font-size:12.5px;line-height:1.5;margin-top:12px;max-width:92ch;}
+#lb .lbcap b{color:#fff;}
+
+/* ═══ FIX-AS-DESIGN STRIPS  (references/fix-as-design.md) ════════════════════
+   Every finding at severity >= 2 gets a second page that DRAWS the change: a NOW |
+   PROPOSED strip as inline SVG. Red = what you measured today, amber = the one change,
+   green = what it buys. Nothing else gets a colour. */
+.fixwrap{display:flex;flex-direction:column;gap:clamp(7px,1vh,13px);margin-top:clamp(6px,1.1vh,13px);}
+/* The strip sits under the headline like any other page content. Do NOT centre it with auto
+   margins — a fixed-aspect strip then floats with a slab of nothing above it. Slack goes below. */
+.fixviz{background:#fff;border:1px solid var(--line);border-radius:8px;
+  padding:clamp(7px,.9vw,12px) clamp(9px,1.1vw,15px);}
+.fixviz svg{display:block;width:100%;height:auto;}
+.fixviz .fvcap{font-size:clamp(10px,.84vw,12.2px);color:var(--grey);line-height:1.45;margin-top:7px;}
+.fixviz .fvcap b{color:var(--black);} .fixviz .fvcap i{color:#A8A296;}
+.fixkey{display:flex;gap:16px;flex-wrap:wrap;align-items:center;
+  font-size:clamp(9.5px,.78vw,11.5px);color:var(--grey);}
+.fixkey span{display:flex;gap:6px;align-items:center;}
+.fixkey i{width:9px;height:9px;border-radius:2px;display:block;flex:none;}
+</style>
+</head>
+<body>
+
+<nav id="topbar">
+  <span class="wordmark"><!-- EDIT: your studio name, or an <img> of your own mark --></span>
+  <a class="file cur"><!-- EDIT: report title --></a>
+</nav>
+<div id="prog"></div>
+
+<aside id="toc"><div class="hd"><span>Contents</span><button id="tocClose" title="collapse">&lsaquo;</button></div><ul id="toclist"></ul></aside>
+<div id="tocpill"><span id="pillNum"></span><b id="pillTxt">Cover</b></div>
+
+<div id="lb"><div><div class="box" id="lbbox"></div><div class="lbcap" id="lbcap"></div></div></div>
+
+<main id="deck">
+
+  <!-- ═══ COVER (keep dark; keep all five pieces) ═══ -->
+  <section class="pg dark" id="cover">
+    <div class="reveal">
+      <div class="meta"><!-- EDIT: your studio --> <span style="color:var(--amber)">&middot;</span> <!-- EDIT: one-line scope --> <span style="color:var(--amber)">&middot;</span> YYYY-MM</div>
+      <div class="rule"></div>
+      <h1><!-- EDIT: title, wrap the key word in --> <span class="am">amber</span>.</h1>
+      <p class="coversub"><!-- EDIT: one-sentence subtitle. State the evidence tiers: --> Every load-bearing claim is sourced and tiered &mdash; <b>&#9989; sourced &middot; &#128993; synthesis &middot; &#9197; unverified</b>, never silently promoted.</p>
+      <div class="cmeta">
+        <span>Scope <b><!-- EDIT --></b></span>
+        <span>Method <b><!-- EDIT --></b></span>
+        <span>Material <b><!-- EDIT --></b></span>
+        <span>Author <b><!-- EDIT --></b></span>
+      </div>
+    </div>
+    <div class="foot"><span class="sec">Cover</span><span class="wordmark"><!-- EDIT: your studio name, or an <img> of your own mark --></span></div>
+  </section>
+
+  <!-- ═══ CONTENT PAGE — copy this block per page. Add `dark` to <section> for a dark page ═══ -->
+  <section class="pg" id="p1">
+    <div class="reveal">
+      <div class="eyebrow">01 <span style="color:var(--amber)">&middot;</span> <!-- EDIT: section name --></div>
+      <h1>Page title, key word in <span class="am">amber</span>.</h1>
+      <p class="lede">One-paragraph lede &mdash; the argument of this page in one breath. Max ~64 characters wide.</p>
+
+      <!-- component: two/three-column cards -->
+      <div class="grid g3">
+        <div class="card"><h3>Card title</h3><p>Body. Use <b>bold</b> for the load-bearing words.</p></div>
+        <div class="card"><h3>Card title</h3><ul><li>bullet</li><li>bullet</li></ul></div>
+        <div class="card"><h3>Card title</h3><p>Attach an evidence tier where it matters <b>&#9989;</b>.</p></div>
+      </div>
+
+
+      <!-- component: a capture with numbered callouts. Click opens it full size.
+           --capw is the width at which this capture renders ~300px tall: read the PNG's
+           real pixels at build time and set it, or every page jumps in height. -->
+      <div class="shotframe" style="--capw:552px" role="button" tabindex="0" aria-label="Enlarge this capture">
+        <div class="mkw">
+          <img src="" alt="EDIT: what this screen is">
+          <span class="mk" style="top:20.7%;left:48.1%;width:48.1%;height:5.9%"><i>1</i></span>
+        </div><span class="zoomhint">Click to enlarge</span>
+      </div>
+      <div class="shotcap" style="--capw:552px"><b>What the capture shows</b> &mdash; state it as an
+        observation, not a conclusion, and name the measurement the finding rests on.</div>
+
+      <!-- component: a capture you do not have yet -->
+      <div class="shotframe" style="--capw:552px"><div class="mkw"><div class="shotmiss">
+        <span class="mk-id">07-name.png</span>
+        <span class="mk-what">Wanted: exactly which screen, in which state, and who can capture it.</span>
+      </div></div></div>
+      <!-- component: a load-bearing note -->
+      <div class="kicker"><b>One sharp line</b> the reader should leave with.</div>
+
+      <!-- other components available (see spec §3): table.tb · .stack · .flywheel · .testcard · .scr · .tag · .pdet -->
+    </div>
+    <div class="foot"><span class="agency"><!-- EDIT: your studio --></span><span class="sec">01 <span style="color:inherit">&middot;</span> section</span></div>
+  </section>
+
+</main>
+
+<script>
+const deck=document.getElementById('deck'),toc=document.getElementById('toc'),pill=document.getElementById('tocpill');
+const pgs=[...document.querySelectorAll('section.pg')];
+const _hash=(location.hash||'').slice(1);
+const OPEN_AT=(_hash&&document.getElementById(_hash))?_hash:'cover';
+history.scrollRestoration='manual';
+/* EDIT: one entry per page. {n:number-or-'', t:label, ids:[section-id], subs:[...] optional} */
+const ACTS=[{n:'',t:'Cover',ids:['cover']},{n:'01',t:'Section',ids:['p1']}];
+const list=document.getElementById('toclist'),idMap={};
+ACTS.forEach((a,ai)=>{const li=document.createElement('li');li.className='act';li.dataset.act=ai;li.innerHTML=(a.n?a.n+'&ensp;':'')+a.t;li.onclick=()=>go(a.ids[0]);list.appendChild(li);idMap[a.ids[0]]={act:ai,sub:-1};});
+function go(id){const t=document.getElementById(id);if(t)deck.scrollTo({top:t.offsetTop,behavior:'smooth'});}
+const actEls=[...list.querySelectorAll('li.act')];
+function mark(id){const m=idMap[id];if(!m)return;const a=ACTS[m.act];actEls.forEach((e,i)=>e.classList.toggle('on',i===m.act));document.getElementById('pillNum').textContent=a.n||'';document.getElementById('pillTxt').textContent=a.t;}
+const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){e.target.querySelectorAll('.reveal').forEach(r=>r.classList.add('in'));const dk=e.target.classList.contains('dark');toc.classList.toggle('dk',dk);pill.classList.toggle('dk',dk);mark(e.target.id);}});},{root:deck,threshold:.5});
+pgs.forEach(s=>io.observe(s));
+const progEl=document.getElementById('prog');
+function drawProg(){const max=deck.scrollHeight-deck.clientHeight;progEl.style.width=(max>0?Math.min(100,deck.scrollTop/max*100):0)+'%';}
+deck.addEventListener('scroll',drawProg,{passive:true});drawProg();
+document.getElementById('tocClose').onclick=()=>{document.body.classList.add('tocoff');document.body.classList.remove('tocopen');};
+pill.onclick=()=>{document.body.classList.remove('tocoff');document.body.classList.add('tocopen');};
+/* Deep-link landing. Smooth scrolling makes scrollTop lag the assignment, so the
+   check below would never pass — turn it off for the assignment and put it back.
+   window.innerHeight>0 guards a collapsed preview pane, where every measure is fake. */
+function jump(){const t=document.getElementById(OPEN_AT);
+  if(!t||!window.innerHeight) return false;
+  const prev=deck.style.scrollBehavior; deck.style.scrollBehavior='auto';
+  deck.scrollTop=t.offsetTop; deck.style.scrollBehavior=prev;
+  mark(OPEN_AT); return Math.abs(deck.scrollTop-t.offsetTop)<4;}
+jump();requestAnimationFrame(jump);setTimeout(jump,150);setTimeout(jump,600);
+addEventListener('keydown',e=>{const cur=pgs.findIndex(s=>{const r=s.getBoundingClientRect();return r.top>=-60&&r.top<window.innerHeight/2;});const i=cur<0?0:cur;if(e.key==='ArrowDown'||e.key==='PageDown'){e.preventDefault();deck.scrollTo({top:pgs[Math.min(i+1,pgs.length-1)].offsetTop,behavior:'smooth'});}if(e.key==='ArrowUp'||e.key==='PageUp'){e.preventDefault();deck.scrollTo({top:pgs[Math.max(i-1,0)].offsetTop,behavior:'smooth'});}});
+
+/* ═══ LIGHTBOX (rule 3) ═════════════════════════════════════════════════════
+   GOTCHA 1  CSS max-width + max-height collapses the clone to 0x0. Compute the width
+             in JS from the source image's natural aspect ratio and write it.
+   GOTCHA 2  Clone the whole .mkw, not the <img> — the callouts are % -positioned
+             siblings and cloning only the image throws every annotation away. */
+const lb=document.getElementById('lb'),lbbox=document.getElementById('lbbox'),lbcap=document.getElementById('lbcap');
+function openShot(frame){
+  const mkw=frame.querySelector('.mkw'); if(!mkw) return;
+  const clone=mkw.cloneNode(true), src=mkw.querySelector('img');
+  const ar=(src&&src.naturalWidth&&src.naturalHeight)?src.naturalWidth/src.naturalHeight:2;
+  const w=Math.min(1500,innerWidth*0.94,(innerHeight-210)*ar);
+  clone.style.width=Math.max(280,Math.round(w))+'px';
+  lbbox.replaceChildren(clone);
+  const cap=frame.nextElementSibling;
+  lbcap.innerHTML=(cap&&cap.classList.contains('shotcap'))?cap.innerHTML:'';
+  lb.classList.add('on');
+}
+document.addEventListener('click',e=>{
+  if(e.target.closest('#lb')){lb.classList.remove('on');return;}
+  const f=e.target.closest('.shotframe'); if(f) openShot(f);
+});
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape') lb.classList.remove('on');
+  const f=document.activeElement&&document.activeElement.closest('.shotframe');
+  if(f&&(e.key==='Enter'||e.key===' ')){e.preventDefault();openShot(f);}
+});
+</script>
+</body>
+</html>

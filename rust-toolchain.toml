@@ -1,0 +1,5 @@
+[toolchain]
+# Минимальная версия задана через rust-version в Cargo.toml; здесь только stable,
+# чтобы не тянуть отдельный тулчейн.
+channel = "stable"
+components = ["clippy", "rustfmt"]

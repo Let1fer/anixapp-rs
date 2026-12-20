@@ -1,0 +1,35 @@
+/* Тон обложки на экране релиза — стенд сравнения. Общие стили — v11.css. */
+.tone h2 { margin: 44px 0 10px; font-size: 20px; font-weight: 500; color: #e6e0e9; }
+.tone p.lead { max-width: 1040px; }
+.tone a { color: #bfaaff; }
+.sws { display: grid; grid-template-columns: max-content 1fr; gap: 8px 14px; align-items: center; margin: 18px 0 10px; }
+.sws > span { font-size: 13px; color: #8f8a94; }
+.sw-row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.sw-row button, #off { font: 500 13px/1 Roboto, system-ui, sans-serif; color: #cac4cf; background: #1b1b1b; border: 1px solid #49454e; border-radius: 999px; height: 34px; padding: 0 14px; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; }
+.sw-row button b { font-weight: 500; color: #8f8a94; }
+.sw-row button.on { background: #4a4458; border-color: #4a4458; color: #e8def8; }
+.sw-row button.on b { color: #e8def8; }
+#off { margin-left: 18px; border-style: dashed; user-select: none; }
+#off.on { background: #e6e0e9; color: #121212; border-color: #e6e0e9; }
+.keys { font-size: 12.5px; color: #8f8a94; margin-left: 14px; }
+.keys kbd { font: 12px/1 ui-monospace, Menlo, monospace; color: #cac4cf; background: #222; border-radius: 5px; padding: 3px 6px; }
+#what { min-height: 44px; max-width: 1100px; margin: 0 0 12px; font-size: 14px; line-height: 22px; color: #cac4cf; }
+#what b { color: #e6e0e9; font-weight: 500; }
+#stand { width: 100%; max-width: 1440px; }
+#stand .dwrap { margin: 0; }
+.tg { display: grid; grid-template-columns: 132px repeat(4, max-content); gap: 10px 12px; align-items: center; }
+.tg .th { font-size: 13px; color: #8f8a94; }
+.tg .tn { font-size: 13.5px; line-height: 18px; color: #e6e0e9; display: grid; grid-template-columns: auto 1fr; gap: 0 8px; align-content: center; padding-right: 8px; }
+.tg .tn small { grid-column: 1 / -1; }
+.tg .tn b { color: #8f8a94; font-weight: 500; }
+.tg .tn small { flex-basis: 100%; color: #8f8a94; font-size: 12px; }
+.tg a { display: block; }
+.tg .dwrap { margin: 0; border-radius: 6px; }
+.tone details { max-width: 1152px; margin: 14px 0; border: 1px solid #333; border-radius: 12px; padding: 0 16px; }
+.tone details summary { cursor: pointer; padding: 14px 0; font-size: 15px; font-weight: 500; color: #e6e0e9; }
+.tone details ul { margin: 0 0 14px; padding-left: 20px; color: #cac4cf; font-size: 14px; line-height: 22px; }
+.tone details li { margin-bottom: 6px; }
+.tone details .res4 h5 { display: none; }
+.tone details b { color: #e6e0e9; font-weight: 500; }
+.verdict { max-width: 1040px; font-size: 15px; line-height: 24px; color: #cac4cf; border-left: 3px solid #4a4458; padding: 2px 0 2px 16px; }
+.verdict b { color: #e6e0e9; font-weight: 500; }

@@ -1,0 +1,47 @@
+# Источники-референсы (ADR-007) — в репозиторий не попадают
+/anixapi/
+/anixapp/
+/*.apk
+
+# Rust
+/target/
+**/*.rs.bk
+
+# Tauri. `gen/` производный — кроме `gen/android`: там наши правки (ADR-015).
+/src-tauri/target/
+/src-tauri/gen/*
+!/src-tauri/gen/android/
+
+# Побочный вывод ts-rs: при `cargo test --all-features` без TS_RS_EXPORT_DIR
+# типы падают в каталог по умолчанию. Настоящие лежат в ui/src/generated.
+/crates/*/bindings/
+
+# Фронт
+node_modules/
+/ui/dist/
+/ui/public/probe.js
+/ui/.vite/
+
+# Секреты
+.env
+.env.local
+*.generated.js
+
+# macOS
+.DS_Store
+
+# Проект Android под версионным контролем: в него вносятся правки, которых
+# генератор не делает (сетевая политика, intent-filter). Машинное и
+# собранное исключает собственный `.gitignore` внутри него; здесь — то,
+# что он не перечисляет.
+/src-tauri/gen/android/app/src/main/jniLibs/
+
+# Worktree агентов Claude Code — сборочные копии, в репозиторий не входят
+/.claude/worktrees/
+
+# Сборки спайков: артефакты, не исходники
+/spikes/*/target/
+__pycache__/
+
+# Кассета самопроверки (ADR-016): заполняется первым прогоном
+/harness/cassette/

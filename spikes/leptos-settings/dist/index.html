@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <title>Настройки — спайк Leptos</title>
+    <link rel="stylesheet" href="/style-26eaa5c9e754ef86.css" integrity="sha384-X17ZlbjT2OUpFvZIWOHMb0MvRzYVj+PWRzmbAk7yt7v9UgiXWKTzO+lp/6z8MTkQ"/>
+    <!-- trunk копирует в сборку только объявленные ресурсы. -->
+    
+    <script>
+      // Отметка до загрузки WASM: от неё считаем время старта.
+      window.__spikeStart = performance.now();
+    </script>
+  <link rel="modulepreload" href="/leptos-settings-spike-fa7b34406942255a.js" crossorigin="anonymous" integrity="sha384-c8WO9HHeOsHqFJgUunMb+oxMKK9i8BIc7Z4gnLXwERJSAJGmQHSX+IJZ45JPuiaO"><link rel="preload" href="/leptos-settings-spike-fa7b34406942255a_bg.wasm" crossorigin="anonymous" integrity="sha384-FDmNkN2//EDjA4qk1jRMxYKX+Lhjsn5OPHmJoZ0/4NKtEeTaZFOfp1z48Bqv4xSx" as="fetch" type="application/wasm"></head>
+  <body>
+    <!-- Проверка совместимости с самопроверкой: обычный JS-модуль ищет в DOM
+         те же зацепки, что и diagnose.ts, и сообщает результат в лог процесса
+         через тот же мост. Ему всё равно, кто отрисовал разметку. -->
+    <script type="module" src="/probe.js"></script>
+  
+<script type="module">
+import init, * as bindings from '/leptos-settings-spike-fa7b34406942255a.js';
+const wasm = await init({ module_or_path: '/leptos-settings-spike-fa7b34406942255a_bg.wasm' });
+
+
+window.wasmBindings = bindings;
+
+
+dispatchEvent(new CustomEvent("TrunkApplicationStarted", {detail: {wasm}}));
+
+</script></body>
+</html>

@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>AnixApp</title>
+    <link data-trunk rel="css" href="styles/app.css" />
+    <link data-trunk rel="copy-file" href="public/probe.js" />
+    <link data-trunk rel="copy-dir" href="public/fonts" />
+    <!-- Вендорный hls.js (план плеера, этап 1). Страница его не грузит:
+         подключает тот, кому он нужен, — пока это ручной замер плеера. -->
+    <link data-trunk rel="copy-dir" href="public/vendor" />
+    <!-- Самопроверка: отдельная сборка из harness/. Она работает через DOM
+         и мост, поэтому переживает смену фронта. Подключается только при
+         `?smoke=1` в адресе: раньше она грузилась при каждом запуске и
+         спала, а это ~1 МБ скрипта на разбор рядом с компиляцией wasm
+         (`docs/ux/`, фаза 8). -->
+    <script>
+      if (new URLSearchParams(location.search).get('smoke') === '1') {
+        const probe = document.createElement('script');
+        probe.type = 'module';
+        probe.src = '/probe.js';
+        document.head.append(probe);
+      }
+    </script>
+  </head>
+  <body></body>
+</html>

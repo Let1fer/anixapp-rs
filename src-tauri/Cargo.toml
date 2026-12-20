@@ -1,0 +1,61 @@
+[package]
+name = "anixapp"
+description = "Кроссплатформенный клиент Anixart"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[lib]
+name = "anixapp_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2.5", features = [] }
+
+[dependencies]
+anix-api = { workspace = true }
+anix-config = { workspace = true }
+anix-download = { workspace = true }
+futures-util = "0.3.34"
+base64.workspace = true
+anix-proxy.workspace = true
+anix-resolve = { workspace = true }
+reqwest.workspace = true
+thiserror.workspace = true
+log = "0.4"
+serde.workspace = true
+serde_json.workspace = true
+# protocol-asset нужен, чтобы вебвью мог открыть скачанный файл с диска.
+tauri = { version = "2.9", features = ["tray-icon", "protocol-asset"] }
+tauri-plugin-log = "2"
+tokio.workspace = true
+url.workspace = true
+tauri-plugin-deep-link = "2.4.10"
+# Картинка кода для входа по QR (`src/qr_sign_in.rs`): чистый Rust, без
+# зависимостей и без C, лицензия MIT.
+qrcodegen = "1.8"
+
+# Свободное место на диске каталога загрузок (`src/disk.rs`): `statvfs` на
+# Unix и Android, `GetDiskFreeSpaceExW` на Windows.
+[target."cfg(unix)".dependencies]
+libc = "0.2"
+
+[target."cfg(windows)".dependencies]
+windows-sys = { version = "0.61", features = ["Win32_Storage_FileSystem"] }
+
+[dev-dependencies]
+tempfile = "3"
+# test-util: приостановленные часы для опроса входа по QR.
+tokio = { workspace = true, features = ["rt-multi-thread", "macros", "test-util"] }
+
+# Полноэкранный API вебвью включается приватным сеттером WKPreferences —
+# другого способа нет, см. `src/fullscreen.rs`.
+[target."cfg(target_os = \"macos\")".dependencies]
+objc2 = "0.6"
+# Снимок вебвью для самопроверки (`src/snapshot.rs`): обработчик завершения — блок.
+block2 = "0.6"
+
+# Окон в мобильном смысле нет, поэтому плагин только для десктопа.
+[target."cfg(not(any(target_os = \"android\", target_os = \"ios\")))".dependencies]
+tauri-plugin-window-state = "2"

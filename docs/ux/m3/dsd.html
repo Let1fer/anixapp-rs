@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Десктоп: Google и Apple</title>
+<link rel="stylesheet" href="rb-local.css">
+<link rel="stylesheet" href="ds-desk.css">
+</head>
+<body>
+<h1>Десктоп: Google и Apple</h1>
+<p>Перерисовано вслед за телефонными кадрами: те же три экрана («Обзор», «Каталог», релиз) и те же решения — у Google строка показателей и отдельно стоящая группа действий, у Apple строка сведений под названием и подпись о прогрессе под главной кнопкой. Окно 1440×900.</p>
+<p><a href="ds.html" style="color:#bfaaff">Телефон →</a></p>
+<div id="out"></div>
+
+<script type="module">
+import { M, SF, LISTS, GENRES, DESC_LONG, R, TABS, QUICK, BANNERS, EPS, bars, lbar } from './ds-common.js';
+const leg = `<div class="leg">${LISTS.map(([c, t, n]) => `<div><span class="dot" style="background:${c}"></span><span class="t2">${t}</span><b style="font-weight:500">${n}</b></div>`).join('')}</div>`;
+const po = ([p, t, e, g]) => `<div class="po"><img src="img/${p}.jpg" alt=""><b>${t}</b><small>${e}${g ? ` · ${g} ★` : ''}</small></div>`;
+const ORD = [0, 5, 4, 3, 2, 1, 4, 0, 3, 1, 5, 2];
+const many = (n) => Array.from({ length: n }, (_, i) => R[ORD[i % 12]]);
+const CONT = [['poster2c', 'Ледяная стена 2', '3 серия · осталось 12 мин', '48%'], ['p3', 'О моём перерождении в меч 2', '9 серия · осталось 4 мин', '82%'], ['p5', 'Магия вернувшегося 2', '2 серия · осталось 19 мин', '18%']];
+const ban = ([p, t, s]) => `<div class="ban"><img src="img/${p}.jpg"><div><b style="font-size:17px;line-height:24px;font-weight:600;display:block">${t}</b>${s}</div></div>`;
+const NAVI = [['Смотреть', [['Обзор', 'home', 'house'], ['Каталог', 'discover', 'safari'], ['Расписание', 'calendar', 'calendar'], ['Коллекции', 'collection', 'square.stack.3d.up']]], ['Моё', [['Списки', 'bookmarks', 'bookmark'], ['Загрузки', 'download', 'arrow.down.circle'], ['Профиль', 'profile', 'person.crop.circle']]]];
+
+// ── Material 3 Expressive ──
+const gShell = (on, back, body) => `<div class="fr m3e"><div class="rail"><div style="height:48px;justify-content:center;color:var(--tx2)">${M('sort')}</div>${NAVI.flatMap(([, it]) => it).map(([t, i]) => `<div class="${t === on ? 'on' : ''}"><i>${M(t === on && (i === 'home' || i === 'discover') ? i + '_filled' : i)}</i>${t}</div>`).join('')}<span class="g"></span><div><i>${M('settings')}</i>Настройки</div></div>
+  <div class="main"><div class="top">${back ? `<span class="ib" style="color:var(--tx)">${M('arrow_back_black_24')}</span>` : ''}<div class="search" style="${back ? '' : 'margin-left:4px'}">${M('search')}Поиск аниме</div><span class="g"></span><span class="b tonal">Войти</span></div>${body}</div></div>`;
+function gOverview() {
+  return gShell('Обзор', false, `<div class="pane">
+    <div class="x" style="gap:8px">${QUICK.map(([i, , t]) => `<span class="chip ic">${M(i, 18)}${t}</span>`).join('')}</div>
+    <div class="sech" style="margin-top:8px"><h4>Продолжить просмотр</h4></div>
+    <div class="three">${CONT.map(([p, t, s, w]) => `<div class="card"><img src="img/${p}.jpg" style="width:48px;height:72px;object-fit:cover;border-radius:8px"><div class="g"><b>${t}</b><span class="t2">${s}</span><div class="prog" style="--w:${w};margin-top:8px"></div></div><span class="ibt">${M('play', 20)}</span></div>`).join('')}</div>
+    <div class="sech" style="margin-top:8px"><h4>Интересное</h4></div><div class="three">${BANNERS.map(ban).join('')}</div>
+    <div class="sech" style="margin-top:8px"><h4>Популярное</h4><span class="ib">${M('chevron_end')}</span></div><div class="grid">${many(8).map(po).join('')}</div></div>`);
+}
+function gCatalog() {
+  return gShell('Каталог', false, `<div class="pane">
+    <div class="tabs"><i>${M('tune')}</i>${TABS.map((t, k) => `<span class="${k === 0 ? 'on' : ''}">${t}</span>`).join('')}</div>
+    <div style="height:20px"></div>
+    <div class="grid">${many(24).map(po).join('')}</div></div>`);
+}
+function gRelease(menu) {
+  return gShell('Каталог', true, `<div class="panes"><div class="pane">
+    <div class="hero"><img src="img/poster2c.jpg"><div>
+      <div class="x"><h3 class="g">Ледяная стена 2</h3><span class="ib">${M('info_outline')}</span><span class="ib" style="margin-right:-12px">${M('more')}</span></div>
+      <div class="x t2" style="gap:8px;font-size:16px;padding-top:2px"><span class="badge">16+</span>Koori no Jouheki 2nd Season · Сериал · 2026</div>
+      <div style="padding-top:20px"><div class="stats"><div><b>4.8 ★</b><small>1 173 голоса</small></div><div><b>9 из 13</b><small>серий по 23 мин</small></div><div><b>Четверг</b><small>новые серии</small></div><div><b>Studio KAI</b><small>студия</small></div></div></div>
+      <div class="x" style="gap:12px;padding-top:24px"><span class="b xl filled">${M('play', 22)}Продолжить 3 серию</span><span style="position:relative"><span class="tiles"><span class="${menu ? 'open' : ''}">${M('bookmarks', 22)}В список</span><span>${M('heart_outline', 22)}6 837</span><span>${M('comment_outline', 22)}606</span></span>${menu ? `<div class="menu"><div class="sr on"><span class="dot" style="box-shadow:inset 0 0 0 2px var(--tx2)"></span><span class="g">Не смотрю</span>${M('check', 20)}</div>${LISTS.map(([c, t, n]) => `<div class="sr"><span class="dot" style="background:${c}"></span><span class="g">${t}</span><small>${n}</small></div>`).join('')}</div>` : ''}</span></div>
+      <div class="x t2" style="gap:8px;padding-top:16px">${M('voice', 18)}AniLiberty · осталось 12 мин${M('chevron_end', 16)}</div>
+    </div></div>
+    <div class="sech" style="margin-top:20px"><h4>Об аниме</h4></div>
+    <div style="font-size:16px;line-height:24px;max-width:760px">${DESC_LONG}</div>
+    <div class="x" style="gap:8px;padding-top:14px">${GENRES.map((g) => `<span class="chip">${g}</span>`).join('')}</div>
+    <div class="two" style="padding-top:20px"><div><div class="sech"><h4>Оценки</h4></div><div class="x" style="gap:24px"><div style="text-align:center"><div style="font-size:57px;line-height:64px">4.8</div><div class="t2" style="font-size:12px">1 173 голоса</div></div>${bars}</div></div>
+      <div><div class="sech"><h4>В списках у людей</h4></div>${lbar}${leg}</div></div>
+  </div>
+  <div class="pane"><div class="sech" style="margin-top:-8px"><h4>Серии</h4><span class="ib">${M('more')}</span></div>
+    <div class="eps" style="padding:8px 0 12px"><div class="ep" style="height:56px;border-radius:16px">${M('voice', 20)}<span class="g">Озвучка</span><small>AniLiberty, 9 эп.</small>${M('chevron_end', 18)}</div></div>
+    <div class="eps">${EPS.map(([n, s]) => `<div class="ep${n === 3 ? ' on' : ''}"><span class="g">${n} серия</span><small>${s}</small></div>`).join('')}</div>
+  </div></div>`);
+}
+
+// ── Apple ──
+const aShell = (on, title, tools, body, blur) => `<div class="fr hig">${blur ? '<div class="back"></div>' : ''}
+  <div class="side"><div class="lights"><i style="background:#ff5f57"></i><i style="background:#febc2e"></i><i style="background:#28c840"></i></div>
+    ${NAVI.map(([h, it]) => `<div class="sect">${h}</div>${it.map(([t, , i]) => `<div class="item${t === on ? ' on' : ''}">${SF(t === on && (i === 'house' || i === 'safari') ? i + '.fill' : i, 16)}${t}</div>`).join('')}`).join('')}<span class="g"></span><div class="item">${SF('gearshape', 16)}Настройки</div></div>
+  <div class="content"><div class="tb">${title ? `<h3 style="font-size:28px;line-height:34px">${title}</h3>` : `<span class="glass">${SF('chevron.left', 15)}</span>`}<span class="g"></span>${tools}<span class="glass" style="width:260px;justify-content:flex-start;color:var(--tx2)">${SF('magnifyingglass', 14)}Поиск</span><span class="glass" style="padding:0 16px">Войти</span></div>${body}</div></div>`;
+function aOverview() {
+  return aShell('Обзор', 'Обзор', '', `<div class="x" style="gap:8px;padding-top:8px">${QUICK.map(([, i, t]) => `<span class="tag">${SF(i, 13)}${t}</span>`).join('')}</div>
+    <h4>Продолжить просмотр</h4><div class="three">${CONT.map(([p, t, s, w]) => `<div class="card"><img src="img/${p}.jpg" style="width:48px;height:72px;object-fit:cover;border-radius:8px"><div class="g"><b style="font-size:15px;font-weight:600;display:block">${t}</b><span class="t2">${s}</span><div class="prog" style="--w:${w};margin-top:8px"></div></div><span style="color:var(--ac)">${SF('play.circle.fill', 30)}</span></div>`).join('')}</div>
+    <h4>Интересное</h4><div class="three">${BANNERS.map(ban).join('')}</div>
+    <h4>Популярное${SF('chevron.right', 12)}</h4><div class="grid">${many(8).map(po).join('')}</div>`, false);
+}
+function aCatalog() {
+  return aShell('Каталог', 'Каталог', `<span class="glass">${SF('slider.horizontal.3', 15)}</span>`, `<div class="x" style="gap:8px;padding:8px 0 20px">${TABS.map((t, k) => `<span class="tag${k === 0 ? ' on' : ''}">${t}</span>`).join('')}<span class="g"></span><span class="x" style="gap:4px;color:var(--ac);font-weight:500">Обновление${SF('chevron.down', 10)}</span></div>
+    <div class="grid">${many(24).map(po).join('')}</div>`, false);
+}
+function aRelease() {
+  return aShell('Каталог', '', '', `<div class="cols"><div>
+    <div class="hero"><img src="img/poster2c.jpg"><div>
+      <div class="x"><h3 class="g">Ледяная стена 2</h3><span class="glass">${SF('info.circle', 16)}</span><span class="glass" style="margin-left:8px">${SF('ellipsis', 16)}</span></div>
+      <div class="t2" style="font-size:15px;padding-top:4px">Koori no Jouheki 2nd Season</div>
+      <div class="t2" style="padding-top:10px">Сериал · 2026 · 16+ · 9 из 13 серий по 23 мин · по четвергам · Studio KAI</div>
+      <div class="x" style="gap:6px;padding-top:14px">${GENRES.map((g) => `<span class="tag" style="font-weight:400;height:24px">${g}</span>`).join('')}</div>
+      <div class="x" style="gap:6px;padding-top:24px"><span class="b prom">${SF('play.fill', 14)}Продолжить 3 серию</span><span class="b">${SF('bookmark', 15)}В список${SF('chevron.down', 10)}</span><span class="b">${SF('heart', 15)}6 837</span><span class="b">${SF('bubble.left', 15)}606</span></div>
+      <div class="t2" style="padding-top:10px">AniLiberty · осталось 12 мин</div>
+    </div></div>
+    <div style="padding-top:28px;font-size:15px;line-height:22px;max-width:760px">${DESC_LONG} <span style="color:var(--ac)">ещё</span></div>
+    <div class="two" style="padding-top:10px"><div><h4>Оценки</h4><div class="x" style="gap:24px"><div style="text-align:center"><div style="font-size:56px;line-height:60px;font-weight:700;font-family:ui-rounded,-apple-system">4,8</div><div class="t2" style="font-size:12px;font-weight:600">из 5</div></div><div class="g">${bars}<div class="t2" style="font-size:12px;text-align:right;padding-top:6px">1 173 оценки</div></div></div>
+      <ul class="group" style="margin-top:12px"><li><span class="g">Ваша оценка</span><span class="x" style="gap:6px;color:var(--ac)">${Array(5).fill(SF('star', 18)).join('')}</span></li></ul></div>
+      <div><h4>В списках у людей</h4>${lbar}${leg}</div></div>
+  </div>
+  <div><div class="x" style="height:40px"><h4 class="g" style="padding:0">Серии</h4><span class="glass">${SF('ellipsis', 16)}</span></div>
+    <ul class="group" style="margin:12px 0"><li>${SF('mic', 16)}<span class="g">Озвучка</span><small style="font-size:13px">AniLiberty, 9 эп.</small><span class="t2">${SF('chevron.right', 10)}</span></li></ul>
+    <ul class="group">${EPS.map(([n, s]) => `<li class="${n === 3 ? 'on' : ''}"><span class="g">${n} серия</span><small>${s}</small></li>`).join('')}</ul>
+  </div></div>`, true);
+}
+
+const SYS = [
+  ['Google — Material 3 Expressive', 'Рейка навигации и поиск пилюлей, содержимое в панелях со скруглением 24. На релизе — строка показателей под названием и три плитки действий рядом с главной кнопкой; статус выбирается в меню под плиткой. Невыбранные пункты рейки и вкладки приглушены.', [['Обзор', gOverview], ['Каталог', gCatalog], ['Релиз', () => gRelease(false)], ['Релиз — выбор статуса', () => gRelease(true)]]],
+  ['Apple, macOS', 'Плавающая стеклянная боковая панель, крупный заголовок экрана в панели инструментов, капсулы вместо вкладок. На релизе под окном размыт цвет постера.', [['Обзор', aOverview], ['Каталог', aCatalog], ['Релиз', aRelease]]],
+];
+document.getElementById('out').innerHTML = SYS.map(([name, note, fs]) => `<h2>${name}</h2><p>${note}</p>${fs.map(([t, f]) => `<div class="cap0">${t}</div><div class="wrap">${f()}</div>`).join('')}`).join('');
+</script>
+</body>
+</html>

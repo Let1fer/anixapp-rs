@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Все экраны, телефон</title>
+<link rel="stylesheet" href="rb-local.css">
+<link rel="stylesheet" href="ds-phone.css">
+<link rel="stylesheet" href="all.css">
+<style>
+  .ptag b { color: #e6e0e9; font-weight: 500; }
+  .ptag { height: 3.3em; }
+</style>
+</head>
+<body>
+<h1>Все экраны телефона в итоговом стиле</h1>
+<p>Material 3 Expressive с принятыми отступлениями — по черновику <code>DESIGN.md</code> версии 2. Первые кадры («Обзор», «Каталог», релиз, выбор статуса) уже утверждены; остальные нарисованы теми же частями и ждут проверки. Кадры 369 dp, тёмная тема.</p>
+<p>Пометка «по коду» — экран, который без входа в аккаунт не увидеть; он нарисован по коду приложения, а не по снимку.</p>
+<p><a href="cmp.html" style="color:#bfaaff">Сравнение с оригиналом →</a> · <a href="dsd.html" style="color:#bfaaff">Десктоп →</a></p>
+<div id="out"></div>
+<script type="module">
+import { M, LISTS, GENRES, DESC, R, TABS, NAV, bars, lbar } from './ds-common.js';
+import { m3e } from './ds-phone.js';
+
+const base = Object.fromEntries(m3e());
+const frame = (inner) => `<div class="wrap"><div class="fr m3e"><div class="sb"><span>9:41</span><i></i></div>${inner}<span class="gest"></span></div></div>`;
+const nav = (on) => `<div class="nav">${['home', 'discover', 'bookmarks', 'profile'].map((i, k) => `<div class="${k === on ? 'on' : ''}"><i>${M(k === on ? i + '_filled' : i)}</i>${NAV[k]}</div>`).join('')}</div>`;
+const scr = (inner, on = 1) => frame(`<div class="scr">${inner}</div>${on === null ? '' : nav(on)}`);
+const ib = (i, st = '') => `<span class="ib" style="${st}">${M(i)}</span>`;
+const bar = (t, tail = '', sub = '') => `<div class="bar">${ib('arrow_back_black_24', 'color:var(--tx)')}<b>${t}${sub ? `<small>${sub}</small>` : ''}</b>${tail}</div>`;
+const sech = (t, arrow) => `<div class="sech"><h4>${t}</h4>${arrow ? ib('chevron_end') : ''}</div>`;
+const srow = `<div class="srow"><div class="search">${M('search')}<span>Поиск аниме</span></div>${ib('download')}${ib('settings', 'margin-left:-8px')}</div>`;
+const po = ([p, t, e, g], pin = '') => `<div class="po"><img src="img/${p}.jpg" alt="">${pin ? `<span class="pin">${pin}</span>` : ''}<b>${t}</b><small>${e}${g ? ` · ${g} ★` : ''}</small></div>`;
+const li = (lead, main, sup = '', trail = '', cls = '') => `<div class="li ${cls}">${lead}<div class="g"><b>${main}</b>${sup ? `<small>${sup}</small>` : ''}</div>${trail}</div>`;
+const list = (rows, st = '') => `<div class="list" style="${st}">${rows}</div>`;
+const chev = `<span class="t2">${M('chevron_end')}</span>`;
+const ic = (i) => `<span class="t2">${M(i)}</span>`;
+const av = (t, s = 40) => `<div class="av" style="width:${s}px;height:${s}px;font-size:${Math.round(s * .4)}px">${t}</div>`;
+const th = (p, w = 48) => `<img class="th" style="width:${w}px;height:${w * 1.5}px" src="img/${p}.jpg">`;
+const chip = (t, sel, lead = '') => `<span class="chip${sel ? ' sel' : lead ? ' ic' : ''}">${sel ? M('check', 18) : lead}${t}</span>`;
+const stars = (n) => `<span style="color:#ffd468;letter-spacing:1px">${'★'.repeat(n)}</span>`;
+const sheet = (under, inner) => frame(`${under}<div class="scrim"></div><div class="sheet"><div class="handle"></div>${inner}</div>`);
+const shT = (t) => `<div class="x sht"><b class="g">${t}</b>${ib('close')}</div>`;
+const strip = (h) => h.replace(/^<div class="wrap"><div class="fr m3e"><div class="sb"><span>9:41<\/span><i><\/i><\/div>/, '').replace(/<span class="gest"><\/span><\/div><\/div>$/, '');
+const catUnder = strip(base['Каталог']);
+const relUnder = strip(base['Релиз — большая обложка']);
+const vote = (v, r) => `<div class="vt">${M('arrow_upward', 20)}<span class="ok">${v}</span>${M('arrow_downward', 20)}<span class="txt">Ответить</span></div>${r ? `<div class="txt" style="margin:-4px 0 0 -12px">${r}</div>` : ''}`;
+const COMM = [['E', 'eternalfatez', '', '22 дек 2022, изменён', 'Ураа, будем ещё сезон смотреть на эту парочку. Кстати, постер классный', '1 233', 'Показать 32 ответа'], ['R', 'Rias Gremory', 'Проверен', '22 дек 2022', 'Удивительно, что это аниме сразу обзавелось анонсом второго сезона', '750', 'Показать 36 ответов'], ['P', 'P1tOXu', 'Свой закон', '22 дек 2022', 'Закончился первый сезон и сразу второй подъехал. Кайф', '424', 'Показать 12 ответов']];
+const comm = ([a, n, b, d, t, v, r]) => `<div class="x p" style="align-items:flex-start;gap:12px;padding-top:14px">${av(a)}<div class="g"><div><b style="font-weight:500">${n}</b> ${b ? `<span class="bdg">${b}</span>` : ''} <span class="t2" style="font-size:12px">· ${d}</span></div><div style="padding-top:2px">${t}</div>${vote(v, r)}</div></div>`;
+
+// ── 1. Обзор и каталог ──
+const ov2 = scr(`${srow}${sech('Обсуждают')}
+  ${list([['p4', 'Пощади меня, великий господин! 3', '38 комментариев за день'], ['p1', 'Агент времени 3: Часть 2', '37 комментариев за день'], ['p6', 'Во всеоружии: Сила артефактов', '30 комментариев за день']].map(([p, t, c]) => li(th(p, 40), t, c, chev, 'tall')).join(''))}
+  ${sech('Смотрят сейчас', 1)}<div class="rail p">${R.slice(2, 6).map((r) => po(r)).join('')}</div>`, 0);
+const ov3 = scr(`${srow}${sech('Коллекции недели', 1)}
+  <div class="car"><div style="width:272px"><img src="img/banner.jpg"><div class="cap"><div style="font-size:16px;line-height:24px;font-weight:500">Исторический</div><div>shedbu · 42 релиза</div></div></div><div style="width:57px"><img src="img/p5.jpg"></div></div>
+  ${sech('Комментарии недели')}
+  ${[['R', 'ryujiplnum', 'Чай ведьмы', 'Потом этот человек…', 'Был предан товарищами в глубине подземелья, но благодаря навыку «Бесконечная гача» обрёл союзников.', '3 дня назад', '593'], ['Л', 'Левое воображение', 'Привет, я — Аникса!', 'Добро пожаловать в класс превосходства 5', 'Аянокодзи жёстко манипулирует чашкой кофе и заставляет её ждать пятый сезон', '3 дня назад', '268']].map(([a, n, b, rel, t, d, v]) => `<div class="card" style="padding:12px 16px;margin-bottom:8px"><div class="x" style="gap:12px">${av(a)}<div class="g"><div><b style="font-weight:500">${n}</b> <span class="bdg">${b}</span></div><div class="x t2" style="gap:2px">${rel}${M('chevron_end', 16)}</div></div></div><div style="padding-top:8px">${t}</div><div class="x t2" style="justify-content:space-between;padding-top:8px;font-size:12px">${d}<span class="ok">${v}</span></div></div>`).join('')}`, 0);
+const cardSheet = sheet(catUnder, `<div class="x" style="gap:16px;padding:0 4px 16px">${th('p1', 40)}<div class="g"><b style="font-size:16px;font-weight:500;display:block">Странники духовного мира</b><span class="t2">14 из 24 эп. · 4.6 ★</span></div></div>
+  <div class="sgrp">${[['open_in_new', 'Открыть'], ['bookmarks', 'В список', 'Не смотрю'], ['heart_outline', 'В избранное'], ['link', 'Скопировать ссылку']].map(([i, t, v]) => `<div class="sr">${ic(i)}<span class="g">${t}</span>${v ? `<small>${v}</small>${chev}` : ''}</div>`).join('')}</div>`);
+
+// ── 2. Релиз ──
+const rel3 = scr(`${bar('Ледяная стена 2', ib('info_outline') + ib('more'))}${sech('Кадры', 1)}
+  <div class="rail p"><img src="img/banner.jpg" style="width:250px;height:140px;object-fit:cover;border-radius:16px"><img src="img/p3.jpg" style="width:250px;height:140px;object-fit:cover;border-radius:16px"></div>
+  ${sech('Связанные релизы')}
+  ${list(li(th('p3', 40), 'Ледяная стена', '2025 · Сериал', chev, 'tall') + li(th('poster2c', 40), 'Ледяная стена 2', '2026 · Сериал', `<span class="bdg">Вы здесь</span>`, 'tall cur'))}
+  ${sech('Рекомендуем также', 1)}<div class="rail p">${R.slice(0, 4).map((r) => po(r)).join('')}</div>`);
+const rel4 = scr(`${bar('Ледяная стена 2', ib('info_outline') + ib('more'))}
+  ${list(li(ic('collection'), 'В коллекциях', '567 коллекций', `<span class="bt">Добавить</span>`), 'margin-top:8px')}
+  ${sech('Комментарии', 1)}
+  <div class="card x" style="padding:8px 8px 8px 16px;gap:8px"><span class="g t2">Войдите, чтобы писать комментарии</span><span class="bt">Войти</span></div>
+  ${COMM.slice(0, 2).map(comm).join('')}`);
+const titles = frame(`${relUnder}<div class="scrim"></div><div class="dialog"><div style="font-size:24px;line-height:32px;padding-bottom:12px">Названия</div>
+  ${[['Русское', 'Ледяная стена 2'], ['Оригинальное', 'Koori no Jouheki 2nd Season'], ['Другие', '氷の城壁 2, The Ice Wall 2']].map(([k, v]) => `<div class="x" style="padding:6px 0"><div class="g"><div class="t2" style="font-size:12px">${k}</div><div style="font-size:16px;line-height:24px">${v}</div></div><span class="t2">${M('copy')}</span></div>`).join('')}
+  <div class="x" style="justify-content:flex-end;padding-top:12px;margin-right:-12px"><span class="txt">Закрыть</span></div></div>`);
+
+// ── 3. Серии, озвучка, плеер ──
+const st = (i, t, c = '') => `<span class="st ${c}">${M(i, 18)}${t}</span>`;
+const episodes = scr(`${bar('Серии', ib('sort') + ib('more'), 'AniLiberty, Kodik')}
+  ${list(li(ic('voice'), 'Озвучка', 'AniLiberty, 9 эп.', chev) + li(ic('source'), 'Источник', 'Kodik', chev))}
+  ${list([[1, 'просмотрена', st('check_circle', 'Скачана', 'ok')], [2, 'просмотрена', st('download', '37 %')], [3, 'осталось 12 мин', st('clock', 'В очереди'), 'cur'], [4, '', st('alert', 'Не скачалась', 'er')], [5, '', ic('download')], [6, '', ic('download')], [7, '', ic('download')], [8, '', ic('download')], [9, '', `<span class="bdg t">Новая</span>${ic('download')}`]].map(([n, s, t, c]) => `<div class="li ${c || ''}" style="min-height:52px"><div class="g"><b>${n} серия</b></div><small>${s}</small>${t}</div>`).join(''), 'margin-top:12px')}`);
+const voices = scr(`${bar('Озвучка')}
+  ${list([['AL', 'AniLiberty', '8 эп. · 48 114 просмотров', `<span class="bdg">FHD</span>`, 1], ['AV', 'AnimeVost', '9 эп. · 57 984 просмотра', ''], ['DC', 'Dream Cast', '8 эп. · 12 327 просмотров', ''], ['FM', 'Flowers Media', '9 эп. · 6 490 просмотров', ''], ['AS', 'AniStar', '8 эп. · 2 625 просмотров', `<span class="bdg t">Новинка</span>`], ['AD', 'AniDUB', '8 эп. · 1 969 просмотров', ''], ['JC', 'JAM CLUB', '6 эп. · 202 просмотра', ''], ['ЗО', 'Закадровый Отдел', '5 эп. · 92 просмотра', '']].map(([a, n, s, b, on]) => li(`<div class="av" style="border-radius:12px;background:var(--s3);color:var(--tx);font-size:13px">${a}</div>`, `${n} ${b}`, s, on ? M('check') : '', on ? 'cur' : '')).join(''))}`);
+const player = (extra = '') => `<div class="pwrap"><div class="pfr"><div class="ui">
+  <div class="x" style="gap:8px"><span class="ib">${M('arrow_back_black_24')}</span><div class="g"><div style="font-size:16px;line-height:24px;font-weight:500">Ледяная стена 2</div><div>3 серия</div></div><span class="tb">720p ${M('arrow_drop_down', 18)}</span><span class="tb">1× ${M('arrow_drop_down', 18)}</span><span class="ib">${M('player_lock')}</span></div>
+  <div class="x" style="justify-content:center;gap:56px">${M('player_previous', 40)}${M('player_play', 64)}${M('player_next', 40)}</div>
+  <div><div class="pb"></div><div class="x" style="padding-top:8px"><span class="g" style="font-weight:500">4:12 / 23:40</span><span class="ib">${M('player_fit')}</span><span class="ib">${M('player_pip')}</span><span class="ib">${M('seek_forward')}</span></div></div></div>${extra}</div></div>`;
+
+// ── 4. Поиск, фильтр и подразделы ──
+const sfield = (v) => `<div class="x" style="margin:0 4px 0 16px"><div class="field2">${M('search')}${v ? `<span class="val">${v}<i></i></span>` : '<span class="g">Поиск аниме</span>'}${v ? M('close') : ''}</div>${ib('tune', 'color:var(--dim)')}</div>`;
+const search0 = scr(`${bar('Поиск')}${sfield('')}
+  <div class="sech"><h4>Недавние запросы</h4><span class="txt">Очистить</span></div><div class="p x" style="gap:8px">${chip('наруто', 0, M('history', 18))}${chip('ледяная стена', 0, M('history', 18))}</div>
+  ${sech('Популярное', 1)}<div class="rail p">${R.slice(0, 4).map((r) => po(r)).join('')}</div>`);
+const search1 = scr(`${bar('Поиск')}${sfield('наруто')}
+  <div class="p t2" style="padding-top:14px">Более 25 релизов</div>
+  <div class="grid p" style="padding-top:10px">${[['p2', 'Наруто', '220 эп.', '4.7'], ['p5', 'Наруто x Нинку', '4 эп.', ''], ['p6', 'Боруто: День, когда Наруто стал хокагэ', '1 эп.', '4'], ['p1', 'Наруто: Ураганные хроники', '500 эп.', '4.8'], ['p4', 'Путь Наруто', '1 эп.', '4.6'], ['p3', 'Наруто: Пересечение дорог', '1 эп.', '4.1']].map((r) => po(r)).join('')}</div>`);
+const ffoot = `<div class="foot"><span class="txt">Сбросить</span><span class="b filled g">Показать 148 релизов</span></div>`;
+const filter1 = sheet(catUnder, `${shT('Фильтр')}
+  ${[['Статус', ['Вышел', 'Выходит', 'Анонс'], 1], ['Категория', ['Сериал', 'Фильм', 'OVA', 'Спешл'], 0], ['Сезон', ['Зима', 'Весна', 'Лето', 'Осень'], 3], ['Возраст', ['0+', '6+', '12+', '16+', '18+'], -1]].map(([t, c, s]) => `<div class="t2" style="padding:6px 4px 8px;font-weight:500">${t}</div><div class="x" style="gap:8px;padding-bottom:8px;flex-wrap:wrap">${c.map((x, k) => chip(x, k === s)).join('')}</div>`).join('')}
+  <div class="sgrp" style="margin:8px 0 88px">${[['Порядок', 'По дате обновления'], ['Годы', 'Любые'], ['Жанры', 'драма, романтика']].map(([t, v]) => `<div class="sr"><span class="g">${t}</span><small>${v}</small>${chev}</div>`).join('')}</div>${ffoot}`);
+const filter2 = sheet(catUnder, `${shT('Фильтр')}
+  <div class="sgrp">${[['Страна', 'Любая'], ['Студия', 'Любая'], ['Первоисточник', 'Любой'], ['Озвучки', 'Любые'], ['Серии и длительность', 'Любые'], ['Мои списки', 'Не исключать']].map(([t, v]) => `<div class="sr"><span class="g">${t}</span><small>${v}</small>${chev}</div>`).join('')}</div>
+  <div class="sgrp" style="margin:12px 0 88px"><div class="sr" style="height:72px">${ic('plus')}<div class="g"><div>Сохранить как мою вкладку</div><small>Эти условия станут вкладкой каталога</small></div></div></div>${ffoot}`);
+const tabs = (items, on = 0, lead = '') => `<div class="tabs">${lead}${items.map((t, k) => `<span class="${k === on ? 'on' : ''}">${t}</span>`).join('')}</div>`;
+const popular = scr(`${bar('Популярное')}${tabs(['Онгоинги', 'Завершённые', 'Фильмы', 'OVA'])}<div class="grid p" style="padding-top:16px">${[...R, ...R.slice(0, 3)].map((r) => po(r)).join('')}</div>`, 0);
+const schedule = scr(`${bar('Расписание')}
+  <div class="hint">${M('info_outline')}<span class="g">Дни в расписании — это выход серий в Японии и Китае. Озвучка появляется позже.</span>${ib('close')}</div>
+  ${sech('Сегодня, среда')}<div class="grid p">${R.map((r) => po(r)).join('')}</div>${sech('Четверг')}<div class="grid p">${R.slice(3).map((r) => po(r)).join('')}</div>`, 0);
+const collections = scr(`${bar('Коллекции', ib('search'))}
+  <div class="p x" style="justify-content:space-between;padding-bottom:12px"><span class="chip dd">Лидеры рейтинга${M('arrow_drop_down', 18)}</span><span class="t2">150 463 всего</span></div>
+  ${[['banner', '18+ Запрещено Для Детей!', 'shedbu · 42 релиза', '351', '19 940'], ['p5', 'Лучшая романтика', 'полька · 86 релизов', '248', '19 615'], ['p6', 'Хэллоуин', 'Anixart · 46 релизов', '701', '19 602']].map(([p, t, s, c, f]) => `<div class="cov"><img src="img/${p}.jpg"><div class="cnt"><span>${M('comment_outline', 14)}${c}</span><span>★ ${f}</span></div><div class="cap">${t}</div></div><div class="p t2" style="font-size:12px;padding:6px 20px 14px">${s}</div>`).join('')}`, 0);
+const collection = scr(`<div class="cov" style="margin:40px 16px 0;height:200px"><img src="img/banner.jpg"><span class="ibt" style="position:absolute;left:8px;top:8px">${M('arrow_back_black_24')}</span></div>
+  <div class="p" style="padding-top:14px"><h3>18+ Запрещено Для Детей!</h3><div class="t2" style="padding-top:4px">создана 28 октября 2020, обновлена 24 августа 2025</div></div>
+  <div class="p"><div class="tiles"><span>${M('star_border', 22)}19 973</span><span>${M('comment_outline', 22)}352</span><span>${M('shuffle', 22)}Случайный</span></div>
+  <div style="padding-top:14px">Здесь все аниме в жанре этти. — Какие коллекции ещё создать? (опрос публики)…</div></div>
+  ${list(li(av('S', 32), 'shedbu', '', chev), 'margin-top:12px')}
+  ${sech('42 релиза')}<div class="grid p">${R.slice(0, 3).map((r) => po(r)).join('')}</div>`, 0);
+
+// ── 5. Списки и профиль ──
+const LT = ['Смотрю', 'В планах', 'Просмотрено', 'Отложено', 'Брошено', 'Избранное', 'История'];
+const lsearch = `<div class="srow"><div class="search">${M('search')}<span>Поиск в списке</span></div>${ib('download')}${ib('settings', 'margin-left:-8px')}</div>`;
+const listsOut = scr(`${lsearch}${tabs(LT)}
+  <div class="empty"><div class="ic">${M('bookmarks', 32)}</div><div style="font-size:22px;line-height:28px">Здесь будут ваши списки</div><div class="t2">«Смотрю», «В планах», «Просмотрено» — и прогресс серий на всех ваших устройствах.</div><div class="b filled" style="align-self:stretch;margin-top:16px">Войти</div><span class="txt">Создать аккаунт</span></div>`, 2);
+const listsIn = scr(`${lsearch}${tabs(LT)}
+  <div class="p t2" style="padding:14px 20px 10px">38 релизов</div>
+  ${list([['poster2c', 'Ледяная стена 2', '3 из 13 серий · вышла новая', '23%'], ['p3', 'О моём перерождении в меч 2', '9 из 12 серий', '75%'], ['p1', 'Странники духовного мира', '14 из 24 серий', '58%'], ['p5', 'Магия вернувшегося 2', '2 из 12 серий', '16%'], ['p6', 'Рыцари магии', '1 из 8 серий', '12%']].map(([p, t, s, w]) => `<div class="li tall">${th(p, 40)}<div class="g"><b style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${t}</b><small>${s}</small><div class="prog" style="--w:${w};margin-top:6px"></div></div>${ic('more')}</div>`).join(''))}`, 2);
+const PT = ['Статистика', 'Оценки', 'Коллекции', 'Комментарии', 'Друзья'];
+const phead = (n, a, status, meta, soc) => `<div class="x p" style="gap:16px;align-items:flex-start;padding-top:4px">${av(a, 72)}<div class="g"><h3>${n}</h3>${status ? `<div>${status}</div>` : ''}<div class="t2">${meta}</div></div></div>
+  <div class="p x" style="padding-top:12px"><span class="bt">${M('person_add', 20)}В друзья</span><span class="g"></span>${ib('more', 'margin-right:-12px')}</div>
+  <div class="p x" style="gap:8px;padding-top:12px;overflow:hidden">${soc.map((t) => `<span class="chip dd">${t}${M('open_in_new', 16)}</span>`).join('')}</div>`;
+const pentagon = (data) => { const n = data.length, Rr = 56, m = Math.max(...data.map((d) => d[1])); const pt = (i, r) => { const a = -Math.PI / 2 + i * 2 * Math.PI / n; return [r * Math.cos(a), r * Math.sin(a)]; }; const poly = (vs) => vs.map((v, i) => pt(i, Rr * v).map((x) => x.toFixed(1)).join(',')).join(' ');
+  let h = `<svg viewBox="-150 -84 300 172" style="width:100%;height:172px;display:block;overflow:visible">`; for (const f of [1, .66, .33]) h += `<polygon points="${poly(Array(n).fill(f))}" fill="none" stroke="#49454e"/>`;
+  data.forEach((_, i) => { const [x, y] = pt(i, Rr); h += `<line x1="0" y1="0" x2="${x.toFixed(1)}" y2="${y.toFixed(1)}" stroke="#49454e"/>`; });
+  h += `<polygon points="${poly(data.map((d) => d[1] / m))}" fill="#4a4458" fill-opacity=".8" stroke="#e6e0e9" stroke-width="1.5" stroke-linejoin="round"/>`;
+  data.forEach((d, i) => { const [x, y] = pt(i, Rr * d[1] / m); h += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="3" fill="#e6e0e9"/>`; const [lx, ly] = pt(i, Rr + 10); const a = Math.abs(lx) < 6 ? 'middle' : lx > 0 ? 'start' : 'end';
+    h += i === 0 ? `<text x="${lx.toFixed(1)}" y="${(ly - 4).toFixed(1)}" text-anchor="${a}" fill="#e6e0e9" font-size="12">${d[0]} <tspan fill="#cac4cf">${d[1]} %</tspan></text>` : `<text x="${lx.toFixed(1)}" y="${(ly > 0 ? ly + 10 : ly + 2).toFixed(1)}" text-anchor="${a}" fill="#e6e0e9" font-size="12">${d[0]}<tspan x="${lx.toFixed(1)}" dy="14" fill="#cac4cf">${d[1]} %</tspan></text>`; });
+  return h + '</svg>'; };
+const donut = () => { const parts = [[38, '#73c978'], [19, '#c373c9'], [640, '#6979ce'], [8, '#ffd468'], [1, '#ff605b']]; const tot = parts.reduce((s, p) => s + p[0], 0); let off = 0; return `<svg viewBox="0 0 42 42" style="width:112px;height:112px;transform:rotate(-90deg)">${parts.map(([v, c]) => { const d = v / tot * 100; const s = `<circle cx="21" cy="21" r="15.915" fill="none" stroke="${c}" stroke-width="9" stroke-dasharray="${d} ${100 - d}" stroke-dashoffset="${-off}"/>`; off += d; return s; }).join('')}</svg>`; };
+const prof1 = scr(`<div class="bar">${ib('arrow_back_black_24', 'color:var(--tx)')}</div>${phead('Liebe', 'L', '', 'оценка профиля 2 · был(а) в сети 31 октября · на проекте с 2021', ['Telegram'])}
+  ${list(li(`<div class="stk">${av('r')}${av('g')}${av('2')}</div>`, '10 друзей', '', chev), 'margin-top:12px')}
+  ${tabs(PT)}
+  <div class="statg" style="padding-top:14px">${[['10 361', 'Просмотрено серий'], ['170 д 15 ч', 'Время просмотра'], ['84', 'Комментариев'], ['719', 'Избранное'], ['0', 'Коллекций']].map(([n, t]) => `<div><b>${n}</b><span>${t}</span></div>`).join('')}</div>`, 3);
+const prof2 = scr(`${bar('Liebe')}${sech('Списки')}
+  <div class="p x" style="gap:16px"><div class="g" style="display:grid;gap:6px;font-size:16px">${[['#73c978', 'Смотрю', 38], ['#c373c9', 'В планах', 19], ['#6979ce', 'Просмотрено', 640], ['#ffd468', 'Отложено', 8], ['#ff605b', 'Брошено', 1]].map(([c, t, n]) => `<div class="x" style="gap:10px"><span class="dot" style="background:${c}"></span><span class="t2">${t}</span><b style="font-weight:500">${n}</b></div>`).join('')}</div>${donut()}</div>
+  ${sech('Вкусы')}<div class="p">${pentagon([['экшен', 12], ['фэнтези', 10], ['комедия', 7], ['сёнен', 8], ['школа', 6]])}</div>
+  ${sech('Динамика просмотра')}<div class="p"><div class="t2" style="margin-top:-8px;padding-bottom:10px">Серий за день, с 30 июля по 31 октября</div><div style="display:flex;align-items:flex-end;gap:3px;height:80px;border-bottom:1px solid var(--line)">${Array.from({ length: 31 }, (_, i) => `<i style="flex:1;border-radius:2px 2px 0 0;background:var(--ac);height:${i === 1 ? 80 : i === 22 ? 40 : 0}px"></i>`).join('')}</div><div class="x t2" style="justify-content:space-between;padding-top:4px;font-size:12px"><span>30 июля</span><span>31 октября</span></div></div>`, 3);
+const VOTES = [['p2', 'Проклятие мультивыбора превратило мою жизнь в ад', 5, '9 октября 2026'], ['p3', 'Из завтрашнего дня разноцветного мира', 5, '9 октября 2026'], ['p5', 'Эй, Цыпочка!', 5, '9 октября 2026'], ['p1', 'Повседневная жизнь старшеклассников', 5, '9 октября 2026'], ['p6', 'Божества Идатэн в мирном поколении', 4, '9 октября 2026'], ['p4', 'Король зверей', 3, '8 октября 2026']];
+const voteRow = ([p, t, n, d]) => `<div class="li tall">${th(p, 40)}<div class="g"><b style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${t}</b><small>${stars(n)} &nbsp;${d}</small></div></div>`;
+const prof3 = scr(`${bar('Liebe')}${sech('Последние оценки', 1)}${list(VOTES.slice(0, 3).map(voteRow).join(''))}
+  ${sech('Смотрел недавно')}<div class="rail p">${[['p1', 'Синие Мибуро'], ['p2', 'Ван-Пис'], ['p3', 'Мир отомэ-игр'], ['p4', 'Рубеж Шангри']].map(([p, t]) => `<div class="po"><img src="img/${p}.jpg"><b style="-webkit-line-clamp:1">${t}</b></div>`).join('')}</div>`, 3);
+const profVotes = scr(`${bar('Liebe')}${tabs(PT, 1)}<div class="p" style="padding:14px 16px 12px"><span class="chip dd">Сначала новые${M('arrow_drop_down', 18)}</span></div>${list(VOTES.map(voteRow).join(''))}`, 3);
+const profComments = scr(`${bar('Liebe')}${tabs(PT, 3)}<div class="p" style="padding:14px 16px 12px"><div class="seg"><span class="on">К релизам</span><span>К коллекциям</span></div></div>
+  ${[['p4', 'Пощади меня, великий господин! 3', 'ZheKing, в 3 сезоне будет 16 серий', '28 сентября', '', '0'], ['p2', 'Наруто', 'Первое и любимое аниме до сих пор', '10 сентября', 'на 220 серии', '1'], ['p5', 'Магия вернувшегося 2', 'Жду продолжения больше, чем зарплату', '2 сентября', 'на 4 серии', '12']].map(([p, t, c, d, ctx, v]) => `<div class="card x" style="padding:12px;gap:12px;align-items:flex-start;margin-bottom:8px">${th(p, 40)}<div class="g"><b style="font-weight:500;display:block;padding-bottom:6px">${t}</b><div class="bub">${c}</div><div class="t2" style="font-size:12px;padding-top:6px">${d} ${ctx ? `<span class="bdg">${ctx}</span>` : ''}</div>${vote(v)}</div></div>`).join('')}`, 3);
+const profFriends = scr(`${bar('Liebe')}${tabs(PT, 4)}
+  ${list([['r', 'r1texx', '23 друга'], ['g', 'ggromik', '1 445 друзей'], ['2', '24REVERSE', '20 друзей'], ['A', 'Andromeda1000-7', '360 друзей'], ['t', 'tyty;)', '547 друзей'], ['О', 'Ого-го-го', '173 друга'], ['k', 'kiritsugu', '88 друзей']].map(([a, n, s]) => li(av(a), n, s, chev)).join(''), 'margin-top:14px')}`, 3);
+const profClosed = scr(`<div class="bar">${ib('arrow_back_black_24', 'color:var(--tx)')}</div>${phead('shedbu', 's', '(~¯▽¯)~', 'оценка профиля 10 · был(а) в сети 27 октября · на проекте с 2020', ['Telegram', 'Instagram', 'TikTok'])}
+  <div class="card" style="margin-top:16px;padding:36px 24px;text-align:center"><div class="av" style="width:56px;height:56px;margin:0 auto 12px;background:var(--s3);color:var(--tx2)">${M('lock')}</div><div style="font-size:22px;line-height:28px">Профиль закрыт</div><div class="t2" style="padding-top:4px">Пользователь скрыл профиль от посторонних</div></div>`, 3);
+const er = (k, v, ph, trail = '') => `<div class="sr"><span style="width:92px">${k}</span><span class="g" style="${v ? '' : 'color:var(--dim)'}">${v || ph}</span>${trail}</div>`;
+const profEdit = scr(`${bar('Редактирование', `<span class="txt">Готово</span>`)}
+  <div class="lbl" style="padding-top:4px">Аватар</div><div class="x p" style="gap:12px">${av('L', 56)}<span class="bt">Выбрать картинку</span><span class="txt">Убрать</span></div>
+  <div class="lbl">О себе</div><div class="sgrp" style="margin:0 16px">${er('Статус', '', 'Пара слов о себе…')}${er('Никнейм', 'Liebe', '', `<small>Сменить</small>`)}</div>
+  <div class="lbl">Соцсети</div><div class="sgrp" style="margin:0 16px">${er('ВКонтакте', 'vk.com/liebe', '')}${er('Telegram', 't.me/liebe_tg', '')}${er('Instagram', '', 'instagram.com/имя')}${er('TikTok', '', 'tiktok.com/@имя')}${er('Discord', '', 'имя в Discord')}</div>`, 3);
+
+// ── 6. Комментарии и загрузки ──
+const comments = frame(`<div class="scr">${bar('Комментарии', '', 'Ледяная стена 2')}
+  <div class="p" style="padding-bottom:2px"><span class="chip dd">Сначала популярные${M('arrow_drop_down', 18)}</span></div>${COMM.map(comm).join('')}</div>
+  <div class="foot"><div class="field2" style="background:var(--s2)">Войдите, чтобы писать</div><span class="bt">Войти</span></div>`);
+const dlBody = `${bar('Загрузки', ib('search'))}<div class="p t2" style="padding:0 20px 12px">4 серии · 4,1 ГБ · загружается 1 · с ошибкой 1</div>
+  <div class="p x" style="gap:8px;padding-bottom:12px"><span class="chip dd">Недавние${M('arrow_drop_down', 18)}</span><span class="chip ic">${M('refresh_20', 18)}Повторить упавшие</span></div>
+  <div class="card" style="padding:12px"><div class="x" style="gap:12px;padding:0 0 12px 4px">${th('poster2c', 40)}<div class="g"><b style="font-size:16px;font-weight:500;display:block">Ледяная стена 2</b><span class="t2">AniLiberty · 4 серии · 4,1 ГБ</span><div class="prog" style="--w:71%;margin-top:8px"></div></div>${ib('more', 'margin-right:-8px')}</div>
+  <div style="display:grid;gap:8px">
+  <div class="dt">${M('play')}<div class="g"><b>1 серия</b><small>1,4 ГБ</small></div>${ib('trash_outline')}</div>
+  <div class="dt">${M('play')}<div class="g"><b>2 серия</b><small>1,38 ГБ</small></div>${ib('trash_outline')}</div>
+  <div class="dt" style="flex-wrap:wrap">${M('download')}<div class="g"><b>3 серия</b><small>64 % · осталось 3 мин</small></div>${ib('close')}<div class="prog" style="--w:64%;flex:1 0 100%;margin:0 12px 6px 0"></div></div>
+  <div class="dt"><span class="er">${M('alert')}</span><div class="g"><b>4 серия</b><small class="er" style="color:#ffb4ab">Нет соединения</small></div>${ib('refresh_20')}${ib('more', 'margin-left:-8px')}</div></div></div>`;
+const downloads = frame(`<div class="scr">${dlBody}</div>`);
+const dlMenu = sheet(`<div class="scr">${dlBody}</div>`, `<div class="x" style="gap:16px;padding:0 4px 16px">${th('poster2c', 40)}<div class="g"><b style="font-size:16px;font-weight:500;display:block">Ледяная стена 2</b><span class="t2">AniLiberty · 4 серии · 4,1 ГБ</span></div></div>
+  <div class="sgrp"><div class="sr">${ic('open_in_new')}<span class="g">К релизу</span></div><div class="sr">${ic('refresh_20')}<span class="g">Повторить упавшие</span></div><div class="sr er">${M('trash_outline')}<span class="g">Удалить все серии</span></div></div>`);
+
+// ── 7. Настройки ──
+const set = (title, body) => frame(`<div class="scr">${bar(title)}${body}</div>`);
+const sRoot = set('Настройки', `${list(li(ic('profile'), 'Аккаунт', 'Вход в Anixart и пароль', chev))}
+  ${list(li(ic('preference_playback'), 'Воспроизведение', 'Качество, следующая серия и заставки', chev) + li(ic('preference_appearance'), 'Интерфейс', 'Тема и то, с чего начинаются разделы', chev) + li(ic('preference_data'), 'Данные', 'Скачанное и кэш на этом устройстве', chev), 'margin-top:12px')}
+  ${list(li(ic('info_outline'), 'О приложении', 'Версия и сервер', chev), 'margin-top:12px')}`);
+const sAccount = set('Аккаунт', `<div class="x p" style="gap:16px;align-items:flex-start;padding-top:4px"><div class="av" style="width:56px;height:56px">${M('profile', 28)}</div><div class="g"><b style="font-size:16px;line-height:24px;font-weight:500;display:block">Вход в аккаунт Anixart</b><span class="t2">Списки, избранное и профиль — после входа. Каталог, поиск и релизы работают и без него.</span></div></div>
+  <div class="p" style="display:grid;gap:12px;padding-top:20px"><div class="tf focus"><div class="in"><small>Логин или почта</small><span class="val">liebe<i></i></span></div></div><div class="tf"><div class="in">Пароль</div>${ib('eye_off_outline', 'margin-right:-12px')}</div><div class="b filled" style="margin-top:4px">Войти</div>
+  <div class="x" style="justify-content:space-between;margin:0 -12px"><span class="txt">Создать аккаунт</span><span class="txt">Забыли пароль?</span></div></div>
+  <div class="note">Вход по логину и паролю. Вход через соцсети пока не поддерживается.</div>`);
+const tog = (t, s, on) => `<div class="li tall"><div class="g"><b>${t}</b><small>${s}</small></div><div class="sw${on ? ' on' : ''}"></div></div>`;
+const sPlayback = set('Воспроизведение', `<div class="lbl" style="padding-top:4px">Качество по умолчанию</div><div class="p"><div class="seg"><span>2160p</span><span class="on">1080p</span><span>720p</span><span>480p</span></div></div><div class="note">Если у серии нет такого качества, включится ближайшее.</div>
+  <div class="lbl">Серии</div>${list(tog('Включать следующую серию', 'Через 10 секунд после конца серии', 1) + tog('Пропускать опенинг и эндинг', 'Где у серии есть метки; с кнопкой «Отмена»', 0) + tog('Запоминать озвучку и источник', 'Релиз откроется в той же озвучке', 1))}
+  <div class="lbl">Перемотка заставки без меток</div><div class="p"><div class="tf" style="width:140px"><div class="in"><span class="val">85</span></div><span>сек</span></div></div><div class="note">Секунд на кнопке «+N». От 5 до 239, обычно 85.</div>`);
+const tp = (bg, side, c) => `<i style="background:linear-gradient(90deg, ${side} 26%, ${bg} 26%)"><span style="position:absolute;left:36%;right:10%;top:22%;height:14px;border-radius:4px;background:${c}"></span><span style="position:absolute;left:36%;right:10%;top:52%;height:14px;border-radius:4px;background:${c}"></span></i>`;
+const sInterface = set('Интерфейс', `<div class="lbl" style="padding-top:4px">Тема</div>
+  <div class="theme"><div class="on"><i style="background:linear-gradient(135deg,#fcfcfc 50%,#121212 50%)"></i>Как в системе</div><div>${tp('#121212', '#1b1b1b', '#2b2b2b')}Тёмная</div><div>${tp('#fcfcfc', '#f0f0f0', '#e2e2e2')}Светлая</div><div>${tp('#000', '#0a0a0a', '#1a1a1a')}Чёрная</div></div>
+  <div class="lbl">При запуске</div>${list(li('', 'Каталог открывается на вкладке', 'Последняя открытая', chev) + li('', 'Списки открываются на вкладке', 'Последняя открытая', chev))}<div class="note">Действует со следующего запуска.</div>`);
+const sData = set('Данные', `<div class="lbl" style="padding-top:4px">Загрузки</div>${list(li('', 'Скачанные серии', '4 серии · 4,1 ГБ', `<span class="bt">Открыть</span>`) + li('', 'Каталог загрузок', 'По умолчанию для этой системы', `<span class="txt">Показать</span>`))}
+  <div class="lbl">Кэш</div>${list(li('', 'Кэш картинок', '237,5 МБ, 5188 файлов', `<span class="txt">Очистить</span>`))}<div class="note">Уменьшенные постеры: с ними каталог открывается быстрее.</div>`);
+const sAbout = set('О приложении', `<div class="x p" style="gap:16px;padding-top:4px"><div class="av" style="width:56px;height:56px;border-radius:16px;background:#e5484d"></div><div class="g"><h3>AnixApp 0.1.0</h3><span class="t2">Неофициальный клиент Anixart для macOS, Windows и Android</span></div></div>
+  <div class="lbl">Сервер</div>${list(li('', 'Адрес API', 'https://api-s.anixsekai.com'))}<div class="note">Зеркала API переключаются сами, когда основное не отвечает.</div>`);
+
+// ── 8. Недостающие состояния и светлая тема ──
+const relIn = frame(relUnder.replace('<div class="tiles"><span>', '<div class="tiles"><span style="background:var(--sc);color:var(--on-sc)">').replace(/В список<\/span>/, '<span class="x" style="gap:6px"><i class="dot" style="background:#73c978;width:8px;height:8px"></i>Смотрю</span></span>'));
+const relAnn = scr(`<div class="hero"><div class="top"><span class="ibt">${M('arrow_back_black_24')}</span><span class="g"></span><span class="ibt">${M('info_outline')}</span><span class="ibt">${M('more')}</span></div><div class="ttl"><h3 style="font-size:28px;line-height:36px">Ледяная стена 3</h3><div class="t2" style="padding-top:2px">Koori no Jouheki 3rd Season</div><div class="x t2" style="gap:8px;padding-top:8px"><span class="badge">16+</span>Сериал · анонс</div></div></div>
+  <div class="stats"><div><b>Зима 2027</b><small>выход</small></div><div><b>12</b><small>серий</small></div><div><b>Studio KAI</b><small>студия</small></div></div>
+  <div class="p" style="padding-top:20px"><div class="b" style="background:var(--s2);color:var(--tx2)">${M('clock', 22)}Релиз ещё не вышел</div>
+  <div class="tiles"><span>${M('bookmarks', 22)}В планы</span><span>${M('heart_outline', 22)}1 204</span><span>${M('comment_outline', 22)}37</span></div></div>
+  ${sech('Об аниме', 1)}<div class="p">Третий сезон истории Коюки Хикавы и её одноклассников. Дата выхода и число серий объявлены, озвучки появятся после премьеры.</div>
+  <div class="p x" style="gap:8px;padding-top:14px;overflow:hidden">${GENRES.map((g) => chip(g)).join('')}</div>`);
+const ovIn = scr(`${srow}${sech('Продолжить просмотр')}
+  ${list(`<div class="li" style="min-height:88px">${th('poster2c')}<div class="g"><b>Ледяная стена 2</b><small>3 серия · осталось 12 мин</small><div class="prog" style="--w:48%;margin-top:8px"></div></div><span class="ibt" style="background:var(--sc);color:var(--on-sc)">${M('play', 20)}</span></div>`)}
+  ${sech('Рекомендации', 1)}<div class="p t2" style="margin-top:-10px;padding-bottom:12px">По вашим оценкам и спискам</div><div class="rail p">${[R[4], R[2], R[0], R[5]].map((r) => po(r)).join('')}</div>
+  ${sech('Популярное', 1)}<div class="rail p">${R.slice(0, 4).map((r) => po(r)).join('')}</div>`, 0);
+const profEmpty = scr(`${bar('Liebe')}${tabs(PT, 2)}<div class="empty" style="padding-top:72px"><div class="ic" style="background:var(--s2);color:var(--tx2)">${M('collection', 32)}</div><div style="font-size:22px;line-height:28px">Коллекций пока нет</div><div class="t2">Здесь появятся коллекции, которые создаст Liebe.</div></div>`, 3);
+const light = (h) => h.replace('class="fr m3e"', 'class="fr m3e light"');
+
+const col = (t, h, w = 300) => `<div class="pcol" style="width:${w}px"><div class="ptag">${t}</div>${h}</div>`;
+const ROWS = [
+  ['1. Обзор и каталог', [['<b>Обзор</b> — утверждён', base['Обзор']], ['<b>Обзор</b>, ниже — «Обсуждают», «Смотрят сейчас»', ov2], ['<b>Обзор</b>, конец — коллекции и комментарии недели', ov3], ['<b>Каталог</b> — утверждён', base['Каталог']], ['<b>Действия с карточкой</b> — по долгому нажатию', cardSheet]]],
+  ['2. Релиз', [['<b>Релиз</b> — утверждён', base['Релиз — большая обложка']], ['<b>Релиз</b>, ниже — утверждён', base['Релиз, ниже по странице']], ['<b>Релиз</b> — кадры, связанные, рекомендации', rel3], ['<b>Релиз</b> — коллекции и комментарии', rel4], ['<b>Выбор статуса</b> — утверждён', base['Выбор статуса']], ['<b>Названия</b> — диалог', titles]]],
+  ['3. Серии, озвучка, плеер', [['<b>Серии</b> — состояния: скачана, качается, в очереди, сбой', episodes], ['<b>Озвучка</b>', voices], ['<b>Плеер</b>', player(), 600], ['<b>Плеер</b> — следующая серия сама', player(`<div class="cd">Следующая серия через 7 с <span>Отмена</span></div>`), 600]]],
+  ['4. Поиск, фильтр и подразделы', [['<b>Поиск</b> до ввода', search0], ['<b>Поиск</b> — результаты', search1], ['<b>Фильтр</b>, верх — сюда переехал порядок выдачи', filter1], ['<b>Фильтр</b>, низ', filter2], ['<b>Популярное</b>', popular], ['<b>Расписание</b>', schedule], ['<b>Коллекции</b>', collections], ['<b>Коллекция</b>', collection]]],
+  ['5. Списки и профиль', [['<b>Списки</b> без входа', listsOut], ['<b>Списки</b> со входом <i>(по коду)</i>', listsIn], ['<b>Профиль</b> — шапка, друзья, показатели', prof1], ['<b>Профиль</b> — списки, вкусы, динамика', prof2], ['<b>Профиль</b> — последние оценки, «Смотрел недавно»', prof3], ['<b>Оценки</b>', profVotes], ['<b>Комментарии</b> профиля', profComments], ['<b>Друзья</b>', profFriends], ['<b>Закрытый профиль</b>', profClosed], ['<b>Редактор профиля</b> <i>(по коду)</i>', profEdit]]],
+  ['6. Комментарии и загрузки', [['<b>Комментарии</b>', comments], ['<b>Загрузки</b>', downloads], ['<b>Загрузки</b> — действия с группой', dlMenu]]],
+  ['8. Недостающие состояния', [['<b>Релиз в списке</b> — первая плитка показывает статус', relIn], ['<b>Релиз ещё не вышел</b>', relAnn], ['<b>Обзор</b> со входом — «Рекомендации» <i>(по коду)</i>', ovIn], ['<b>Профиль</b> — пустая вкладка «Коллекции»', profEmpty]]],
+  ['9. Светлая тема', [['<b>Обзор</b>', light(base['Обзор'])], ['<b>Каталог</b>', light(base['Каталог'])], ['<b>Релиз</b>', light(base['Релиз — большая обложка'])], ['<b>Выбор статуса</b>', light(base['Выбор статуса'])], ['<b>Серии</b>', light(episodes)], ['<b>Фильтр</b>', light(filter1)], ['<b>Профиль</b>', light(prof1)], ['<b>Воспроизведение</b>', light(sPlayback)]]],
+  ['7. Настройки', [['<b>Настройки</b>', sRoot], ['<b>Аккаунт</b>', sAccount], ['<b>Воспроизведение</b>', sPlayback], ['<b>Интерфейс</b>', sInterface], ['<b>Данные</b>', sData], ['<b>О приложении</b>', sAbout]]],
+];
+document.getElementById('out').innerHTML = ROWS.map(([t, cells]) => `<h2>${t}</h2><div class="prow">${cells.map(([c, h, w]) => col(c, h, w)).join('')}</div>`).join('');
+</script>
+</body>
+</html>

@@ -1,0 +1,16 @@
+{
+  "name": "anixapp-scripts",
+  "private": true,
+  "description": "Скрипты разработки вне рантайма: генератор значков, проверки CSS",
+  "type": "module",
+  "scripts": {
+    "gen-icons": "node gen-icons.mjs",
+    "lint-css": "stylelint --config .stylelintrc.json ../ui/styles/app.css",
+    "css-dead": "node css-dead.cjs"
+  },
+  "devDependencies": {
+    "@material-symbols/svg-600": "0.49.0",
+    "postcss": "^8.5.35",
+    "stylelint": "^16.26.1"
+  }
+}

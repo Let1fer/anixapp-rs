@@ -1,0 +1,237 @@
+/* Страница релиза: перекомпоновка — стенд. Окна — настоящие ширины,
+   раскладка — запросы к контейнеру окна и панели, так что ползунок
+   перестраивает её честно, как приложение при смене размера окна. */
+:root { color-scheme: dark; }
+body.rl { margin: 0; padding: 32px 40px 80px; background: #0b0b0c; color: #e6e0e9; font: 16px/24px Roboto, system-ui, sans-serif; }
+.rl h1 { font: 400 32px/40px Roboto; margin: 0 0 12px; }
+.rl h2 { font: 400 24px/32px Roboto; margin: 40px 0 12px; }
+.rl .lead { max-width: 1100px; color: #cec8d3; margin: 0 0 10px; }
+.rl .lead b { color: #e6e0e9; font-weight: 500; }
+.rl kbd { font: 500 12px/18px Roboto; padding: 0 6px; border: 1px solid #49454e; border-radius: 6px; }
+
+.ctl { display: grid; grid-template-columns: 90px 1fr; gap: 10px 16px; align-items: center; margin: 20px 0 12px; position: sticky; top: 0; z-index: 5; background: #0b0b0c; padding: 12px 0; }
+.ctl > span { color: #8f8a94; font-size: 14px; }
+.seg { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.seg button { font: 500 14px/20px Roboto; color: #e6e0e9; background: #1b1b1b; border: 1px solid #49454e; border-radius: 8px; padding: 6px 14px; cursor: pointer; }
+.seg button.on { background: #4a4458; border-color: #4a4458; color: #e8def8; }
+.seg button b { font-weight: 700; margin-right: 6px; }
+.seg input[type=range] { width: 420px; accent-color: #d0bcff; }
+.seg output { font: 500 14px/20px Roboto; min-width: 120px; }
+.what { max-width: 1100px; color: #cec8d3; min-height: 48px; margin-bottom: 12px; }
+.what b { color: #e6e0e9; font-weight: 500; }
+.note { color: #8f8a94; font-size: 14px; }
+
+/* ── окно ── */
+.scale { overflow: hidden; border-radius: 12px; box-shadow: 0 0 0 1px #2b2b2b; }
+.win {
+  --bg: #121212; --surface: #1b1b1b; --raised: #2b2b2b; --hover: #313131; --sep: #49454e;
+  --tx: #e6e0e9; --t2: #cec8d3; --dim: #8f8a94; --acs: #4a4458; --aco: #e8def8; --pri: #e6e0e9; --on-pri: #1d1b20;
+  container: win / inline-size;
+  position: relative; height: 900px; background: #1b1b1b; color: var(--tx); transform-origin: 0 0; overflow: hidden;
+  font: 16px/24px Roboto, system-ui, sans-serif; letter-spacing: 0;
+}
+.win svg { flex: none; }
+.rail { position: absolute; left: 0; top: 0; bottom: 0; width: 80px; display: flex; flex-direction: column; align-items: center; gap: 4px; padding-top: 20px; font: 500 12px/16px Roboto; color: var(--t2); }
+.rail > div { display: flex; flex-direction: column; align-items: center; gap: 4px; height: 56px; }
+.rail > div i { display: grid; place-items: center; width: 56px; height: 32px; border-radius: 16px; }
+.rail > div.on i { background: var(--acs); color: var(--aco); }
+.rail > div.on { color: var(--tx); font-weight: 700; }
+.rail .g { flex: 1; }
+.top { position: absolute; left: 96px; right: 24px; top: 0; height: 76px; display: flex; align-items: center; gap: 16px; }
+.top .srch { flex: 0 1 560px; height: 48px; border-radius: 24px; background: #2b2b2b; display: flex; align-items: center; gap: 12px; padding: 0 20px; color: var(--dim); }
+.top .g { flex: 1; }
+.top .in { height: 40px; padding: 0 24px; border-radius: 20px; background: var(--acs); color: var(--aco); font-weight: 500; display: grid; place-items: center; }
+.panes { position: absolute; left: 96px; right: 24px; top: 76px; bottom: 24px; display: flex; gap: 16px; justify-content: center; }
+.pane { container: pane / inline-size; position: relative; isolation: isolate; flex: 1 1 auto; min-width: 0; background: var(--bg); border-radius: 28px; padding: 24px; overflow: hidden; }
+.eps { display: none; flex: 0 0 400px; background: var(--bg); border-radius: 28px; padding: 24px; overflow: hidden; }
+@container win (min-width: 1280px) {
+  .panes { max-width: 1600px; margin: 0 auto; }
+  .eps { display: block; }
+  .no-pane-only { display: none !important; }
+}
+@container win (max-width: 1279px) { .pane-only { display: none !important; } }
+/* Г: панель «Серии» с 1360 и шириной 360 — основная панель при росте окна
+   не сужается (на 1360 ей остаётся 864, широкой шапке нужно 848). */
+.panes.late .eps { flex-basis: 360px; box-sizing: border-box; }
+@container win (min-width: 1280px) and (max-width: 1359px) {
+  .panes.late .eps { display: none; }
+  .panes.late .LD .epb.no-pane-only { display: flex !important; }
+}
+
+/* размытая обложка — как в приложении (зона T), упрощённо */
+.bd { position: absolute; inset: 0 0 auto 0; height: 460px; z-index: -1; overflow: hidden;
+  -webkit-mask: linear-gradient(#000 30%, transparent); mask: linear-gradient(#000 30%, transparent); }
+.bd i { position: absolute; inset: -60px; background: var(--cover) 0 -40%/1000px auto no-repeat; filter: blur(32px); opacity: .55; }
+.bd::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to right, rgb(18 18 18 / 10%), rgb(18 18 18 / 85%) 85%); }
+
+/* ── общие части ── */
+.x { display: flex; align-items: center; }
+.g1 { flex: 1; min-width: 0; }
+.ib { display: grid; place-items: center; width: 48px; height: 48px; color: var(--t2); flex: none; }
+.poster { width: 200px; aspect-ratio: 2 / 3; border-radius: 16px; background: var(--cover) center/cover; box-shadow: inset 0 0 0 1px rgb(230 224 233 / 8%); flex: none; }
+.ttl { display: flex; align-items: flex-start; gap: 4px; }
+.ttl h3 { flex: 1; min-width: 0; margin: 0; font: 400 clamp(28px, 4.6cqi, 36px)/1.22 Roboto; hyphens: manual; text-wrap: balance; }
+.ttl .ib { margin-top: -2px; }
+.meta { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; color: var(--t2); padding-top: 4px; }
+.badge { font: 700 12px/16px Roboto; padding: 1px 6px; border: 1.5px solid var(--t2); border-radius: 6px; }
+.stats { display: flex; flex-wrap: wrap; row-gap: 12px; padding-top: 20px; }
+.stats > div { padding: 0 20px; text-align: center; border-left: 1px solid var(--sep); }
+.stats > div:first-child { padding-left: 0; border-left: 0; }
+.stats b { display: block; font: 500 18px/24px Roboto; white-space: nowrap; }
+.stats small { display: block; font-size: 14px; line-height: 20px; color: var(--t2); white-space: nowrap; }
+.play { display: flex; align-items: center; justify-content: center; gap: 12px; height: 56px; padding: 0 28px; border-radius: 28px; background: var(--pri); color: var(--on-pri); font: 500 18px/24px Roboto; white-space: nowrap; }
+.play.dbl { height: 64px; border-radius: 32px; justify-content: flex-start; padding: 0 24px 0 20px; }
+.play.dbl .lb { display: flex; flex-direction: column; min-width: 0; text-align: left; }
+.play.dbl .lb small { font: 400 13px/18px Roboto; color: #49454e; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; display: flex; align-items: center; gap: 6px; }
+.mp { display: inline-block; width: 32px; height: 4px; border-radius: 2px; background: rgb(29 27 32 / 20%); position: relative; overflow: hidden; flex: none; }
+.mp::after { content: ''; position: absolute; inset: 0 auto 0 0; width: var(--w, 50%); background: currentColor; }
+.cap { display: flex; align-items: center; gap: 8px; justify-content: center; color: var(--t2); font-size: 14px; line-height: 20px; padding-top: 8px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.cap .mp { background: rgb(230 224 233 / 20%); width: 40px; }
+.tiles { display: flex; gap: 6px; }
+.tile { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; min-width: 80px; height: 56px; padding: 0 10px; border-radius: 16px; background: var(--raised); font: 500 14px/20px Roboto; white-space: nowrap; flex: none; }
+.tile.h64 { height: 64px; }
+.rows { border-radius: 16px; overflow: hidden; display: flex; flex-direction: column; gap: 2px; }
+.row { display: flex; align-items: center; gap: 16px; height: 64px; padding: 0 16px 0 20px; background: var(--surface); }
+.row .g1 b { display: block; font-weight: 400; }
+.row .g1 small { display: block; color: var(--t2); font-size: 14px; line-height: 20px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.voiceline { display: flex; align-items: center; gap: 10px; color: var(--t2); padding-top: 16px; font-size: 14px; }
+.voiceline .mp { background: rgb(230 224 233 / 20%); width: 40px; }
+.sech { display: flex; align-items: center; justify-content: space-between; margin: 32px 0 8px; }
+.sech h4 { margin: 0; font: 400 24px/32px Roboto; }
+.desc { color: var(--tx); max-width: 760px; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 4; overflow: hidden; }
+.more { font-weight: 500; padding-top: 8px; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; padding-top: 16px; }
+.chip { height: 32px; padding: 0 14px; border: 1px solid var(--sep); border-radius: 8px; display: grid; place-items: center; font: 500 14px/20px Roboto; }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; }
+@container pane (max-width: 699px) { .two { grid-template-columns: 1fr; gap: 0; } }
+.bars { display: flex; flex-direction: column; gap: 10px; flex: 1; }
+.bars div { display: flex; align-items: center; gap: 12px; font-size: 12px; color: var(--t2); }
+.bars i { flex: 1; height: 8px; border-radius: 4px; background: var(--raised); position: relative; overflow: hidden; }
+.bars i::after { content: ''; position: absolute; inset: 0 auto 0 0; width: var(--w); background: var(--tx); border-radius: 4px; }
+.lbar { display: flex; gap: 2px; height: 16px; border-radius: 8px; overflow: hidden; }
+.leg { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px 16px; padding-top: 16px; font-size: 14px; }
+.leg span { display: inline-block; width: 10px; height: 10px; border-radius: 5px; margin-right: 8px; }
+.ep-h { display: flex; align-items: center; justify-content: space-between; margin: -4px 0 12px; }
+.ep-h h4 { margin: 0; font: 400 24px/32px Roboto; }
+.ep-v { display: flex; align-items: center; gap: 12px; height: 56px; padding: 0 16px; border-radius: 16px; background: var(--surface); margin-bottom: 12px; }
+.ep-v small { color: var(--t2); font-size: 14px; }
+.ep { display: flex; flex-direction: column; justify-content: center; height: 48px; padding: 0 16px; border-radius: 4px; background: var(--surface); margin-bottom: 2px; }
+.ep:first-of-type { border-radius: 16px 16px 4px 4px; }
+.ep.on { background: var(--acs); color: var(--aco); }
+.ep small { font-size: 12px; line-height: 16px; color: var(--t2); }
+.ep.on small { color: inherit; }
+
+/* ════ Сейчас — как в приложении ════ */
+.L0 .hero { display: flex; gap: 28px; align-items: flex-start; }
+.L0 .info { flex: 1; min-width: 0; }
+.L0 .act { display: flex; flex-wrap: wrap; gap: 12px; padding-top: 24px; align-items: flex-start; }
+.L0 .act .pw { display: flex; flex-direction: column; flex: 0 1 360px; min-width: 260px; }
+.L0 .act .play { flex: none; }
+.L0 .rows { margin-top: 16px; max-width: 560px; }
+@container win (min-width: 1280px) { .L0 .act .pw { flex: 0 0 auto; } }
+
+/* ════ А. Карточка действий ════
+   Главная кнопка, плитки и строки «Серии / Озвучка» — один блок постоянной
+   ширины 344 и постоянного устройства. Меняется только его место: третьей
+   колонкой шапки, где для неё есть 940 px панели, иначе — под показателями. */
+.LA .hero { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 0 28px; align-items: start; }
+.LA .card { grid-column: 2; width: min(344px, 100%); display: flex; flex-direction: column; gap: 10px; padding-top: 24px; }
+.LA .card .tiles { display: grid; grid-template-columns: repeat(4, 1fr); }
+.LA .card .tile { min-width: 0; padding: 0 4px; font-size: 13px; }
+.LA .card .rows { margin-top: 2px; }
+@container pane (min-width: 940px) {
+  .LA .hero { grid-template-columns: 200px minmax(0, 1fr) 344px; }
+  .LA .card { grid-column: 3; grid-row: 1; padding-top: 0; }
+}
+
+/* ════ Б. Ряд действий во всю ширину ════
+   Шапка — постер и сведения, вместе с началом описания: колонка рядом с
+   постером занята по его высоте. Под шапкой — одна строка действий во всю
+   ширину панели; на узкой панели она переносится целыми группами. */
+.LB .hero { display: flex; gap: 28px; align-items: flex-start; }
+.LB .info { flex: 1; min-width: 0; }
+.LB .info .desc { -webkit-line-clamp: 3; margin-top: 20px; color: var(--t2); }
+.LB .bar { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-top: 24px; }
+.LB .bar .play { flex: 0 1 340px; min-width: 280px; }
+.LB .bar .tiles .tile { height: 64px; }
+.LB .bar .nav { display: flex; gap: 8px; margin-left: auto; }
+.LB .navc { display: flex; align-items: center; gap: 12px; height: 64px; padding: 0 12px 0 16px; border-radius: 16px; background: var(--surface); min-width: 0; }
+.LB .navc .g1 b { display: block; font-weight: 400; font-size: 15px; line-height: 20px; }
+.LB .navc .g1 small { display: block; color: var(--t2); font-size: 13px; line-height: 18px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+@container pane (max-width: 1099px) { .LB .bar .nav { margin-left: 0; flex: 1 1 100%; } .LB .bar .nav .navc { flex: 1 1 0; } }
+@container pane (max-width: 699px) { .LB .bar .play { flex-basis: 100%; } .LB .hero .poster { width: 160px; } }
+
+/* ════ В. Боковая колонка ════
+   Постер и всё, что с ним делают, — одной колонкой слева, во всю её ширину;
+   справа — о чём релиз. Колонка не шире 240 и не уже 200, на любой ширине
+   окна у неё одно устройство. */
+.LC { display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 0 32px; align-items: start; }
+.LC .side { display: flex; flex-direction: column; gap: 10px; }
+.LC .side .poster { width: 100%; margin-bottom: 6px; }
+.LC .side .play { padding: 0 16px; font-size: 16px; }
+.LC .side .cap { justify-content: flex-start; padding: 0 4px; font-size: 13px; }
+.LC .side .tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.LC .side .tile { min-width: 0; height: 56px; padding: 0 6px; font-size: 13px; overflow: hidden; }
+.LC .side .rows .row { height: 56px; padding: 0 12px 0 14px; gap: 12px; }
+.LC .main .sech:first-of-type { margin-top: 28px; }
+@container pane (max-width: 819px) { .LC { grid-template-columns: 200px minmax(0, 1fr); gap: 0 24px; } .LC .ttl h3 { font-size: 30px; line-height: 38px; } }
+
+/* сетка всех окон */
+.grid { display: grid; grid-template-columns: 150px repeat(6, max-content); gap: 14px 12px; align-items: start; }
+.grid .th { font: 500 13px/18px Roboto; color: #cec8d3; }
+.grid .th small { display: block; color: #8f8a94; font-weight: 400; }
+.grid .tn { font: 500 14px/20px Roboto; color: #e6e0e9; padding-top: 4px; }
+.grid .tn small { display: block; color: #8f8a94; font-weight: 400; font-size: 12px; line-height: 16px; }
+.grid a { display: block; }
+
+/* ════ Г. Серии кнопкой ════
+   Строк «Серии / Озвучка» нет: рядом с главной кнопкой — тональная «Серии».
+   Одна раскладка на все ширины: рядом с обложкой — название и кнопки
+   (прижаты к низу обложки), под обложкой во всю ширину — показатели и
+   плитки по четыре равные колонки, не шире 720. */
+.LD .hero { display: grid; grid-template-columns: 160px minmax(0, 1fr); grid-template-rows: auto 1fr auto auto;
+  grid-template-areas: "poster head" "poster act" "stats stats" "tiles tiles"; column-gap: 28px; align-items: start; }
+.LD .poster { grid-area: poster; width: 160px; min-height: 240px; aspect-ratio: auto; align-self: stretch; }
+.LD .ttl h3 { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; }
+.LD .head { grid-area: head; min-width: 0; }
+.LD .act { grid-area: act; align-self: end; display: flex; flex-direction: column; padding-top: 16px; width: 100%; }
+.LD .pr { display: flex; gap: 8px; }
+.LD .pr .play { flex: 1; min-width: 0; padding: 0 20px; }
+.LD .epb { display: flex; align-items: center; gap: 8px; height: 56px; padding: 0 20px 0 16px; border-radius: 28px; background: var(--acs); color: var(--aco); font: 500 16px/24px Roboto; flex: none; }
+.LD .cap { justify-content: flex-start; padding: 8px 4px 0; }
+.LD .stats { grid-area: stats; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); padding-top: 24px; width: 100%; }
+.LD .stats > div { min-width: 0; padding: 0 8px; }
+.LD .stats b, .LD .stats small { overflow: hidden; text-overflow: ellipsis; }
+.LD .tiles { grid-area: tiles; display: grid; grid-template-columns: repeat(4, 1fr); width: 100%; padding-top: 16px; container-type: inline-size; }
+@container (min-width: 600px) { .LD .tile { flex-direction: row; gap: 10px; } }
+.LD .desc { max-width: none; }
+.LD .tile { min-width: 0; }
+/* Широкая панель: колонке у обложки хватает места (≥ 570) на показатели
+   в одну строку — тогда всё рядом с обложкой, как было. */
+@container pane (min-width: 800px) {
+  .LD .hero { grid-template-columns: 200px minmax(0, 1fr); grid-template-rows: auto auto auto 1fr;
+    grid-template-areas: "poster head" "poster stats" "poster act" "poster tiles"; }
+  .LD .poster { width: 200px; min-height: 300px; }
+  .LD .stats { padding-top: 20px; }
+  .LD .stats > div { padding: 0 16px; text-align: left; }
+  .LD .stats > div:first-child { padding-left: 0; }
+  .LD .act { align-self: start; padding-top: 24px; }
+  .LD .cap { padding-bottom: 12px; }
+  .LD .tiles { padding-top: 0; }
+}
+/* Средне: колонке у обложки не хватает на всё в ряд, но хватает на 4
+   показателя — обложка крупнее, плитки квадратом 2×2 рядом с ней. */
+@container pane (min-width: 640px) and (max-width: 799px) {
+  .LD .hero { grid-template-columns: 240px minmax(0, 1fr); grid-template-rows: auto auto auto 1fr;
+    grid-template-areas: "poster head" "poster stats" "poster act" "poster tiles"; }
+  .LD .poster { width: 240px; min-height: 360px; }
+  .LD .stats { padding-top: 16px; width: 100%; }
+  .LD .act { align-self: start; padding-top: 20px; width: 100%; }
+  .LD .cap { padding-bottom: 12px; }
+  .LD .tiles { grid-template-columns: repeat(2, 1fr); gap: 6px; width: 100%; padding-top: 0; }
+  .LD .tile { flex-direction: row; justify-content: flex-start; gap: 10px; height: 48px; padding: 0 14px; }
+}
+@container pane (max-width: 640px) {
+  .LD .epb { width: 56px; padding: 0; justify-content: center; }
+  .LD .epb span { display: none; }
+}

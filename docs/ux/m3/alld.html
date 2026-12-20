@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Остальные экраны, десктоп</title>
+<link rel="stylesheet" href="rb-local.css">
+<link rel="stylesheet" href="ds-desk.css">
+<style>
+  /* Дополнения к ds-desk.css. Плашки и карточки на панели — на ступень светлее её. */
+  .m3e { --pl: #1b1b1b; }
+  .m3e .search .val { color: var(--tx); display: flex; align-items: center; flex: 1; }
+  .m3e .search .val i { width: 2px; height: 20px; margin-left: 1px; background: var(--ac); }
+  .m3e .list { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2px; }
+  .m3e .li { display: flex; align-items: center; gap: 16px; min-height: 56px; padding: 8px 16px; border-radius: 4px; background: var(--pl); }
+  .m3e .li:first-child { border-radius: 20px 20px 4px 4px; }
+  .m3e .li:last-child { border-radius: 4px 4px 20px 20px; }
+  .m3e .li:only-child { border-radius: 20px; }
+  .m3e .li b { display: block; font-size: 16px; line-height: 24px; font-weight: 400; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .m3e .li small { font-size: 14px; line-height: 20px; color: var(--tx2); }
+  .m3e .li.cur { background: var(--sc); color: var(--on-sc); }
+  .m3e .li.cur small { color: inherit; }
+  .m3e .cardp { border-radius: 20px; background: var(--pl); }
+  .m3e .sgrp { border-radius: 20px; background: var(--pl); overflow: hidden; }
+  .m3e .sgrp .sr { height: 48px; }
+  .m3e .chip.sel { box-shadow: none; background: var(--sc); color: var(--on-sc); padding-left: 8px; }
+  .m3e .av { flex: none; width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; background: var(--sc); color: var(--on-sc); font-weight: 500; }
+  .m3e .th { flex: none; width: 40px; height: 60px; border-radius: 8px; object-fit: cover; display: block; }
+  .m3e .bdg { display: inline-block; padding: 0 6px; border-radius: 6px; font-size: 11px; line-height: 16px; font-weight: 500; background: var(--sc); color: var(--on-sc); vertical-align: 1px; }
+  .m3e .txt { display: inline-flex; align-items: center; height: 40px; padding: 0 12px; color: var(--ac); font-weight: 500; white-space: nowrap; }
+  .m3e .lbl { padding: 20px 4px 8px; font-weight: 500; color: var(--tx2); }
+  .m3e .note { padding: 8px 4px 0; color: var(--tx2); }
+  .m3e .seg { display: flex; height: 48px; padding: 4px; gap: 4px; border-radius: 24px; background: var(--s2); font-weight: 500; }
+  .m3e .seg span { flex: 1; display: grid; place-items: center; border-radius: 20px; color: var(--tx2); }
+  .m3e .seg .on { background: var(--sc); color: var(--on-sc); }
+  .m3e .tf { display: flex; align-items: center; gap: 12px; height: 56px; padding: 0 16px; border-radius: 16px; background: var(--s2); color: var(--tx2); font-size: 16px; }
+  .m3e .sw { flex: none; width: 52px; height: 32px; border-radius: 16px; box-shadow: inset 0 0 0 2px #948f99; background: var(--s3); position: relative; }
+  .m3e .sw::after { content: ""; position: absolute; left: 8px; top: 8px; width: 16px; height: 16px; border-radius: 50%; background: #948f99; }
+  .m3e .sw.on { background: var(--ac); box-shadow: none; }
+  .m3e .sw.on::after { left: 24px; top: 4px; width: 24px; height: 24px; background: var(--on-ac); }
+  .m3e .statg { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
+  .m3e .statg > div { padding: 12px 16px; border-radius: 16px; background: var(--pl); }
+  .m3e .statg b { display: block; font-size: 22px; line-height: 28px; font-weight: 400; }
+  .m3e .statg span { color: var(--tx2); }
+  .m3e .cov { position: relative; height: 200px; border-radius: 20px; overflow: hidden; }
+  .m3e .cov img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .m3e .cov .cap { position: absolute; inset: auto 0 0; padding: 40px 16px 12px; background: linear-gradient(to top, rgb(0 0 0 / 78%), transparent); color: #fff; font-size: 16px; font-weight: 500; }
+  .m3e .cov .cnt { position: absolute; right: 8px; top: 8px; display: flex; gap: 6px; }
+  .m3e .cov .cnt span { display: inline-flex; align-items: center; gap: 4px; height: 24px; padding: 0 8px; border-radius: 12px; background: rgb(0 0 0 / 60%); color: #fff; font-size: 12px; }
+  .m3e .dt { display: flex; align-items: center; gap: 12px; min-height: 56px; padding: 6px 4px 6px 16px; border-radius: 16px; background: var(--s2); }
+  .m3e .dt b { display: block; font-weight: 500; }
+  .m3e .dt small { font-size: 12px; line-height: 16px; color: var(--tx2); }
+  .m3e .ok { color: #84dc94; }
+  .m3e .er { color: #ffb4ab; }
+  .m3e .vt { display: flex; align-items: center; gap: 6px; color: var(--tx2); font-weight: 500; }
+  .m3e .day { text-align: center; font-weight: 500; color: var(--tx2); padding: 6px 0; border-radius: 16px; margin-bottom: 12px; }
+  .m3e .day.on { background: var(--sc); color: var(--on-sc); }
+  .m3e .po { min-width: 0; }
+  .m3e .hint { display: flex; align-items: center; gap: 12px; padding: 12px 4px 12px 16px; border-radius: 20px; background: var(--pl); color: var(--tx2); }
+</style>
+</head>
+<body>
+<h1>Остальные экраны на десктопе</h1>
+<p>Продолжение <a href="dsd.html" style="color:#bfaaff">страницы с «Обзором», «Каталогом» и релизом</a>: те же рейка, поиск и панели, окно 1440×900, тёмная тема. Нарисовано впервые — ждёт проверки.</p>
+<p><a href="all.html" style="color:#bfaaff">Все экраны телефона →</a></p>
+<div id="out"></div>
+<script type="module">
+import { M, LISTS, R, TABS, EPS, bars, lbar } from './ds-common.js';
+
+const NAVI = [['Обзор', 'home'], ['Каталог', 'discover'], ['Расписание', 'calendar'], ['Коллекции', 'collection'], ['Списки', 'bookmarks'], ['Загрузки', 'download'], ['Профиль', 'profile']];
+const ib = (i, st = '') => `<span class="ib" style="${st}">${M(i)}</span>`;
+const shell = (on, back, body, q = '') => `<div class="fr m3e"><div class="rail"><div style="height:48px;justify-content:center;color:var(--tx2)">${M('sort')}</div>${NAVI.map(([t, i]) => `<div class="${t === on ? 'on' : ''}"><i>${M(t === on && (i === 'home' || i === 'discover') ? i + '_filled' : i)}</i>${t}</div>`).join('')}<span class="g"></span><div class="${on === 'Настройки' ? 'on' : ''}"><i>${M('settings')}</i>Настройки</div></div>
+  <div class="main"><div class="top">${back ? ib('arrow_back_black_24', 'color:var(--tx)') : ''}<div class="search" style="${back ? '' : 'margin-left:4px'}">${M('search')}${q ? `<span class="val">${q}<i></i></span>${M('close')}` : 'Поиск аниме'}</div><span class="g"></span><span class="b tonal">Войти</span></div>${body}</div></div>`;
+const po = ([p, t, e, g]) => `<div class="po"><img src="img/${p}.jpg" alt=""><b>${t}</b><small>${e}${g ? ` · ${g} ★` : ''}</small></div>`;
+const ORD = [0, 5, 4, 3, 2, 1, 4, 0, 3, 1, 5, 2];
+const many = (n, k = 0) => Array.from({ length: n }, (_, i) => R[ORD[(i + k) % 12]]);
+const sech = (t, tail = '') => `<div class="sech"><h4>${t}</h4>${tail}</div>`;
+const chip = (t, sel, lead = '') => `<span class="chip${sel ? ' sel' : lead ? ' ic' : ''}">${sel ? M('check', 18) : lead}${t}</span>`;
+const chev = `<span class="t2">${M('chevron_end')}</span>`;
+const ic = (i) => `<span class="t2">${M(i)}</span>`;
+const av = (t, s = 40) => `<div class="av" style="width:${s}px;height:${s}px;font-size:${Math.round(s * .4)}px">${t}</div>`;
+const th = (p) => `<img class="th" src="img/${p}.jpg">`;
+const li = (lead, main, sup = '', trail = '', cls = '') => `<div class="li ${cls}">${lead}<div class="g"><b>${main}</b>${sup ? `<small>${sup}</small>` : ''}</div>${trail}</div>`;
+const stars = (n) => `<span style="color:#ffd468;letter-spacing:1px">${'★'.repeat(n)}</span>`;
+const tabs = (items, on = 0, lead = '') => `<div class="tabs">${lead}${items.map((t, k) => `<span class="${k === on ? 'on' : ''}">${t}</span>`).join('')}</div>`;
+
+// Каталог с открытым фильтром: от 1200 фильтр — панель рядом с сеткой.
+const dCatalog = shell('Каталог', false, `<div class="panes" style="grid-template-columns:minmax(0,1fr) 360px"><div class="pane">
+  ${tabs(TABS, 0, `<i style="color:var(--tx)">${M('tune')}</i>`)}<div style="height:20px"></div>
+  <div class="grid" style="grid-template-columns:repeat(6,minmax(0,1fr))">${many(18).map(po).join('')}</div></div>
+  <div class="pane" style="display:flex;flex-direction:column">${sech('Фильтр', ib('close'))}
+  ${[['Статус', ['Вышел', 'Выходит', 'Анонс'], 1], ['Категория', ['Сериал', 'Фильм', 'OVA', 'Спешл'], 0], ['Сезон', ['Зима', 'Весна', 'Лето', 'Осень'], 3], ['Возраст', ['0+', '6+', '12+', '16+', '18+'], -1]].map(([t, c, s]) => `<div class="t2" style="padding:8px 0;font-weight:500">${t}</div><div class="x" style="gap:8px;flex-wrap:wrap;padding-bottom:6px">${c.map((x, k) => chip(x, k === s)).join('')}</div>`).join('')}
+  <div class="sgrp" style="margin-top:12px">${[['Порядок', 'По дате обновления'], ['Годы', 'Любые'], ['Жанры', 'драма, романтика'], ['Страна', 'Любая'], ['Студия', 'Любая'], ['Мои списки', 'Не исключать']].map(([t, v]) => `<div class="sr"><span class="g">${t}</span><small>${v}</small>${chev}</div>`).join('')}</div>
+  <span class="g"></span><div class="x" style="gap:8px"><span class="txt">Сбросить</span><span class="b xl filled g">Показать 148</span></div></div></div>`);
+
+const dSearch = shell('Каталог', true, `<div class="pane"><div class="x t2" style="height:40px;margin-top:-8px">Более 25 релизов<span class="g"></span>${ib('tune', 'margin-right:-12px')}</div>
+  <div class="grid">${[['p2', 'Наруто', '220 эп.', '4.7'], ['p5', 'Наруто x Нинку', '4 эп.', ''], ['p6', 'Боруто: День, когда Наруто стал хокагэ', '1 эп.', '4'], ['p1', 'Наруто: Ураганные хроники', '500 эп.', '4.8'], ['p4', 'Путь Наруто', '1 эп.', '4.6'], ['p3', 'Наруто: Пересечение дорог', '1 эп.', '4.1'], ...many(10, 3)].map(po).join('')}</div></div>`, 'наруто');
+
+const DAYS = ['Сегодня, ср', 'Четверг', 'Пятница', 'Суббота', 'Воскресенье', 'Понедельник', 'Вторник'];
+const dSchedule = shell('Расписание', false, `<div class="pane">
+  <div class="hint">${M('info_outline')}<span class="g">Дни в расписании — это выход серий в Японии и Китае. Озвучка и субтитры появляются позже.</span>${ib('close')}</div>
+  <div style="display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:12px;padding-top:20px">${DAYS.map((d, k) => `<div><div class="day${k === 0 ? ' on' : ''}">${d}</div><div style="display:grid;grid-template-columns:minmax(0,1fr);gap:16px">${many(k % 3 === 1 ? 2 : 3, k * 2).map(po).join('')}</div></div>`).join('')}</div></div>`);
+
+const COLL = [['banner', '18+ Запрещено Для Детей!', 'shedbu · 42 релиза', '351', '19 940'], ['p5', 'Лучшая романтика', 'полька · 86 релизов', '248', '19 615'], ['p6', 'Хэллоуин', 'Anixart · 46 релизов', '701', '19 602'], ['p3', 'Исекай без гарема', 'Rin · 31 релиз', '120', '18 004'], ['p1', 'Короткие сериалы на вечер', 'Kuro · 58 релизов', '96', '17 380'], ['p4', 'Меха, которую стоит увидеть', 'Gin · 24 релиза', '75', '16 912']];
+const dCollections = shell('Коллекции', false, `<div class="pane"><div class="x" style="padding-bottom:16px"><span class="chip dd">Лидеры рейтинга${M('arrow_drop_down', 18)}</span><span class="g"></span><span class="t2">150 463 всего</span></div>
+  <div class="three" style="gap:20px 12px">${COLL.map(([p, t, s, c, f]) => `<div><div class="cov" style="height:230px"><img src="img/${p}.jpg"><div class="cnt"><span>${M('comment_outline', 14)}${c}</span><span>★ ${f}</span></div><div class="cap">${t}</div></div><div class="t2" style="font-size:12px;padding:6px 4px 0">${s}</div></div>`).join('')}</div></div>`);
+
+const dCollection = shell('Коллекции', true, `<div class="pane"><div style="display:grid;grid-template-columns:420px minmax(0,1fr);gap:28px"><div class="cov" style="height:236px"><img src="img/banner.jpg"></div>
+  <div><h3>18+ Запрещено Для Детей!</h3><div class="t2" style="padding-top:4px">создана 28 октября 2020, обновлена 24 августа 2025</div>
+  <div class="tiles" style="margin-top:16px"><span>${M('star_border', 22)}19 973</span><span>${M('comment_outline', 22)}352</span><span>${M('shuffle', 22)}Случайный</span></div>
+  <div style="padding-top:16px;font-size:16px;line-height:24px;max-width:620px">Здесь все аниме в жанре этти. — Какие коллекции ещё создать? (опрос публики)…</div>
+  <div class="list" style="margin-top:12px;max-width:320px">${li(av('S', 32), 'shedbu', '', chev)}</div></div></div>
+  ${sech('42 релиза')}<div class="grid">${many(8).map(po).join('')}</div></div>`);
+
+const LT = ['Смотрю', 'В планах', 'Просмотрено', 'Отложено', 'Брошено', 'Избранное', 'История', 'Коллекции'];
+const LROWS = [['poster2c', 'Ледяная стена 2', '3 из 13 серий · вышла новая', '23%', '4.8', 'сегодня'], ['p3', 'О моём перерождении в меч 2', '9 из 12 серий', '75%', '4.5', 'вчера'], ['p1', 'Странники духовного мира', '14 из 24 серий', '58%', '4.6', '3 дня назад'], ['p5', 'Магия вернувшегося 2', '2 из 12 серий', '16%', '4.2', '5 дней назад'], ['p6', 'Рыцари магии', '1 из 8 серий', '12%', '3.5', 'неделю назад'], ['p4', 'Король зверей', '8 из 12 серий', '66%', '3.3', '2 недели назад'], ['p2', 'Новый принц тенниса', '9 из 13 серий', '69%', '3.6', 'месяц назад']];
+const dLists = shell('Списки', false, `<div class="pane">${tabs(LT)}
+  <div class="x" style="padding:16px 0 12px"><span class="t2">38 релизов</span><span class="g"></span><span class="chip dd">По дате добавления${M('arrow_drop_down', 18)}</span></div>
+  <div class="list">${LROWS.map(([p, t, s, w, g, d]) => `<div class="li" style="min-height:76px">${th(p)}<div class="g"><b>${t}</b><small>${s}</small></div><div class="prog" style="--w:${w};width:220px"></div><span style="width:72px;text-align:right">${g} ★</span><span class="t2" style="width:140px;text-align:right">${d}</span>${ib('more', 'margin-right:-12px')}</div>`).join('')}</div></div>`);
+
+const pentagon = (data) => { const n = data.length, Rr = 56, m = Math.max(...data.map((d) => d[1])); const pt = (i, r) => { const a = -Math.PI / 2 + i * 2 * Math.PI / n; return [r * Math.cos(a), r * Math.sin(a)]; }; const poly = (vs) => vs.map((v, i) => pt(i, Rr * v).map((x) => x.toFixed(1)).join(',')).join(' ');
+  let h = `<svg viewBox="-150 -84 300 172" style="width:300px;height:172px;display:block;overflow:visible;margin:0 auto">`; for (const f of [1, .66, .33]) h += `<polygon points="${poly(Array(n).fill(f))}" fill="none" stroke="#49454e"/>`;
+  data.forEach((_, i) => { const [x, y] = pt(i, Rr); h += `<line x1="0" y1="0" x2="${x.toFixed(1)}" y2="${y.toFixed(1)}" stroke="#49454e"/>`; });
+  h += `<polygon points="${poly(data.map((d) => d[1] / m))}" fill="#4a4458" fill-opacity=".8" stroke="#e6e0e9" stroke-width="1.5" stroke-linejoin="round"/>`;
+  data.forEach((d, i) => { const [x, y] = pt(i, Rr * d[1] / m); h += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="3" fill="#e6e0e9"/>`; const [lx, ly] = pt(i, Rr + 10); const a = Math.abs(lx) < 6 ? 'middle' : lx > 0 ? 'start' : 'end';
+    h += i === 0 ? `<text x="${lx.toFixed(1)}" y="${(ly - 4).toFixed(1)}" text-anchor="${a}" fill="#e6e0e9" font-size="12">${d[0]} <tspan fill="#cac4cf">${d[1]} %</tspan></text>` : `<text x="${lx.toFixed(1)}" y="${(ly > 0 ? ly + 10 : ly + 2).toFixed(1)}" text-anchor="${a}" fill="#e6e0e9" font-size="12">${d[0]}<tspan x="${lx.toFixed(1)}" dy="14" fill="#cac4cf">${d[1]} %</tspan></text>`; });
+  return h + '</svg>'; };
+const donut = () => { const parts = [[38, '#73c978'], [19, '#c373c9'], [640, '#6979ce'], [8, '#ffd468'], [1, '#ff605b']]; const tot = parts.reduce((s, p) => s + p[0], 0); let off = 0; return `<svg viewBox="0 0 42 42" style="width:120px;height:120px;transform:rotate(-90deg);flex:none">${parts.map(([v, c]) => { const d = v / tot * 100; const s = `<circle cx="21" cy="21" r="15.915" fill="none" stroke="${c}" stroke-width="9" stroke-dasharray="${d} ${100 - d}" stroke-dashoffset="${-off}"/>`; off += d; return s; }).join('')}</svg>`; };
+const VOTES = [['p2', 'Проклятие мультивыбора превратило мою жизнь в ад', 5], ['p3', 'Из завтрашнего дня разноцветного мира', 5], ['p5', 'Эй, Цыпочка!', 5], ['p1', 'Повседневная жизнь старшеклассников', 5]];
+const dProfile = shell('Профиль', true, `<div class="panes" style="grid-template-columns:360px minmax(0,1fr)"><div class="pane">
+  <div class="x" style="gap:16px">${av('L', 80)}<div class="g"><h3 style="font-size:28px;line-height:36px">Liebe</h3><div class="t2">оценка профиля 2 · на проекте с 2021</div></div></div>
+  <div class="t2" style="padding-top:12px">был(а) в сети 31 октября 2026</div>
+  <div class="x" style="padding-top:16px"><span class="b tonal">${M('person_add', 20)}В друзья</span><span class="g"></span>${ib('more', 'margin-right:-12px')}</div>
+  <div class="x" style="gap:8px;padding-top:12px"><span class="chip dd">Telegram${M('open_in_new', 16)}</span></div>
+  <div class="list" style="margin-top:16px">${li(`<div class="x">${av('r', 28)}${av('g', 28)}${av('2', 28)}</div>`, '10 друзей', '', chev)}</div>
+  ${sech('Последние оценки', ib('chevron_end'))}<div class="list">${VOTES.map(([p, t, n]) => li(th(p), t, `${stars(n)} &nbsp;9 октября`)).join('')}</div></div>
+  <div class="pane">${tabs(['Статистика', 'Оценки', 'Коллекции', 'Комментарии', 'Друзья'])}
+  <div class="statg" style="padding-top:20px">${[['10 361', 'Просмотрено серий'], ['170 д 15 ч', 'Время просмотра'], ['84', 'Комментариев'], ['719', 'Избранное'], ['0', 'Коллекций']].map(([n, t]) => `<div><b>${n}</b><span>${t}</span></div>`).join('')}</div>
+  <div class="two" style="padding-top:12px"><div>${sech('Списки')}<div class="x" style="gap:24px"><div class="g" style="display:grid;gap:8px;font-size:16px">${[['#73c978', 'Смотрю', 38], ['#c373c9', 'В планах', 19], ['#6979ce', 'Просмотрено', 640], ['#ffd468', 'Отложено', 8], ['#ff605b', 'Брошено', 1]].map(([c, t, n]) => `<div class="x" style="gap:10px"><span class="dot" style="background:${c}"></span><span class="t2">${t}</span><b style="font-weight:500">${n}</b></div>`).join('')}</div>${donut()}</div></div>
+    <div>${sech('Вкусы')}${pentagon([['экшен', 12], ['фэнтези', 10], ['комедия', 7], ['сёнен', 8], ['школа', 6]])}</div></div>
+  ${sech('Динамика просмотра')}<div class="t2" style="margin-top:-6px;padding-bottom:10px">Серий за день, с 30 июля по 31 октября</div><div style="display:flex;align-items:flex-end;gap:4px;height:90px;border-bottom:1px solid var(--line)">${Array.from({ length: 62 }, (_, i) => `<i style="flex:1;border-radius:2px 2px 0 0;background:var(--ac);height:${i === 3 ? 90 : i === 44 ? 45 : i === 51 ? 22 : 0}px"></i>`).join('')}</div><div class="x t2" style="justify-content:space-between;padding-top:4px;font-size:12px"><span>30 июля</span><span>31 октября</span></div>
+  </div></div>`);
+
+const COMM = [['E', 'eternalfatez', '', '22 дек 2022, изменён', 'Ураа, будем ещё сезон смотреть на эту парочку. Кстати, постер классный', '1 233', 'Показать 32 ответа'], ['R', 'Rias Gremory', 'Проверен', '22 дек 2022', 'Удивительно, что это аниме сразу обзавелось анонсом второго сезона', '750', 'Показать 36 ответов'], ['P', 'P1tOXu', 'Свой закон', '22 дек 2022', 'Закончился первый сезон и сразу второй подъехал. Кайф', '424', 'Показать 12 ответов'], ['K', 'kiritsugu', '', '23 дек 2022', 'Первый сезон смотрел залпом, второй буду растягивать', '198', '']];
+const dComments = shell('Каталог', true, `<div class="pane"><div style="max-width:760px">${sech('Комментарии', '')}<div class="t2" style="margin-top:-6px;padding-bottom:14px">Ледяная стена 2 · 606</div>
+  <div class="x" style="gap:12px"><span class="chip dd">Сначала популярные${M('arrow_drop_down', 18)}</span></div>
+  <div class="cardp x" style="margin-top:16px;padding:8px 8px 8px 20px;gap:12px"><span class="g t2">Войдите, чтобы писать комментарии</span><span class="b tonal">Войти</span></div>
+  ${COMM.map(([a, n, b, d, t, v, r]) => `<div class="x" style="align-items:flex-start;gap:14px;padding-top:20px">${av(a)}<div class="g"><div><b style="font-weight:500">${n}</b> ${b ? `<span class="bdg">${b}</span>` : ''} <span class="t2" style="font-size:12px">· ${d}</span></div><div style="padding-top:2px;font-size:16px;line-height:24px">${t}</div><div class="vt">${M('arrow_upward', 20)}<span class="ok">${v}</span>${M('arrow_downward', 20)}<span class="txt">Ответить</span>${r ? `<span class="txt">${r}</span>` : ''}</div></div></div>`).join('')}</div></div>`);
+
+const dDownloads = shell('Загрузки', false, `<div class="pane"><div class="x" style="gap:8px;padding-bottom:16px"><span class="t2">7 серий · 8,3 ГБ · загружается 1 · с ошибкой 1</span><span class="g"></span><span class="chip dd">Недавние${M('arrow_drop_down', 18)}</span><span class="chip ic">${M('refresh_20', 18)}Повторить упавшие</span></div>
+  ${[['poster2c', 'Ледяная стена 2', 'AniLiberty · 4 серии · 4,1 ГБ', '71%', 0], ['p3', 'О моём перерождении в меч 2', 'AnimeVost · 3 серии · 4,2 ГБ', '100%', 1]].map(([p, t, s, w, done]) => `<div class="cardp" style="padding:16px;margin-bottom:12px"><div class="x" style="gap:16px;padding-bottom:14px">${th(p)}<div class="g"><b style="font-size:16px;font-weight:500;display:block">${t}</b><span class="t2">${s}</span><div class="prog" style="--w:${w};margin-top:8px;max-width:420px"></div></div>${ib('more', 'margin-right:-12px')}</div>
+  <div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px">${done ? [1, 2, 3].map((n) => `<div class="dt">${M('play')}<div class="g"><b>${n} серия</b><small>1,4 ГБ</small></div>${ib('trash_outline')}</div>`).join('') : `<div class="dt">${M('play')}<div class="g"><b>1 серия</b><small>1,4 ГБ</small></div>${ib('trash_outline')}</div><div class="dt">${M('play')}<div class="g"><b>2 серия</b><small>1,38 ГБ</small></div>${ib('trash_outline')}</div><div class="dt">${M('download')}<div class="g"><b>3 серия</b><small>64 % · осталось 3 мин</small><div class="prog" style="--w:64%;margin-top:4px"></div></div>${ib('close')}</div><div class="dt"><span class="er">${M('alert')}</span><div class="g"><b>4 серия</b><small class="er">Нет соединения</small></div>${ib('refresh_20')}</div>`}</div></div>`).join('')}</div>`);
+
+const tog = (t, s, on) => `<div class="li" style="min-height:72px"><div class="g"><b>${t}</b><small>${s}</small></div><div class="sw${on ? ' on' : ''}"></div></div>`;
+const dSettings = shell('Настройки', false, `<div class="panes" style="grid-template-columns:340px minmax(0,1fr)"><div class="pane">${sech('Настройки')}
+  <div class="list">${li(ic('profile'), 'Аккаунт', 'Вход в Anixart и пароль')}</div>
+  <div class="list" style="margin-top:12px">${li(M('preference_playback'), 'Воспроизведение', 'Качество, серии и заставки', '', 'cur')}${li(ic('preference_appearance'), 'Интерфейс', 'Тема и стартовые вкладки')}${li(ic('preference_data'), 'Данные', 'Скачанное и кэш')}</div>
+  <div class="list" style="margin-top:12px">${li(ic('info_outline'), 'О приложении', 'Версия и сервер')}</div></div>
+  <div class="pane"><div style="max-width:640px">${sech('Воспроизведение')}
+  <div class="lbl" style="padding-top:4px">Качество по умолчанию</div><div class="seg" style="max-width:420px"><span>2160p</span><span class="on">1080p</span><span>720p</span><span>480p</span></div><div class="note">Если у серии нет такого качества, включится ближайшее.</div>
+  <div class="lbl">Серии</div><div class="list">${tog('Включать следующую серию', 'Через 10 секунд после конца серии; после трёх подряд плеер спросит, смотрите ли вы ещё', 1)}${tog('Пропускать опенинг и эндинг', 'Плашка на 2 секунды с кнопкой «Отмена»; работает, где у серии есть метки', 0)}${tog('Запоминать озвучку и источник', 'Релиз откроется в той озвучке, что вы выбрали или смотрели в прошлый раз', 1)}</div>
+  <div class="lbl">Перемотка заставки без меток</div><div class="tf" style="width:140px"><span class="g" style="color:var(--tx)">85</span><span>сек</span></div><div class="note">Секунд на кнопке «+N». От 5 до 239, обычно 85.</div></div></div></div>`);
+
+const FRAMES = [['Каталог с открытым фильтром — от 1200 фильтр стоит панелью рядом с сеткой; порядок выдачи в нём', dCatalog], ['Поиск — результаты', dSearch], ['Расписание — неделя в семь колонок', dSchedule], ['Коллекции', dCollections], ['Коллекция', dCollection], ['Списки со входом (по коду)', dLists], ['Профиль', dProfile], ['Комментарии', dComments], ['Загрузки', dDownloads], ['Настройки — разделы слева, раздел справа', dSettings]];
+document.getElementById('out').innerHTML = FRAMES.map(([t, h]) => `<div class="cap0">${t}</div><div class="wrap">${h}</div>`).join('');
+</script>
+</body>
+</html>

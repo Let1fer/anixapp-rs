@@ -1,0 +1,98 @@
+# Значки Material Symbols Rounded, которые вшиваются во фронт (DESIGN.md → «Иконки»).
+# В строке два имени: наше (им значок зовут в коде, `name="house"`) и имя
+# в наборе Material Symbols (`home`). Наши имена остались от прежнего набора,
+# чтобы не править сотни вызовов; `#` — комментарий. Из каждого значка
+# генератор берёт два начертания: контур и заливку (`имя-fill.svg`).
+# После правки списка:
+#   pnpm --dir scripts install && node scripts/gen-icons.mjs
+# Спорные соответствия (точного аналога в Material нет):
+#   arrow-fat-up/down → thumb_up/down: «толстой стрелки» вниз в наборе нет
+#     (`shift` есть только вверх), а голос за комментарий у Material — палец;
+#   sort-ascending/descending → arrow_upward_alt/arrow_downward_alt: значка
+#     «полоски со стрелкой» нет, `sort` не знает направления;
+#   stack-simple → subscriptions: «серии», как в строке «Серии» макета;
+#   stack → view_agenda: «Коллекции», в макете две полоски;
+#   rows → view_list: вид «строками» и список серий в плеере;
+#   app-window → palette: раздел настроек «Интерфейс»;
+#   chat-circle → chat_bubble: без строк внутри — значок живёт и в 12 px;
+#   arrows-out → aspect_ratio: масштаб кадра в плеере;
+#   dots-three → more_vert: «ещё» у Material вертикальное.
+
+# Навигация
+house home
+compass explore
+squares-four grid_view
+magnifying-glass search
+bookmark-simple bookmark
+user-circle account_circle
+user person
+users group
+gear-six settings
+download-simple download
+lightning bolt
+fire local_fire_department
+calendar-blank calendar_month
+stack view_agenda
+stack-simple subscriptions
+shuffle shuffle
+
+# Стрелки и каретки
+arrow-down arrow_downward
+arrow-left arrow_back
+arrow-up arrow_upward
+arrow-fat-up thumb_up
+arrow-fat-down thumb_down
+caret-down keyboard_arrow_down
+caret-left chevron_left
+caret-right chevron_right
+sort-ascending arrow_upward_alt
+sort-descending arrow_downward_alt
+
+# Действия
+check check
+check-circle check_circle
+copy content_copy
+x close
+plus add
+stack-plus library_add
+pencil-simple edit
+trash delete
+arrow-clockwise refresh
+arrow-square-out open_in_new
+share ios_share
+app-window palette
+sliders-horizontal tune
+dots-three more_vert
+rows view_list
+
+# Состояния и факты
+heart favorite
+star star
+clock schedule
+clock-counter-clockwise history
+eye visibility
+eye-slash visibility_off
+warning warning
+warning-circle error
+info info
+lock-simple lock
+globe-simple language
+chat-circle chat_bubble
+article article
+sun light_mode
+wifi-slash wifi_off
+film-strip movie
+
+# Плеер
+play play_arrow
+pause pause
+skip-back skip_previous
+skip-forward skip_next
+speaker-high volume_up
+speaker-slash volume_off
+corners-in fullscreen_exit
+corners-out fullscreen
+picture-in-picture picture_in_picture_alt
+fast-forward fast_forward
+arrows-out aspect_ratio
+microphone mic

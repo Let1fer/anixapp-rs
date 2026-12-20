@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Локальный прокси слушает 127.0.0.1 по HTTP: через него идут постеры и
+  ссылки на видео (ADR-005). Android с targetSdk 28+ запрещает cleartext
+  по умолчанию, и в релизной сборке Tauri ставит `usesCleartextTraffic`
+  в false — без этого исключения приложение не видит собственный прокси:
+  ни одной картинки и ни одного воспроизведения.
+
+  Исключение только для петли. Всё остальное остаётся под запретом.
+-->
+<network-security-config>
+    <domain-config cleartextTrafficPermitted="true">
+        <domain includeSubdomains="false">127.0.0.1</domain>
+        <domain includeSubdomains="false">localhost</domain>
+    </domain-config>
+</network-security-config>

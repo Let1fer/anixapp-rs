@@ -1,0 +1,191 @@
+/* Страница релиза с нуля — по современному CSS.
+   Каркас страницы — сетка с именованными областями и запрос к окну (это
+   глобальная раскладка). Всё внутри — запросы к своим контейнерам, размеры
+   плавные (clamp + cqi), переносы — по содержимому (flex-wrap), а не по
+   точкам перелома. Дискретных состояний у основной панели два (640 и 720),
+   и оба ниже ширины, которая остаётся ей, когда появляется панель «Серии»:
+   при росте окна ничего не откатывается назад. */
+:root { color-scheme: dark; }
+body.rl { margin: 0; padding: 32px 40px 80px; background: #0b0b0c; color: #e6e0e9; font: 16px/24px Roboto, system-ui, sans-serif; }
+.rl h1 { font: 400 32px/40px Roboto; margin: 0 0 12px; }
+.rl h2 { font: 400 24px/32px Roboto; margin: 40px 0 12px; }
+.rl .lead { max-inline-size: 1100px; color: #cec8d3; margin: 0 0 10px; }
+.rl .lead b { color: #e6e0e9; font-weight: 500; }
+.rl kbd { font: 500 12px/18px Roboto; padding: 0 6px; border: 1px solid #49454e; border-radius: 6px; }
+.rl table { border-collapse: collapse; margin: 8px 0 0; font-size: 14px; line-height: 20px; color: #cec8d3; }
+.rl td, .rl th { text-align: start; padding: 6px 16px 6px 0; border-block-end: 1px solid #2b2b2b; vertical-align: top; }
+.rl th { color: #e6e0e9; font-weight: 500; }
+.rl code { font: 13px/20px ui-monospace, Menlo, monospace; color: #e8def8; }
+
+.ctl { display: grid; grid-template-columns: 90px 1fr; gap: 10px 16px; align-items: center; margin: 20px 0 12px; position: sticky; inset-block-start: 0; z-index: 5; background: #0b0b0c; padding-block: 12px; }
+.ctl > span { color: #8f8a94; font-size: 14px; }
+.seg { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.seg button { font: 500 14px/20px Roboto; color: #e6e0e9; background: #1b1b1b; border: 1px solid #49454e; border-radius: 8px; padding: 6px 14px; cursor: pointer; }
+.seg button.on { background: #4a4458; border-color: #4a4458; color: #e8def8; }
+.seg input[type=range] { inline-size: 420px; accent-color: #d0bcff; }
+.seg output { font: 500 14px/20px Roboto; min-inline-size: 220px; }
+
+/* ── окно и каркас приложения (не часть предложения) ── */
+.scale { overflow: clip; border-radius: 12px; box-shadow: 0 0 0 1px #2b2b2b; }
+.win {
+  --bg: #121212; --surface: #1b1b1b; --raised: #2b2b2b; --sep: #49454e;
+  --tx: #e6e0e9; --t2: #cec8d3; --dim: #8f8a94; --acs: #4a4458; --aco: #e8def8; --pri: #e6e0e9; --on-pri: #1d1b20;
+  container: win / inline-size;
+  position: relative; block-size: 900px; background: #1b1b1b; color: var(--tx); overflow: clip;
+  font: 16px/24px Roboto, system-ui, sans-serif;
+}
+.win svg { flex: none; }
+.rail { position: absolute; inset-block: 0; inset-inline-start: 0; inline-size: 80px; display: flex; flex-direction: column; align-items: center; gap: 4px; padding-block-start: 20px; font: 500 12px/16px Roboto; color: var(--t2); }
+.rail > div { display: flex; flex-direction: column; align-items: center; gap: 4px; block-size: 56px; }
+.rail > div i { display: grid; place-items: center; inline-size: 56px; block-size: 32px; border-radius: 16px; }
+.rail > div.on i { background: var(--acs); color: var(--aco); }
+.rail > div.on { color: var(--tx); font-weight: 700; }
+.rail .g { flex: 1; }
+.top { position: absolute; inset-inline: 96px 24px; inset-block-start: 0; block-size: 76px; display: flex; align-items: center; gap: 16px; }
+.top .srch { flex: 0 1 560px; block-size: 48px; border-radius: 24px; background: #2b2b2b; display: flex; align-items: center; gap: 12px; padding-inline: 20px; color: var(--dim); }
+.top .g { flex: 1; }
+.top .in { block-size: 40px; padding-inline: 24px; border-radius: 20px; background: var(--acs); color: var(--aco); font-weight: 500; display: grid; place-items: center; }
+.ib { display: grid; place-items: center; inline-size: 48px; block-size: 48px; color: var(--t2); flex: none; }
+
+/* ════ Каркас страницы ════
+   Одна панель на всех ширинах: колонки «Серии» сбоку нет, серии — раздел
+   страницы под шапкой. Ширина панели растёт вместе с окном и нигде не
+   убывает — значит, ни одна перестройка не откатывается назад. */
+.page { position: absolute; inset: 76px 24px 24px 96px; display: grid; }
+.main { container: main / inline-size; position: relative; isolation: isolate;
+  background: var(--bg); border-radius: 28px; padding: 24px; overflow: clip; }
+
+/* размытая обложка за шапкой — как решено (зона T), упрощённо */
+.bd { position: absolute; inset: 0 0 auto; block-size: 480px; z-index: -1; overflow: clip;
+  mask: linear-gradient(#000 30%, transparent); }
+.bd i { position: absolute; inset: -60px; background: var(--cover) 0 -40% / 1000px auto no-repeat; filter: blur(32px); opacity: .55; }
+.bd::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to right, rgb(18 18 18 / 10%), rgb(18 18 18 / 85%) 85%); }
+
+/* ════ Основная панель: одна сетка с областями ════
+   Шапка и блоки ниже — дети одной сетки `.rel`, раскладка — назначение
+   областей по ширине самой панели (container main). Три состояния:
+   узко (< 640), средне (640–959), широко (≥ 960). */
+.rel {
+  --poster: clamp(144px, 26cqi, 272px);
+  --gap: clamp(16px, 3cqi, 32px);
+  display: grid; grid-template-columns: var(--poster) minmax(0, 1fr);
+  grid-template-areas:
+    "poster head"
+    "poster facts"
+    "act    act"
+    "about  about"
+    "rate   rate"
+    "lists  lists";
+  column-gap: var(--gap); align-items: start;
+}
+.poster { grid-area: poster; align-self: stretch; min-block-size: calc(var(--poster) * 1.5);
+  border-radius: 16px; background: var(--cover) center / cover; box-shadow: inset 0 0 0 1px rgb(230 224 233 / 8%); }
+.head { grid-area: head; min-inline-size: 0; }
+.ttl { display: flex; align-items: flex-start; gap: 4px; }
+.ttl h3 { flex: 1; min-inline-size: 0; margin: 0; font: 400 clamp(26px, 2.4cqi + 12px, 40px) / 1.2 Roboto;
+  text-wrap: balance; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; line-clamp: 3; overflow: clip; }
+.ttl .ib:last-child { margin-inline-end: -12px; }
+.meta { display: flex; flex-wrap: wrap; gap: 4px 8px; align-items: center; color: var(--t2); padding-block-start: 4px; }
+.badge { font: 500 12px/16px Roboto; border: 1.5px solid var(--t2); border-radius: 4px; padding: 0 4px; color: var(--tx); }
+
+/* Показатели — свой контейнер: четыре в ряд, если влезают, иначе 2×2. */
+.facts { grid-area: facts; container: facts / inline-size; min-inline-size: 0; padding-block-start: 20px; }
+.stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 16px; }
+.stats b { display: block; font: 500 18px/24px Roboto; white-space: nowrap; overflow: clip; text-overflow: ellipsis; }
+.stats small { display: block; font-size: 14px; line-height: 20px; color: var(--t2); white-space: nowrap; overflow: clip; text-overflow: ellipsis; }
+@container facts (inline-size >= 440px) {
+  .stats { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .stats > div + div { border-inline-start: 1px solid var(--sep); padding-inline-start: 16px; }
+}
+
+/* Действия — свой контейнер: кнопки, подпись, плитки; порядок один всегда. */
+.act { grid-area: act; container: act / inline-size; padding-block-start: 24px; min-inline-size: 0; }
+.act-row { display: flex; flex-direction: column; gap: 12px; max-inline-size: 640px; }
+.go { display: flex; flex-direction: column; }
+.go-btns { display: flex; gap: 8px; }
+.play { flex: 1; min-inline-size: 0; display: flex; align-items: center; justify-content: center; gap: 12px; block-size: 56px; padding-inline: 20px;
+  border-radius: 28px; background: var(--pri); color: var(--on-pri); font: 500 18px/24px Roboto; white-space: nowrap; }
+.to-eps { display: flex; align-items: center; gap: 8px; block-size: 56px; padding-inline: 16px 20px; border-radius: 28px;
+  background: var(--acs); color: var(--aco); font: 500 16px/24px Roboto; flex: none; }
+.cap { display: flex; align-items: center; gap: 8px; color: var(--t2); font-size: 14px; line-height: 20px; padding: 8px 4px 0; white-space: nowrap; overflow: clip; text-overflow: ellipsis; }
+.mp { display: inline-block; inline-size: 32px; block-size: 4px; border-radius: 2px; background: rgb(230 224 233 / 20%); position: relative; overflow: clip; flex: none; }
+.mp::after { content: ''; position: absolute; inset: 0 auto 0 0; inline-size: var(--w, 50%); background: var(--tx); }
+.tiles { container: tiles / inline-size; }
+.tiles-g { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
+.tile { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; block-size: 56px; padding-inline: 6px;
+  border-radius: 16px; background: var(--raised); font: 500 14px/20px Roboto; white-space: nowrap; overflow: clip; min-inline-size: 0; }
+@container tiles (inline-size >= 560px) { .tile { flex-direction: row; gap: 10px; } }
+@container act (inline-size < 360px) { .to-eps span { display: none; } .to-eps { padding: 0; inline-size: 56px; justify-content: center; } }
+
+/* Блоки ниже. Описание — полностью, разворачивается «Подробнее», тянется до
+   правого края своей области. */
+.about { grid-area: about; min-inline-size: 0; }
+.rate { grid-area: rate; min-inline-size: 0; }
+.lists { grid-area: lists; min-inline-size: 0; }
+.sech { display: flex; align-items: center; justify-content: space-between; margin: 32px 0 8px; }
+.sech h4 { margin: 0; font: 400 24px/32px Roboto; }
+.desc { color: var(--tx); text-wrap: pretty; margin: 0; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 4; line-clamp: 4; overflow: clip; }
+.about.open .desc { display: block; }
+.more { font: 500 14px/20px Roboto; padding-block-start: 8px; cursor: pointer; color: var(--aco); background: none; border: 0; padding-inline: 0; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; padding-block-start: 16px; }
+.chip { block-size: 32px; padding-inline: 14px; border: 1px solid var(--sep); border-radius: 8px; display: grid; place-items: center; font: 500 14px/20px Roboto; }
+.rate-in { display: flex; align-items: center; gap: 24px; }
+.big { text-align: center; } .big div:first-child { font-size: 57px; line-height: 64px; } .big div + div { font-size: 12px; color: var(--t2); }
+.bars { display: flex; flex-direction: column; gap: 10px; flex: 1; min-inline-size: 0; }
+.bars div { display: flex; align-items: center; gap: 12px; font-size: 12px; color: var(--t2); }
+.bars i { flex: 1; block-size: 8px; border-radius: 4px; background: var(--raised); position: relative; overflow: clip; }
+.bars i::after { content: ''; position: absolute; inset: 0 auto 0 0; inline-size: var(--w); background: var(--tx); border-radius: 4px; }
+.lbar { display: flex; gap: 2px; block-size: 16px; border-radius: 8px; overflow: clip; }
+.leg { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px 16px; padding-block-start: 16px; font-size: 14px; }
+.leg span { display: inline-block; inline-size: 10px; block-size: 10px; border-radius: 5px; margin-inline-end: 8px; }
+.x { display: flex; align-items: center; }
+
+/* Раздел «Серии» — плитки серий авто-сеткой: столько колонок, сколько влезает. */
+.eps-sec { grid-area: eps; min-inline-size: 0; container: eps / inline-size; }
+.ep-v { display: flex; align-items: center; gap: 12px; block-size: 56px; padding-inline: 16px; border-radius: 16px; background: var(--surface); margin-block-end: 12px; max-inline-size: 520px; }
+.ep-v small { color: var(--t2); font-size: 14px; }
+.ep-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 168px), 1fr)); gap: 6px; }
+.ep { display: flex; flex-direction: column; justify-content: center; block-size: 56px; padding-inline: 16px; border-radius: 12px; background: var(--surface); }
+.ep.on { background: var(--acs); color: var(--aco); }
+.ep small { font-size: 12px; line-height: 16px; color: var(--t2); }
+.ep.on small { color: inherit; }
+.ep-all { display: inline-flex; margin-block-start: 12px; font: 500 14px/20px Roboto; color: var(--aco); }
+
+/* Узко (< 720): кнопки и плитки — во всю ширину под обложкой; дальше
+   серии, описание, оценки, списки столбиком. */
+.rel { grid-template-areas:
+    "poster head" "poster facts" "act act" "eps eps" "about about" "rate rate" "lists lists"; }
+/* Средне (720–1179): действия у обложки; серии во всю ширину; «Оценки» и
+   «Списки» — рядом. */
+@container main (inline-size >= 720px) {
+  .rel { grid-template-columns: var(--poster) minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-areas:
+      "poster head  head"
+      "poster facts facts"
+      "poster act   act"
+      "eps    eps   eps"
+      "about  about about"
+      "rate   rate  lists"; }
+}
+/* Широко (≥ 1180): справа колонка — описание рядом с шапкой, оценки и
+   списки рядом с сериями. Ничего не пустует, описание не сжимает шапку. */
+@container main (inline-size >= 1180px) {
+  .rel { grid-template-columns: var(--poster) minmax(0, 1fr) minmax(340px, 0.75fr);
+    grid-template-areas:
+      "poster head  about"
+      "poster facts about"
+      "poster act   about"
+      "eps    eps   rate"
+      "eps    eps   lists"; }
+  .about > .sech { margin-block-start: 4px; }
+  .desc { -webkit-line-clamp: 6; line-clamp: 6; }
+  .rate, .lists { padding-inline-start: 8px; }
+}
+
+.g1 { flex: 1; min-inline-size: 0; }
+
+/* ── сетка всех ширин ── */
+.grid { display: grid; grid-template-columns: repeat(3, max-content); gap: 20px 16px; align-items: start; }
+.grid .th { font: 500 14px/20px Roboto; color: #e6e0e9; }
+.grid .th small { display: block; color: #8f8a94; font-weight: 400; }
+.grid a { display: block; }

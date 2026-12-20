@@ -1,0 +1,541 @@
+<meta charset="utf-8" />
+<title>Экраны AnixApp-RS</title>
+<style>
+  /* Те же токены, что в DESIGN.md и в system.html. */
+  :root {
+    --bg: #111111; --surface: #191919; --raised: #222222; --hover: #2a2a2a;
+    --active: #313131; --separator: #3a3a3a; --border: #6e6e6e;
+    --text: #eeeeee; --text-secondary: #b4b4b4; --text-muted: #7b7b7b;
+    --accent-solid: #e5484d; --accent-solid-hover: #ec5d5e; --accent-on-solid: #111111;
+    --accent-text: #ff9592; --accent-surface: #3b1219; --accent-border: #b54548;
+    --success-text: #71d083; --success-solid: #46a758; --warning-text: #ffca16;
+    --danger-text: #ff9592; --danger-border: #b54548;
+
+    --space-1: 4px; --space-2: 8px; --space-3: 12px; --space-4: 16px;
+    --space-5: 24px; --space-6: 32px; --space-7: 48px;
+    --radius-sm: 6px; --radius-md: 10px; --radius-lg: 14px; --radius-pill: 999px;
+    --shadow-1: 0 1px 2px rgb(0 0 0 / 24%);
+    --shadow-2: 0 4px 16px rgb(0 0 0 / 32%);
+    --ease: cubic-bezier(0.2, 0, 0, 1);
+    --font: -apple-system, "SF Pro Text", "Segoe UI Variable", "Segoe UI", system-ui, sans-serif;
+  }
+  :root:has(#t-light:checked) {
+    --bg: #fcfcfc; --surface: #f9f9f9; --raised: #f0f0f0; --hover: #e8e8e8;
+    --active: #e0e0e0; --separator: #d9d9d9; --border: #8d8d8d;
+    --text: #202020; --text-secondary: #646464; --text-muted: #838383;
+    --accent-solid-hover: #dc3e42; --accent-text: #ce2c31; --accent-surface: #feebec;
+    --accent-border: #eb8e90; --success-text: #2a7e3b; --warning-text: #ab6400;
+    --danger-text: #ce2c31; --danger-border: #eb8e90;
+    --shadow-1: 0 1px 2px rgb(0 0 0 / 10%); --shadow-2: 0 4px 16px rgb(0 0 0 / 12%);
+  }
+
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--text);
+    font-family: var(--font); font-size: 14px; line-height: 1.5;
+  }
+  .sheet { max-width: 1560px; margin: 0 auto; padding: var(--space-7) var(--space-5); display: flex; flex-direction: column; gap: var(--space-7); }
+
+  .intro { display: flex; flex-direction: column; gap: var(--space-3); }
+  .intro h1 { margin: 0; font-size: 28px; line-height: 1.2; font-weight: 600; letter-spacing: -0.01em; }
+  .intro p { margin: 0; max-width: 68ch; color: var(--text-secondary); }
+  .intro code { color: var(--accent-text); font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 0.9em; }
+  .themes { display: flex; gap: var(--space-2); border: 0; padding: 0; margin: 0; }
+  .themes input { position: absolute; opacity: 0; pointer-events: none; }
+  .themes label { display: inline-flex; align-items: center; height: 28px; padding: 0 var(--space-4); border-radius: var(--radius-pill); background: var(--raised); color: var(--text-secondary); font-size: 13px; font-weight: 600; cursor: pointer; }
+  .themes:has(#t-dark:checked) label[for="t-dark"], .themes:has(#t-light:checked) label[for="t-light"] { background: var(--active); color: var(--text); }
+
+  .caption { display: flex; align-items: baseline; gap: var(--space-3); flex-wrap: wrap; }
+  .caption h2 { margin: 0; font-size: 18px; font-weight: 600; }
+  .caption span { color: var(--text-muted); font-size: 13px; }
+
+  /* Рамка «окна» — чтобы было видно, что это экран приложения, а не страница. */
+  .window {
+    border: 1px solid var(--separator); border-radius: var(--radius-lg);
+    overflow: hidden; background: var(--bg); box-shadow: var(--shadow-2);
+  }
+  .titlebar { display: flex; align-items: center; gap: var(--space-2); height: 28px; padding: 0 var(--space-3); background: var(--surface); border-bottom: 1px solid var(--separator); }
+  .dot { width: 10px; height: 10px; border-radius: var(--radius-pill); background: var(--separator); }
+  .titlebar span { margin-left: var(--space-2); font-size: 11px; color: var(--text-muted); }
+
+  .app { display: grid; grid-template-columns: 240px 1fr; min-height: 720px; }
+
+  /* ── боковая панель ────────────────────────────────────────────────── */
+  .sidebar { background: var(--surface); border-right: 1px solid var(--separator); padding: var(--space-3); display: flex; flex-direction: column; gap: var(--space-4); }
+  .brand { display: flex; align-items: center; gap: var(--space-2); padding: var(--space-2) var(--space-3); font-weight: 600; }
+  .brand-mark { width: 20px; height: 20px; border-radius: var(--radius-sm); background: var(--accent-solid); }
+  .nav-group { display: flex; flex-direction: column; gap: 2px; }
+  .nav-title { padding: var(--space-2) var(--space-3) var(--space-1); font-size: 11px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: var(--text-muted); }
+  .nav-item { display: flex; align-items: center; gap: var(--space-3); height: 32px; padding: 0 var(--space-3); border-radius: var(--radius-md); color: var(--text-secondary); font-size: 14px; cursor: default; }
+  .nav-item:hover { background: var(--hover); color: var(--text); }
+  .nav-item[aria-current="page"] { background: var(--hover); color: var(--text); font-weight: 500; }
+  .nav-item .glyph { width: 16px; text-align: center; opacity: 0.85; }
+  .nav-item .count { margin-left: auto; font-size: 11px; color: var(--text-muted); font-variant-numeric: tabular-nums; }
+  .sidebar .spacer { flex: 1; }
+
+  /* ── шапка и тулбар ────────────────────────────────────────────────── */
+  .main { display: flex; flex-direction: column; min-width: 0; }
+  .header { display: flex; align-items: center; gap: var(--space-3); height: 48px; padding: 0 var(--space-4); border-bottom: 1px solid var(--separator); background: var(--surface); }
+  .header h1 { margin: 0; font-size: 22px; line-height: 1.25; font-weight: 600; }
+  .header .grow { flex: 1; }
+  .search { height: 28px; min-width: 240px; padding: 0 var(--space-3); border-radius: var(--radius-pill); border: 1px solid var(--border); background: var(--bg); color: var(--text-muted); font-size: 13px; display: flex; align-items: center; gap: var(--space-2); }
+  .kbd { margin-left: auto; font-size: 11px; color: var(--text-muted); border: 1px solid var(--separator); border-radius: var(--radius-sm); padding: 0 4px; }
+  .who { display: flex; align-items: center; gap: var(--space-2); font-size: 13px; color: var(--text-secondary); }
+  .avatar { width: 28px; height: 28px; border-radius: var(--radius-pill); background: var(--hover); color: var(--text-secondary); display: grid; place-items: center; font-size: 13px; font-weight: 600; }
+
+  .toolbar { display: flex; align-items: center; gap: var(--space-2); padding: var(--space-3) var(--space-4); border-bottom: 1px solid var(--separator); }
+  .tabs { display: flex; gap: var(--space-1); overflow: hidden; }
+  .tab { height: 28px; padding: 0 var(--space-3); border: 0; border-radius: var(--radius-pill); background: transparent; color: var(--text-secondary); font: inherit; font-size: 13px; font-weight: 600; white-space: nowrap; cursor: pointer; }
+  .tab:hover { background: var(--hover); color: var(--text); }
+  .tab[aria-selected="true"] { background: var(--active); color: var(--text); }
+  .toolbar .grow { flex: 1; }
+
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: var(--space-2); height: 28px; padding: 0 var(--space-4); border: 0; border-radius: var(--radius-pill); font: inherit; font-size: 13px; font-weight: 600; line-height: 1; cursor: pointer; white-space: nowrap; transition: background var(--dur-fast, 110ms) var(--ease); }
+  .btn--primary { background: var(--accent-solid); color: var(--accent-on-solid); }
+  .btn--primary:hover { background: var(--accent-solid-hover); }
+  .btn--secondary { background: var(--raised); color: var(--text); border: 1px solid var(--border); }
+  .btn--secondary:hover { background: var(--hover); }
+  .btn--ghost { background: transparent; color: var(--text-secondary); }
+  .btn--ghost:hover { background: var(--hover); color: var(--text); }
+  .btn--big { height: 36px; padding: 0 var(--space-5); font-size: 14px; }
+
+  .chips { display: flex; align-items: center; gap: var(--space-2); padding: var(--space-2) var(--space-4) var(--space-3); flex-wrap: wrap; }
+  .chip { display: inline-flex; align-items: center; gap: var(--space-1); height: 24px; padding: 0 var(--space-2); border-radius: var(--radius-sm); background: var(--raised); color: var(--text-secondary); font-size: 13px; }
+  .chip .x { color: var(--text-muted); }
+  .chips .muted { color: var(--text-muted); font-size: 13px; }
+
+  /* ── содержимое каталога ───────────────────────────────────────────── */
+  .body { display: grid; grid-template-columns: 1fr 320px; min-height: 0; }
+  .content { padding: var(--space-4); }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(168px, 1fr)); gap: var(--space-5) var(--space-4); }
+
+  .card { position: relative; display: flex; flex-direction: column; gap: var(--space-2); cursor: pointer; }
+  .poster { position: relative; aspect-ratio: 2 / 3; border-radius: var(--radius-md); overflow: hidden; background: var(--raised); display: grid; place-items: center; }
+  .poster .letter { font-size: 44px; font-weight: 600; color: color-mix(in srgb, var(--text) 12%, transparent); }
+  .card h3 { margin: 0; font-size: 15px; line-height: 1.4; font-weight: 500; display: -webkit-box; -webkit-line-clamp: 2; line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .card .meta { font-size: 13px; color: var(--text-secondary); }
+  .card .grade { color: var(--warning-text); font-variant-numeric: tabular-nums; }
+  .poster .progress { position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: color-mix(in srgb, var(--text) 20%, transparent); }
+  .poster .progress span { display: block; height: 100%; background: var(--accent-solid); }
+  .poster .flag { position: absolute; top: var(--space-2); left: var(--space-2); height: 20px; padding: 0 var(--space-2); border-radius: var(--radius-pill); background: var(--accent-surface); color: var(--accent-text); font-size: 11px; font-weight: 600; display: inline-flex; align-items: center; }
+
+  /* Карточка под курсором — показана статически, чтобы было видно действия. */
+  .card--hover .poster { box-shadow: var(--shadow-1); }
+  .card--hover .actions { opacity: 1; }
+  .actions { position: absolute; inset: 0; display: grid; place-items: center; background: color-mix(in srgb, #000 45%, transparent); opacity: 0; transition: opacity var(--dur-fast, 110ms) var(--ease); }
+  .card:hover .actions { opacity: 1; }
+  .play { width: 44px; height: 44px; border-radius: var(--radius-pill); background: var(--accent-solid); color: var(--accent-on-solid); display: grid; place-items: center; font-size: 15px; font-weight: 600; }
+  .corner { position: absolute; top: var(--space-2); right: var(--space-2); display: flex; gap: var(--space-1); }
+  .icon-btn { width: 24px; height: 24px; border-radius: var(--radius-pill); background: color-mix(in srgb, #000 55%, transparent); color: #eee; display: grid; place-items: center; font-size: 13px; }
+
+  /* ── панель фильтров ───────────────────────────────────────────────── */
+  .filters { border-left: 1px solid var(--separator); background: var(--surface); padding: var(--space-4); display: flex; flex-direction: column; gap: var(--space-4); }
+  .filters header { display: flex; align-items: center; justify-content: space-between; }
+  .filters h3 { margin: 0; font-size: 15px; font-weight: 600; }
+  .field { display: flex; flex-direction: column; gap: var(--space-2); }
+  .field .label { font-size: 11px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: var(--text-muted); }
+  .options { display: flex; flex-wrap: wrap; gap: var(--space-1); }
+  .opt { height: 24px; padding: 0 var(--space-2); border-radius: var(--radius-sm); background: var(--raised); color: var(--text-secondary); font-size: 13px; display: inline-flex; align-items: center; cursor: default; }
+  .opt[aria-pressed="true"] { background: var(--accent-surface); color: var(--accent-text); }
+  .years { display: flex; align-items: center; gap: var(--space-2); font-variant-numeric: tabular-nums; font-size: 13px; color: var(--text-secondary); }
+  .years .box { height: 28px; min-width: 68px; border-radius: var(--radius-pill); border: 1px solid var(--border); background: var(--bg); display: grid; place-items: center; }
+  .filters footer { margin-top: auto; display: flex; gap: var(--space-2); }
+
+  /* ── страница релиза ───────────────────────────────────────────────── */
+  .release { display: grid; grid-template-columns: 280px minmax(0, 1fr) 360px; gap: var(--space-5); padding: var(--space-5); }
+  .rel-left { display: flex; flex-direction: column; gap: var(--space-4); }
+  .rel-poster { aspect-ratio: 2 / 3; border-radius: var(--radius-md); background: var(--raised); display: grid; place-items: center; }
+  .rel-poster .letter { font-size: 64px; font-weight: 600; color: color-mix(in srgb, var(--text) 12%, transparent); }
+  .facts { display: grid; gap: var(--space-2); font-size: 13px; }
+  .fact { display: grid; grid-template-columns: 96px 1fr; gap: var(--space-2); }
+  .fact dt { color: var(--text-muted); }
+  .fact dd { margin: 0; }
+  .rating { display: grid; gap: var(--space-1); }
+  .rating-head { display: flex; align-items: baseline; gap: var(--space-2); }
+  .rating-head .big { font-size: 28px; font-weight: 600; font-variant-numeric: tabular-nums; }
+  .rating-head .sub { font-size: 13px; color: var(--text-muted); font-variant-numeric: tabular-nums; }
+  .rating-row { display: grid; grid-template-columns: 12px 1fr 44px; gap: var(--space-2); align-items: center; font-size: 11px; color: var(--text-muted); font-variant-numeric: tabular-nums; }
+  .rating-bar { height: 6px; border-radius: var(--radius-pill); background: var(--separator); overflow: hidden; }
+  .rating-bar span { display: block; height: 100%; background: var(--accent-solid); }
+
+  .rel-main { display: flex; flex-direction: column; gap: var(--space-4); min-width: 0; }
+  .rel-main h1 { margin: 0; font-size: 28px; line-height: 1.2; font-weight: 600; letter-spacing: -0.01em; }
+  .rel-main .original { color: var(--text-secondary); font-size: 15px; }
+  .rel-actions { display: flex; align-items: center; gap: var(--space-2); flex-wrap: wrap; }
+  .desc { margin: 0; max-width: 68ch; color: var(--text-secondary); }
+  .shots { display: flex; gap: var(--space-2); overflow-x: auto; padding-bottom: var(--space-2); }
+  .shot { flex: none; width: 206px; aspect-ratio: 16 / 9; border-radius: var(--radius-sm); background: var(--raised); display: grid; place-items: center; color: var(--text-muted); font-size: 11px; }
+  .voices { display: flex; gap: var(--space-2); flex-wrap: wrap; }
+
+  .rel-episodes { display: flex; flex-direction: column; gap: var(--space-2); min-width: 0; }
+  .rel-episodes header { display: flex; align-items: center; justify-content: space-between; }
+  .rel-episodes h2 { margin: 0; font-size: 15px; font-weight: 600; }
+  .ep-list { display: grid; gap: 1px; background: var(--separator); border-radius: var(--radius-md); overflow: hidden; max-height: 420px; overflow-y: auto; }
+  .ep { display: grid; grid-template-columns: 1fr auto; gap: var(--space-3); align-items: center; padding: var(--space-2) var(--space-3); background: var(--surface); min-height: 36px; }
+  .ep:hover { background: var(--hover); }
+  .ep[aria-current="true"] { background: var(--accent-surface); }
+  .ep .name { font-size: 15px; font-weight: 500; }
+  .ep .sub { font-size: 11px; color: var(--text-muted); font-variant-numeric: tabular-nums; }
+  .ep .mark { font-size: 13px; color: var(--success-text); }
+  .ep[aria-current="true"] .name { color: var(--accent-text); }
+
+  .legend { display: flex; gap: var(--space-4); flex-wrap: wrap; color: var(--text-muted); font-size: 11px; }
+  .footer { color: var(--text-muted); font-size: 11px; border-top: 1px solid var(--separator); padding-top: var(--space-4); }
+
+  @media (prefers-reduced-motion: reduce) { * { transition-duration: 0.01ms !important; } }
+</style>
+
+<div class="sheet">
+  <header class="intro">
+    <h1>Экраны AnixApp-RS</h1>
+    <p>
+      Два экрана целиком на токенах из <code>DESIGN.md</code>: каталог с панелью
+      условий и страница релиза в три колонки. Содержимое настоящее — названия,
+      число озвучек и оценки взяты из живых ответов API во время разбора.
+      Постеров нет намеренно: внешние картинки запрещены нашим CSP, а здесь
+      важны раскладка и плотность.
+    </p>
+    <fieldset class="themes">
+      <input type="radio" name="theme" id="t-dark" checked />
+      <label for="t-dark">Тёмная</label>
+      <input type="radio" name="theme" id="t-light" />
+      <label for="t-light">Светлая</label>
+    </fieldset>
+  </header>
+
+  <section>
+    <div class="caption">
+      <h2>Каталог</h2>
+      <span>1440 × 900 · девять вкладок как в оригинале · панель условий на 18 полей</span>
+    </div>
+    <div class="window">
+      <div class="titlebar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span>Каталог — AnixApp</span></div>
+      <div class="app">
+        <nav class="sidebar">
+          <div class="brand"><span class="brand-mark"></span>AnixApp</div>
+          <div class="nav-group">
+            <div class="nav-title">Смотреть</div>
+            <div class="nav-item"><span class="glyph">◈</span>Обзор</div>
+            <div class="nav-item" aria-current="page"><span class="glyph">▦</span>Каталог</div>
+            <div class="nav-item"><span class="glyph">▤</span>Расписание</div>
+            <div class="nav-item"><span class="glyph">⌕</span>Поиск</div>
+            <div class="nav-item"><span class="glyph">❒</span>Коллекции</div>
+          </div>
+          <div class="nav-group">
+            <div class="nav-title">Моё</div>
+            <div class="nav-item"><span class="glyph">≡</span>Списки<span class="count">571</span></div>
+            <div class="nav-item"><span class="glyph">↓</span>Загрузки<span class="count">2</span></div>
+            <div class="nav-item"><span class="glyph">◯</span>Профиль</div>
+          </div>
+          <div class="spacer"></div>
+          <div class="nav-group">
+            <div class="nav-item"><span class="glyph">⚙</span>Настройки</div>
+          </div>
+        </nav>
+
+        <div class="main">
+          <div class="header">
+            <h1>Каталог</h1>
+            <span class="grow"></span>
+            <div class="search"><span>Поиск по каталогу</span><span class="kbd">⌘K</span></div>
+            <div class="who"><span>user</span><span class="avatar">АК</span></div>
+          </div>
+
+          <div class="toolbar">
+            <div class="tabs" role="tablist">
+              <button class="tab" role="tab" type="button">Моя вкладка</button>
+              <button class="tab" role="tab" aria-selected="true" type="button">Аниме</button>
+              <button class="tab" role="tab" type="button">Дунхуа</button>
+              <button class="tab" role="tab" type="button">Последнее</button>
+              <button class="tab" role="tab" type="button">Онгоинги</button>
+              <button class="tab" role="tab" type="button">Анонсы</button>
+              <button class="tab" role="tab" type="button">Завершённые</button>
+              <button class="tab" role="tab" type="button">Фильмы</button>
+              <button class="tab" role="tab" type="button">OVA</button>
+            </div>
+            <span class="grow"></span>
+            <button class="btn btn--ghost" type="button">Сортировка: по обновлению ↓</button>
+            <button class="btn btn--secondary" type="button">Случайный ▾</button>
+            <button class="btn btn--secondary" type="button">Фильтр</button>
+          </div>
+
+          <div class="chips">
+            <span class="chip">Япония <span class="x">×</span></span>
+            <span class="chip">2020–2026 <span class="x">×</span></span>
+            <span class="chip">экшен, фэнтези <span class="x">×</span></span>
+            <span class="chip">кроме просмотренного <span class="x">×</span></span>
+            <span class="muted">условия применены</span>
+          </div>
+
+          <div class="body">
+            <div class="content">
+              <div class="grid">
+                <article class="card card--hover">
+                  <div class="poster">
+                    <span class="letter">А</span>
+                    <span class="flag">смотрю</span>
+                    <span class="progress"><span style="width: 52%"></span></span>
+                    <div class="actions">
+                      <span class="play">▶</span>
+                      <span class="corner"><span class="icon-btn">+</span><span class="icon-btn">⋯</span></span>
+                    </div>
+                  </div>
+                  <h3>Атака титанов: Финал</h3>
+                  <div class="meta"><span class="grade">4.77</span> · 2023 · 16 сер.</div>
+                </article>
+
+                <article class="card">
+                  <div class="poster"><span class="letter">А</span></div>
+                  <h3>Атака титанов: Финал. Часть 2</h3>
+                  <div class="meta"><span class="grade">4.78</span> · 2024 · 12 сер.</div>
+                </article>
+
+                <article class="card">
+                  <div class="poster"><span class="letter">Б</span></div>
+                  <h3>Благословение небожителей</h3>
+                  <div class="meta"><span class="grade">4.62</span> · 2020 · 11 сер.</div>
+                </article>
+
+                <article class="card">
+                  <div class="poster">
+                    <span class="letter">Н</span>
+                    <span class="progress"><span style="width: 18%"></span></span>
+                  </div>
+                  <h3>Наруто</h3>
+                  <div class="meta"><span class="grade">4.55</span> · 2002 · 220 сер.</div>
+                </article>
+
+                <article class="card">
+                  <div class="poster"><span class="letter">Г</span></div>
+                  <h3>Герой-мерзавец</h3>
+                  <div class="meta"><span class="grade">4.31</span> · 2025 · 12 сер.</div>
+                </article>
+
+                <article class="card">
+                  <div class="poster"><span class="letter">Ц</span></div>
+                  <h3>Царство 5</h3>
+                  <div class="meta"><span class="grade">4.69</span> · 2024 · 13 сер.</div>
+                </article>
+
+                <article class="card">
+                  <div class="poster"><span class="letter">С</span><span class="flag">анонс</span></div>
+                  <h3>Свадьба светлячков</h3>
+                  <div class="meta">2026 · анонс</div>
+                </article>
+
+                <article class="card">
+                  <div class="poster"><span class="letter">Ф</span></div>
+                  <h3>Фрирен, провожающая в последний путь</h3>
+                  <div class="meta"><span class="grade">4.86</span> · 2023 · 28 сер.</div>
+                </article>
+              </div>
+            </div>
+
+            <aside class="filters">
+              <header>
+                <h3>Условия</h3>
+                <button class="btn btn--ghost" type="button">Сбросить</button>
+              </header>
+
+              <div class="field">
+                <span class="label">Статус</span>
+                <div class="options">
+                  <span class="opt">Вышел</span>
+                  <span class="opt" aria-pressed="true">Выходит</span>
+                  <span class="opt">Анонс</span>
+                </div>
+              </div>
+
+              <div class="field">
+                <span class="label">Категория</span>
+                <div class="options">
+                  <span class="opt" aria-pressed="true">Сериал</span>
+                  <span class="opt">Фильм</span>
+                  <span class="opt">OVA</span>
+                  <span class="opt">Спешл</span>
+                </div>
+              </div>
+
+              <div class="field">
+                <span class="label">Годы</span>
+                <div class="years"><span class="box">2020</span>—<span class="box">2026</span></div>
+              </div>
+
+              <div class="field">
+                <span class="label">Жанры · со всеми выбранными</span>
+                <div class="options">
+                  <span class="opt" aria-pressed="true">экшен</span>
+                  <span class="opt" aria-pressed="true">фэнтези</span>
+                  <span class="opt">драма</span>
+                  <span class="opt">комедия</span>
+                  <span class="opt">сёнен</span>
+                  <span class="opt">школа</span>
+                  <span class="opt">исэкай</span>
+                </div>
+              </div>
+
+              <div class="field">
+                <span class="label">Страна</span>
+                <div class="options">
+                  <span class="opt" aria-pressed="true">Япония</span>
+                  <span class="opt">Китай</span>
+                  <span class="opt">Южная Корея</span>
+                </div>
+              </div>
+
+              <div class="field">
+                <span class="label">Исключить из моих списков</span>
+                <div class="options">
+                  <span class="opt" aria-pressed="true">Просмотрено</span>
+                  <span class="opt">Брошено</span>
+                </div>
+              </div>
+
+              <footer>
+                <button class="btn btn--primary" type="button">Применить</button>
+                <button class="btn btn--ghost" type="button">Сохранить как вкладку</button>
+              </footer>
+            </aside>
+          </div>
+        </div>
+      </div>
+    </div>
+    <p class="legend">
+      <span>Сетка: минимальная колонка 168px, постер 2:3</span>
+      <span>Карточка слева показана под курсором — так выглядят действия</span>
+      <span>Счётчиков выдачи нет: API не заполняет пагинацию</span>
+    </p>
+  </section>
+
+  <section>
+    <div class="caption">
+      <h2>Страница релиза</h2>
+      <span>три колонки · серии строками, а не стеной чипов · одна главная кнопка</span>
+    </div>
+    <div class="window">
+      <div class="titlebar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span>Атака титанов: Финал — AnixApp</span></div>
+      <div class="app">
+        <nav class="sidebar">
+          <div class="brand"><span class="brand-mark"></span>AnixApp</div>
+          <div class="nav-group">
+            <div class="nav-title">Смотреть</div>
+            <div class="nav-item"><span class="glyph">◈</span>Обзор</div>
+            <div class="nav-item" aria-current="page"><span class="glyph">▦</span>Каталог</div>
+            <div class="nav-item"><span class="glyph">▤</span>Расписание</div>
+            <div class="nav-item"><span class="glyph">⌕</span>Поиск</div>
+            <div class="nav-item"><span class="glyph">❒</span>Коллекции</div>
+          </div>
+          <div class="nav-group">
+            <div class="nav-title">Моё</div>
+            <div class="nav-item"><span class="glyph">≡</span>Списки<span class="count">571</span></div>
+            <div class="nav-item"><span class="glyph">↓</span>Загрузки<span class="count">2</span></div>
+            <div class="nav-item"><span class="glyph">◯</span>Профиль</div>
+          </div>
+          <div class="spacer"></div>
+          <div class="nav-group"><div class="nav-item"><span class="glyph">⚙</span>Настройки</div></div>
+        </nav>
+
+        <div class="main">
+          <div class="header">
+            <button class="btn btn--ghost" type="button">← Назад</button>
+            <h1>Атака титанов: Финал</h1>
+            <span class="grow"></span>
+            <div class="search"><span>Поиск по каталогу</span><span class="kbd">⌘K</span></div>
+            <div class="who"><span>user</span><span class="avatar">АК</span></div>
+          </div>
+
+          <div class="release">
+            <div class="rel-left">
+              <div class="rel-poster"><span class="letter">А</span></div>
+              <div class="rating">
+                <div class="rating-head"><span class="big">4.77</span><span class="sub">13 340 голосов</span></div>
+                <div class="rating-row"><span>5</span><span class="rating-bar"><span style="width: 78%"></span></span><span>9 120</span></div>
+                <div class="rating-row"><span>4</span><span class="rating-bar"><span style="width: 26%"></span></span><span>2 980</span></div>
+                <div class="rating-row"><span>3</span><span class="rating-bar"><span style="width: 8%"></span></span><span>815</span></div>
+                <div class="rating-row"><span>2</span><span class="rating-bar"><span style="width: 3%"></span></span><span>276</span></div>
+                <div class="rating-row"><span>1</span><span class="rating-bar"><span style="width: 2%"></span></span><span>149</span></div>
+              </div>
+              <dl class="facts">
+                <div class="fact"><dt>Тип</dt><dd>ТВ-сериал, 16 серий</dd></div>
+                <div class="fact"><dt>Статус</dt><dd>Вышел</dd></div>
+                <div class="fact"><dt>Год</dt><dd>2023</dd></div>
+                <div class="fact"><dt>Студия</dt><dd>MAPPA</dd></div>
+                <div class="fact"><dt>Жанры</dt><dd>экшен, драма, фэнтези</dd></div>
+                <div class="fact"><dt>В списках</dt><dd>44 210 человек</dd></div>
+              </dl>
+            </div>
+
+            <div class="rel-main">
+              <div>
+                <h1>Атака титанов: Финал</h1>
+                <div class="original">Shingeki no Kyojin: The Final Season</div>
+              </div>
+              <div class="rel-actions">
+                <button class="btn btn--primary btn--big" type="button">Продолжить 7 серию — 12:34</button>
+                <button class="btn btn--secondary" type="button">В список: Смотрю ▾</button>
+                <button class="btn btn--ghost" type="button">В избранное</button>
+                <button class="btn btn--ghost" type="button">Ещё ⋯</button>
+              </div>
+              <p class="desc">
+                Спустя годы после падения стены Мария человечество узнаёт правду о мире
+                за морем. Эрен принимает решение, которое разделит его друзей на два
+                лагеря, и война титанов перестаёт быть войной за выживание — она
+                становится войной за то, каким будет мир после неё.
+              </p>
+              <div>
+                <div class="label" style="font-size: 11px; text-transform: uppercase; letter-spacing: 0.04em; color: var(--text-muted); margin-bottom: var(--space-2)">Озвучки · 19</div>
+                <div class="voices">
+                  <span class="chip">AniLibria</span>
+                  <span class="chip">Студийная банда</span>
+                  <span class="chip">AniDUB</span>
+                  <span class="chip">Дубляж Crunchyroll</span>
+                  <span class="chip">Субтитры</span>
+                  <span class="chip">ещё 14</span>
+                </div>
+              </div>
+              <div>
+                <div class="label" style="font-size: 11px; text-transform: uppercase; letter-spacing: 0.04em; color: var(--text-muted); margin-bottom: var(--space-2)">Кадры</div>
+                <div class="shots">
+                  <span class="shot">16:9</span><span class="shot">16:9</span><span class="shot">16:9</span>
+                  <span class="shot">16:9</span><span class="shot">16:9</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="rel-episodes">
+              <header>
+                <h2>Серии · 16</h2>
+                <button class="btn btn--ghost" type="button">Kodik ▾</button>
+              </header>
+              <div class="ep-list">
+                <div class="ep"><div><div class="name">1. Дьявол родной земли</div><div class="sub">24:12</div></div><span class="mark">✓</span></div>
+                <div class="ep"><div><div class="name">2. Удар грома</div><div class="sub">24:12</div></div><span class="mark">✓</span></div>
+                <div class="ep"><div><div class="name">3. Дверь надежды</div><div class="sub">24:12</div></div><span class="mark">✓</span></div>
+                <div class="ep"><div><div class="name">4. От тебя, две тысячи лет назад</div><div class="sub">24:12</div></div><span class="mark">✓</span></div>
+                <div class="ep"><div><div class="name">5. Объявление войны</div><div class="sub">24:12</div></div><span class="mark">✓</span></div>
+                <div class="ep"><div><div class="name">6. Мальчик, который видел море</div><div class="sub">24:12</div></div><span class="mark">✓</span></div>
+                <div class="ep" aria-current="true"><div><div class="name">7. Ассасин</div><div class="sub">просмотрено до 12:34 · 720p</div></div><span class="mark">▶</span></div>
+                <div class="ep"><div><div class="name">8. Убийца</div><div class="sub">24:07</div></div><span class="sub">↓</span></div>
+                <div class="ep"><div><div class="name">9. Поворот</div><div class="sub">24:07</div></div><span class="sub">↓</span></div>
+                <div class="ep"><div><div class="name">10. Драка</div><div class="sub">24:07</div></div><span class="sub">↓</span></div>
+                <div class="ep"><div><div class="name">11. Обещание</div><div class="sub">24:07</div></div><span class="sub">↓</span></div>
+                <div class="ep"><div><div class="name">12. Вой</div><div class="sub">24:07</div></div><span class="sub">↓</span></div>
+              </div>
+              <p class="legend"><span>Отметка ✓ — серия досмотрена; строка с ▶ — та, на которой остановились</span></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <p class="legend">
+      <span>Шапка рисуется из данных карточки мгновенно, остальное догружается одной командой ядра</span>
+      <span>Список серий прокручивается отдельно от страницы и переживает уход на другой экран</span>
+    </p>
+  </section>
+
+  <p class="footer">
+    Обе страницы статические: ни строчки JavaScript, переключатель тем — на
+    <code>:has()</code>. Токены и обоснование — <code>DESIGN.md</code>,
+    проект интерфейса — <code>docs/UX.md</code>.
+  </p>
+</div>

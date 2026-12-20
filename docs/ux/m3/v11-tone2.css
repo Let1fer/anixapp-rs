@@ -1,0 +1,25 @@
+/* Сила и форма тона — стенд. Общие стили — v11.css и v11-tone.css. */
+.m3e .lt { display: block; position: absolute; top: 0; height: 800px; z-index: -1; pointer-events: none; }
+.m3e .lt .im { display: block; position: absolute; inset: -60px; }
+.m3e .lt .gr, .m3e .lt .vl { display: block; position: absolute; inset: 0; }
+.m3e .lt .gr { background: var(--grain); }
+.m3e .hz { overflow: hidden; }
+.pst { display: flex; gap: 24px; align-items: flex-start; }
+.pst .ptag { height: auto; margin-bottom: 6px; }
+.rev { display: grid; grid-template-columns: max-content max-content; gap: 12px; }
+.rev.ph, .rev:has(.wrap) { grid-template-columns: repeat(4, max-content); }
+.tg.ph { grid-template-columns: 132px repeat(4, max-content); }
+.tg.ph .wrap { zoom: 0.72; }
+.bare #stand .d-pane > :not(.lt), .bare #stand .hz > :not(.hero), .bare #stand .hero > * { visibility: hidden; }
+.m3e .pz { display: block; position: absolute; left: 0; right: 0; top: 0; height: 520px; overflow: hidden; }
+.m3e .pz i { display: block; position: absolute; inset: 0; }
+.m3e .pz .im { background: center -26px/100% auto no-repeat; }
+.m3e .pz i:nth-child(2) { -webkit-backdrop-filter: blur(1px); backdrop-filter: blur(1px); -webkit-mask-image: linear-gradient(to bottom, transparent 190px, #000 260px); mask-image: linear-gradient(to bottom, transparent 190px, #000 260px); }
+.m3e .pz i:nth-child(3) { -webkit-backdrop-filter: blur(2px); backdrop-filter: blur(2px); -webkit-mask-image: linear-gradient(to bottom, transparent 220px, #000 290px); mask-image: linear-gradient(to bottom, transparent 220px, #000 290px); }
+.m3e .pz i:nth-child(4) { -webkit-backdrop-filter: blur(2px); backdrop-filter: blur(2px); -webkit-mask-image: linear-gradient(to bottom, transparent 250px, #000 320px); mask-image: linear-gradient(to bottom, transparent 250px, #000 320px); }
+.m3e .pz i:nth-child(5) { -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px); -webkit-mask-image: linear-gradient(to bottom, transparent 280px, #000 350px); mask-image: linear-gradient(to bottom, transparent 280px, #000 350px); }
+.m3e .pz i:nth-child(6) { -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); -webkit-mask-image: linear-gradient(to bottom, transparent 310px, #000 380px); mask-image: linear-gradient(to bottom, transparent 310px, #000 380px); }
+.m3e .pz i:nth-child(7) { -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); -webkit-mask-image: linear-gradient(to bottom, transparent 340px, #000 410px); mask-image: linear-gradient(to bottom, transparent 340px, #000 410px); }
+.m3e .pz i:nth-child(8) { -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); -webkit-mask-image: linear-gradient(to bottom, transparent 370px, #000 440px); mask-image: linear-gradient(to bottom, transparent 370px, #000 440px); }
+.m3e .pz i:nth-child(9) { -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); -webkit-mask-image: linear-gradient(to bottom, transparent 400px, #000 470px); mask-image: linear-gradient(to bottom, transparent 400px, #000 470px); }
+.m3e .pz .dm { background: linear-gradient(to bottom, transparent 100px, rgb(18 18 18 / 1.5%) 130px, rgb(18 18 18 / 5.5%) 160px, rgb(18 18 18 / 11.8%) 190px, rgb(18 18 18 / 19.8%) 220px, rgb(18 18 18 / 29.2%) 250px, rgb(18 18 18 / 39.4%) 280px, rgb(18 18 18 / 50.0%) 310px, rgb(18 18 18 / 60.6%) 340px, rgb(18 18 18 / 70.8%) 370px, rgb(18 18 18 / 80.2%) 400px, rgb(18 18 18 / 88.2%) 430px, rgb(18 18 18 / 94.5%) 460px, rgb(18 18 18 / 98.5%) 490px, rgb(18 18 18 / 100.0%) 520px); }

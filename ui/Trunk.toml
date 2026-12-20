@@ -1,0 +1,12 @@
+[build]
+target = "index.html"
+dist = "dist"
+
+[watch]
+# Самопроверка собирается отдельно и лежит в harness/dist — следить за ней
+# не надо, иначе пересборка идёт по кругу.
+ignore = ["dist"]
+
+[serve]
+port = 1420
+open = false

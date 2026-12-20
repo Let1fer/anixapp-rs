@@ -1,0 +1,4 @@
+dist/
+target/
+# Собирается из harness/ командой сборки фронта.
+public/probe.js

@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Телефон: Google и Apple</title>
+<link rel="stylesheet" href="rb-local.css">
+<link rel="stylesheet" href="ds-phone.css">
+</head>
+<body>
+<h1>Телефон: Google и Apple</h1>
+<p>Третий проход: к релизу добавлены «Обзор» и «Каталог», у Google главная кнопка отделена от группы действий, рядом нарисован вариант релиза с большой обложкой. Кадры 369 dp, тёмная тема.</p>
+<p><a href="dsd.html" style="color:#bfaaff">Десктоп →</a></p>
+<div id="out"></div>
+
+<script type="module">
+import { m3e, hig } from './ds-phone.js';
+const SYS = [
+  ['Google — Material 3 Expressive', 'Строка поиска пилюлей, быстрые ссылки чипами со значками, карусель с крупной и узкой карточкой, вкладки с подчёркиванием, порядок и фильтры чипами. Релиз в двух вариантах: обложка слева, как в Google Play, и большая обложка во весь верх.', m3e],
+  ['Apple', 'Крупный заголовок экрана и поле поиска под ним, быстрые ссылки и вкладки каталога капсулами, порядок — цветным текстом с раскрывающимся меню, разделы с жирным заголовком. Релиз прежний: обложка во весь верх.', hig],
+];
+document.getElementById('out').innerHTML = SYS.map(([name, note, f]) => `<h2>${name}</h2><p>${note}</p><div class="prow">${f().map(([t, h]) => `<div class="pcol"><div class="ptag">${t}</div>${h}</div>`).join('')}</div>`).join('');
+</script>
+</body>
+</html>

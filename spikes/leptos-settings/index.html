@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <title>Настройки — спайк Leptos</title>
+    <link data-trunk rel="scss" href="style.scss" />
+    <!-- trunk копирует в сборку только объявленные ресурсы. -->
+    <link data-trunk rel="copy-file" href="probe.js" />
+    <script>
+      // Отметка до загрузки WASM: от неё считаем время старта.
+      window.__spikeStart = performance.now();
+    </script>
+  </head>
+  <body>
+    <!-- Проверка совместимости с самопроверкой: обычный JS-модуль ищет в DOM
+         те же зацепки, что и diagnose.ts, и сообщает результат в лог процесса
+         через тот же мост. Ему всё равно, кто отрисовал разметку. -->
+    <script type="module" src="/probe.js"></script>
+  </body>
+</html>

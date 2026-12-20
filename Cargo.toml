@@ -1,0 +1,38 @@
+[workspace]
+resolver = "3"
+members = ["crates/*", "src-tauri"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.92"
+license = "MIT"
+
+[workspace.dependencies]
+anix-api = { path = "crates/anix-api" }
+anix-proxy = { path = "crates/anix-proxy" }
+# Ресайз постеров в прокси: 190 КБ на карточку размером 150x226 — замер.
+image = { version = "0.25", default-features = false, features = ["jpeg", "png", "webp", "gif"] }
+anix-resolve = { path = "crates/anix-resolve" }
+anix-config = { path = "crates/anix-config" }
+anix-download = { path = "crates/anix-download" }
+
+base64 = "0.22"
+axum = { version = "0.8", default-features = false, features = ["http1", "tokio"] }
+regex = "1"
+reqwest = { version = "0.12", default-features = false, features = ["json", "rustls-tls", "stream", "gzip", "multipart"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+thiserror = "2"
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "fs", "io-util", "sync", "time"] }
+tracing = "0.1"
+ts-rs = { version = "12", features = ["serde-compat", "no-serde-warnings"] }
+url = { version = "2", features = ["serde"] }
+uuid = { version = "1", features = ["v4"] }
+
+[profile.release]
+codegen-units = 1
+lto = true
+strip = true
+# panic = "abort" сознательно НЕ включаем: паника в Tauri-хендлере должна
+# возвращаться во фронт как ошибка, а не убивать приложение.

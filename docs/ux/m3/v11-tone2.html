@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Размытая обложка на экране релиза</title>
+<link rel="stylesheet" href="rb-local.css">
+<link rel="stylesheet" href="ds-phone.css">
+<link rel="stylesheet" href="all.css">
+<link rel="stylesheet" href="v11.css">
+<link rel="stylesheet" href="v11-tone.css">
+<link rel="stylesheet" href="v11-tone2.css">
+</head>
+<body class="tone">
+<h1>Размытая обложка на экране релиза</h1>
+<p class="lead"><b style="color:#e6e0e9;font-weight:500">Что решаем.</b> Размытая обложка на экране релиза. На телефоне обложка остаётся как есть, её низ размыт под надписями и затемнён к низу. На десктопе размытая обложка лежит в шапке, затемняется вправо и вниз.</p>
+<p class="lead"><b style="color:#e6e0e9;font-weight:500">Как смотреть.</b> Ряд «Экран» переключает окно 1440×900 и телефон, «Набор» — вариант, «Обложка» — релиз. Клавиши <kbd>←</kbd> <kbd>→</kbd> листают наборы, <kbd>↑</kbd> <kbd>↓</kbd> — обложки, удержание <kbd>Пробел</kbd> показывает экран как сейчас.</p>
+
+<div id="stand-top" class="sws">
+  <span>Экран</span><div class="sw-row"><span class="sw-row" id="sw-m"></span><button type="button" id="off">Как сейчас — удерживать</button><span class="keys"><kbd>←</kbd> <kbd>→</kbd> набор · <kbd>↑</kbd> <kbd>↓</kbd> обложка · <kbd>Пробел</kbd> как сейчас</span></div>
+  <span>Обложка</span><div class="sw-row" id="sw-c"></div>
+  <span>Набор</span><div class="sw-row" id="sw-v"></div>
+</div>
+<div id="what"></div>
+<div id="stand"></div>
+
+<h2>Десктоп: наборы на четырёх обложках</h2>
+<p class="lead">Те же номера и имена. Щелчок по окну открывает его на стенде.</p>
+<div id="grid-d"></div>
+<h2>Телефон: сейчас и с размытием под надписями</h2>
+<div id="grid-p"></div>
+<h2>Что решить</h2>
+<p class="verdict"><b>Десктоп.</b> Обложка на обе панели (1) или только в основной (2).<br><b>Телефон.</b> Подходит ли размытие под надписями.</p>
+
+<script type="module" src="v11-tone2.js"></script>
+</body>
+</html>

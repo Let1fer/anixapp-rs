@@ -1,0 +1,555 @@
+<meta charset="utf-8" />
+<title>Оформление AnixApp-RS</title>
+<style>
+  /* Токены — ровно те, что в DESIGN.md. Тёмная тема по умолчанию; светлая и
+     AMOLED переключаются радиокнопками через :has(), без единой строчки JS. */
+  :root {
+    --bg: #111111;
+    --surface: #191919;
+    --raised: #222222;
+    --hover: #2a2a2a;
+    --active: #313131;
+    --separator: #3a3a3a;
+    --border: #6e6e6e;
+    --text: #eeeeee;
+    --text-secondary: #b4b4b4;
+    --text-muted: #7b7b7b;
+    --accent-solid: #e5484d;
+    --accent-solid-hover: #ec5d5e;
+    --accent-on-solid: #111111;
+    --accent-text: #ff9592;
+    --accent-surface: #3b1219;
+    --accent-border: #b54548;
+    --success-text: #71d083;
+    --success-solid: #46a758;
+    --warning-text: #ffca16;
+    --danger-text: #ff9592;
+    --danger-border: #b54548;
+    --scrim: rgb(0 0 0 / 60%);
+
+    --space-1: 4px;  --space-2: 8px;  --space-3: 12px; --space-4: 16px;
+    --space-5: 24px; --space-6: 32px; --space-7: 48px; --space-8: 64px;
+
+    --radius-sm: 6px; --radius-md: 10px; --radius-lg: 14px; --radius-pill: 999px;
+
+    --shadow-1: 0 1px 2px rgb(0 0 0 / 24%);
+    --shadow-2: 0 4px 16px rgb(0 0 0 / 32%);
+    --shadow-3: 0 12px 32px rgb(0 0 0 / 44%);
+
+    --ease: cubic-bezier(0.2, 0, 0, 1);
+    --dur-fast: 110ms; --dur-in: 180ms; --dur-fade: 200ms;
+    --dur-size: 280ms; --dur-slow: 360ms;
+
+    --font: -apple-system, "SF Pro Text", "Segoe UI Variable", "Segoe UI", system-ui, sans-serif;
+  }
+
+  :root:has(#t-light:checked) {
+    --bg: #fcfcfc; --surface: #f9f9f9; --raised: #f0f0f0; --hover: #e8e8e8;
+    --active: #e0e0e0; --separator: #d9d9d9; --border: #8d8d8d;
+    --text: #202020; --text-secondary: #646464; --text-muted: #838383;
+    --accent-solid: #e5484d; --accent-solid-hover: #dc3e42; --accent-on-solid: #111111;
+    --accent-text: #ce2c31; --accent-surface: #feebec; --accent-border: #eb8e90;
+    --success-text: #2a7e3b; --success-solid: #46a758; --warning-text: #ab6400;
+    --danger-text: #ce2c31; --danger-border: #eb8e90;
+    --shadow-1: 0 1px 2px rgb(0 0 0 / 10%);
+    --shadow-2: 0 4px 16px rgb(0 0 0 / 12%);
+    --shadow-3: 0 12px 32px rgb(0 0 0 / 16%);
+  }
+
+  :root:has(#t-amoled:checked) { --bg: #000000; --surface: #0a0a0a; }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font);
+    font-size: 14px;
+    line-height: 1.5;
+    transition: background var(--dur-slow) var(--ease), color var(--dur-slow) var(--ease);
+  }
+
+  .page {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: var(--space-7) var(--space-5) var(--space-8);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-8);
+  }
+
+  /* ── шапка ─────────────────────────────────────────────────────────── */
+  .masthead { display: flex; flex-direction: column; gap: var(--space-4); }
+  .masthead h1 { margin: 0; font-size: 28px; line-height: 1.2; font-weight: 600; letter-spacing: -0.01em; }
+  .lede { margin: 0; max-width: 62ch; color: var(--text-secondary); }
+  .lede code { color: var(--accent-text); font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 0.9em; }
+
+  .themes { display: flex; gap: var(--space-2); border: 0; padding: 0; margin: 0; }
+  .themes input { position: absolute; opacity: 0; pointer-events: none; }
+  .themes label {
+    display: inline-flex; align-items: center; height: 28px; padding: 0 var(--space-4);
+    border-radius: var(--radius-pill); background: var(--raised);
+    color: var(--text-secondary); font-size: 13px; font-weight: 600; cursor: pointer;
+    transition: background var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease);
+  }
+  .themes label:hover { background: var(--hover); color: var(--text); }
+  .themes:has(#t-dark:checked) label[for="t-dark"],
+  .themes:has(#t-light:checked) label[for="t-light"],
+  .themes:has(#t-amoled:checked) label[for="t-amoled"] { background: var(--active); color: var(--text); }
+  .themes input:focus-visible + label { outline: 2px solid var(--accent-solid); outline-offset: 2px; }
+
+  /* ── секции ────────────────────────────────────────────────────────── */
+  section { display: flex; flex-direction: column; gap: var(--space-4); }
+  h2 {
+    margin: 0; font-size: 18px; line-height: 1.3; font-weight: 600;
+    padding-bottom: var(--space-2); border-bottom: 1px solid var(--separator);
+  }
+  h3 { margin: var(--space-3) 0 0; font-size: 13px; font-weight: 600; color: var(--text-secondary); letter-spacing: 0.04em; text-transform: uppercase; }
+  .note { margin: 0; max-width: 68ch; color: var(--text-secondary); font-size: 13px; }
+
+  /* ── цвет ──────────────────────────────────────────────────────────── */
+  .swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: var(--space-3); }
+  .swatch {
+    display: grid; grid-template-columns: 40px 1fr; gap: var(--space-3); align-items: center;
+    padding: var(--space-2); border-radius: var(--radius-md); background: var(--surface);
+  }
+  .chipcolor { width: 40px; height: 40px; border-radius: var(--radius-sm); border: 1px solid var(--separator); }
+  .swatch dt { font-size: 13px; font-weight: 600; }
+  .swatch dd { margin: 0; font-size: 11px; line-height: 1.35; color: var(--text-muted); font-variant-numeric: tabular-nums; }
+
+  /* ── контраст ──────────────────────────────────────────────────────── */
+  .ratios { width: 100%; border-collapse: collapse; font-size: 13px; }
+  .ratios th { text-align: left; font-weight: 600; color: var(--text-secondary); padding: var(--space-2) var(--space-3); border-bottom: 1px solid var(--separator); }
+  .ratios td { padding: var(--space-2) var(--space-3); border-bottom: 1px solid var(--separator); font-variant-numeric: tabular-nums; }
+  .ratios tr:last-child td { border-bottom: 0; }
+  .verdict { display: inline-block; padding: 2px var(--space-2); border-radius: var(--radius-pill); font-size: 11px; font-weight: 600; }
+  .verdict--pass { background: color-mix(in srgb, var(--success-solid) 22%, transparent); color: var(--success-text); }
+  .verdict--warn { background: color-mix(in srgb, var(--warning-text) 20%, transparent); color: var(--warning-text); }
+  .verdict--fail { background: var(--accent-surface); color: var(--danger-text); }
+
+  /* ── решения: два образца рядом ────────────────────────────────────── */
+  .decision { display: grid; gap: var(--space-3); padding: var(--space-4); border-radius: var(--radius-md); background: var(--surface); }
+  .decision h3 { margin: 0; text-transform: none; letter-spacing: 0; font-size: 15px; color: var(--text); }
+  .pair { display: flex; flex-wrap: wrap; gap: var(--space-4); }
+  .specimen { display: flex; flex-direction: column; gap: var(--space-2); }
+  .specimen .caption { font-size: 11px; color: var(--text-muted); font-variant-numeric: tabular-nums; }
+
+  /* ── типографика ───────────────────────────────────────────────────── */
+  .type-row { display: grid; grid-template-columns: 120px 1fr; gap: var(--space-4); align-items: baseline; padding: var(--space-2) 0; border-bottom: 1px solid var(--separator); }
+  .type-row:last-child { border-bottom: 0; }
+  .type-meta { font-size: 11px; color: var(--text-muted); font-variant-numeric: tabular-nums; }
+  .t-display { font-size: 28px; line-height: 1.2; font-weight: 600; }
+  .t-title { font-size: 22px; line-height: 1.25; font-weight: 600; }
+  .t-section { font-size: 18px; line-height: 1.3; font-weight: 600; }
+  .t-item { font-size: 15px; line-height: 1.4; font-weight: 500; }
+  .t-body { font-size: 14px; line-height: 1.5; }
+  .t-meta { font-size: 13px; line-height: 1.4; color: var(--text-secondary); }
+  .t-caption { font-size: 11px; line-height: 1.35; font-weight: 500; color: var(--text-muted); }
+  .t-label { font-size: 13px; line-height: 1; font-weight: 600; }
+  .t-numeric { font-size: 13px; font-variant-numeric: tabular-nums; }
+
+  /* ── шкалы ─────────────────────────────────────────────────────────── */
+  .scale { display: flex; flex-direction: column; gap: var(--space-2); }
+  .scale-row { display: grid; grid-template-columns: 64px 1fr; gap: var(--space-3); align-items: center; font-size: 11px; color: var(--text-muted); font-variant-numeric: tabular-nums; }
+  .bar { height: 12px; border-radius: var(--radius-sm); background: var(--accent-solid); }
+  .radii { display: flex; gap: var(--space-4); flex-wrap: wrap; }
+  .radius-demo { width: 88px; height: 64px; background: var(--raised); border: 1px solid var(--separator); display: grid; place-items: end center; padding-bottom: var(--space-1); font-size: 11px; color: var(--text-muted); }
+  .elevations { display: flex; gap: var(--space-4); flex-wrap: wrap; }
+  .elev { width: 150px; height: 84px; border-radius: var(--radius-md); background: var(--raised); border: 1px solid var(--separator); display: grid; place-items: center; font-size: 11px; color: var(--text-muted); text-align: center; }
+
+  /* ── компоненты ────────────────────────────────────────────────────── */
+  .demo { display: flex; flex-wrap: wrap; gap: var(--space-3); align-items: center; padding: var(--space-4); border-radius: var(--radius-md); background: var(--surface); }
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: var(--space-2);
+    height: 28px; padding: 0 var(--space-4); border: 0; border-radius: var(--radius-pill);
+    font: inherit; font-size: 13px; font-weight: 600; line-height: 1; cursor: pointer;
+    transition: background var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease);
+  }
+  .btn--primary { background: var(--accent-solid); color: var(--accent-on-solid); }
+  .btn--primary:hover { background: var(--accent-solid-hover); }
+  .btn--secondary { background: var(--raised); color: var(--text); border: 1px solid var(--border); }
+  .btn--secondary:hover { background: var(--hover); }
+  .btn--ghost { background: transparent; color: var(--text-secondary); }
+  .btn--ghost:hover { background: var(--hover); color: var(--text); }
+  .btn--danger { background: transparent; color: var(--danger-text); border: 1px solid var(--danger-border); }
+  .btn--danger:hover { background: var(--accent-surface); }
+  .btn:disabled { opacity: 0.45; cursor: default; }
+  .btn:focus-visible { outline: 2px solid var(--accent-solid); outline-offset: 2px; }
+  .btn--focus { outline: 2px solid var(--accent-solid); outline-offset: 2px; }
+
+  .chip { display: inline-flex; align-items: center; gap: var(--space-1); height: 24px; padding: 0 var(--space-2); border-radius: var(--radius-sm); background: var(--raised); color: var(--text-secondary); font-size: 13px; }
+  .badge { display: inline-flex; align-items: center; height: 20px; padding: 0 var(--space-2); border-radius: var(--radius-pill); background: var(--accent-surface); color: var(--accent-text); font-size: 11px; font-weight: 600; }
+  .badge--success { background: color-mix(in srgb, var(--success-solid) 22%, transparent); color: var(--success-text); }
+  .avatar { width: 28px; height: 28px; border-radius: var(--radius-pill); background: var(--hover); color: var(--text-secondary); display: grid; place-items: center; font-size: 13px; font-weight: 600; }
+  .input { height: 28px; padding: 0 var(--space-3); border-radius: var(--radius-pill); border: 1px solid var(--border); background: var(--surface); color: var(--text); font: inherit; font-size: 13px; min-width: 200px; }
+  .input::placeholder { color: var(--text-muted); }
+
+  .tabs { display: inline-flex; gap: var(--space-1); padding: var(--space-1); border-radius: var(--radius-pill); background: var(--surface); }
+  .tab { height: 28px; padding: 0 var(--space-4); border: 0; border-radius: var(--radius-pill); background: transparent; color: var(--text-secondary); font: inherit; font-size: 13px; font-weight: 600; cursor: pointer; }
+  .tab[aria-selected="true"] { background: var(--active); color: var(--text); }
+
+  .surfaces { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: var(--space-4); }
+  .menu { padding: var(--space-1); border-radius: var(--radius-md); background: var(--raised); border: 1px solid var(--separator); box-shadow: var(--shadow-2); }
+  .menu-item { display: flex; justify-content: space-between; gap: var(--space-5); padding: var(--space-2) var(--space-3); border-radius: var(--radius-sm); font-size: 14px; }
+  .menu-item:hover { background: var(--hover); }
+  .menu-item .key { color: var(--text-muted); font-size: 11px; font-variant-numeric: tabular-nums; }
+  .menu-item--danger { color: var(--danger-text); }
+
+  .dialog { padding: var(--space-5); border-radius: var(--radius-lg); background: var(--raised); border: 1px solid var(--separator); box-shadow: var(--shadow-3); display: grid; gap: var(--space-3); }
+  .dialog h4 { margin: 0; font-size: 15px; font-weight: 600; }
+  .dialog p { margin: 0; font-size: 13px; color: var(--text-secondary); }
+  .dialog .row { display: flex; gap: var(--space-2); justify-content: flex-end; }
+
+  .toast { display: flex; align-items: center; gap: var(--space-4); padding: var(--space-3) var(--space-4); border-radius: var(--radius-md); background: var(--raised); box-shadow: var(--shadow-2); font-size: 14px; }
+
+  .rows { display: grid; gap: 1px; background: var(--separator); border-radius: var(--radius-md); overflow: hidden; }
+  .row-item { display: grid; grid-template-columns: 1fr auto auto; gap: var(--space-4); align-items: center; padding: var(--space-2) var(--space-3); background: var(--surface); min-height: 36px; font-size: 15px; }
+  .row-item:hover { background: var(--hover); }
+  .row-item .sub { font-size: 13px; color: var(--text-secondary); font-variant-numeric: tabular-nums; }
+
+  .track { height: 4px; border-radius: var(--radius-pill); background: var(--separator); overflow: hidden; }
+  .fill { height: 100%; background: var(--success-solid); border-radius: var(--radius-pill); }
+
+  .skeleton { border-radius: var(--radius-md); background: var(--hover); }
+
+  .state { display: grid; gap: var(--space-2); justify-items: start; padding: var(--space-6) var(--space-4); border-radius: var(--radius-md); background: var(--surface); text-align: left; }
+  .state--error { background: var(--accent-surface); border-left: 2px solid var(--danger-border); padding: var(--space-4); }
+  .state h4 { margin: 0; font-size: 15px; font-weight: 600; }
+  .state p { margin: 0; font-size: 13px; color: var(--text-secondary); max-width: 46ch; }
+  .state--error p { color: var(--danger-text); }
+
+  .rating { display: grid; gap: var(--space-1); min-width: 240px; }
+  .rating-row { display: grid; grid-template-columns: 16px 1fr 42px; gap: var(--space-2); align-items: center; font-size: 11px; color: var(--text-muted); font-variant-numeric: tabular-nums; }
+  .rating-bar { height: 6px; border-radius: var(--radius-pill); background: var(--separator); overflow: hidden; }
+  .rating-bar span { display: block; height: 100%; background: var(--accent-solid); }
+
+  /* ── правила ───────────────────────────────────────────────────────── */
+  .rules { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: var(--space-4); }
+  .rule { padding: var(--space-4); border-radius: var(--radius-md); background: var(--surface); display: grid; gap: var(--space-2); }
+  .rule--do { border-left: 2px solid var(--success-solid); }
+  .rule--dont { border-left: 2px solid var(--danger-border); }
+  .rule strong { font-size: 13px; }
+  .rule p { margin: 0; font-size: 13px; color: var(--text-secondary); }
+
+  .footer { color: var(--text-muted); font-size: 11px; border-top: 1px solid var(--separator); padding-top: var(--space-4); }
+
+  @media (prefers-reduced-motion: reduce) {
+    * { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+  }
+</style>
+
+<div class="page">
+  <header class="masthead">
+    <h1>Оформление AnixApp-RS</h1>
+    <p class="lede">
+      Цвет собран из <strong>Radix Colors 3.0</strong> и близок к оригинальному
+      приложению: <code>red-9 = #e5484d</code> против <code>#e35454</code> у Anixart —
+      расхождение 0.019 по OKLab. Токены живут в <code>DESIGN.md</code> в корне
+      репозитория; файл проходит <code>@google/design.md lint</code> без ошибок
+      и предупреждений. Шрифт системный — внешние запрещены нашим CSP.
+    </p>
+    <fieldset class="themes">
+      <input type="radio" name="theme" id="t-dark" checked />
+      <label for="t-dark">Тёмная</label>
+      <input type="radio" name="theme" id="t-light" />
+      <label for="t-light">Светлая</label>
+      <input type="radio" name="theme" id="t-amoled" />
+      <label for="t-amoled">AMOLED</label>
+    </fieldset>
+  </header>
+
+  <section>
+    <h2>Цвет</h2>
+    <p class="note">
+      Двенадцать ступеней Radix с закреплённым смыслом: 1–2 фон, 3–5 подложки,
+      6–8 границы, 9–10 заливка, 11–12 текст. Компонент обращается к роли
+      (<code>hover</code>), а не к шагу (<code>gray-4</code>).
+    </p>
+
+    <h3>Поверхности и линии</h3>
+    <dl class="swatches">
+      <div class="swatch"><span class="chipcolor" style="background: var(--bg)"></span><div><dt>bg</dt><dd>gray-1 · фон окна</dd></div></div>
+      <div class="swatch"><span class="chipcolor" style="background: var(--surface)"></span><div><dt>surface</dt><dd>gray-2 · панели, карточки</dd></div></div>
+      <div class="swatch"><span class="chipcolor" style="background: var(--raised)"></span><div><dt>surface-raised</dt><dd>gray-3 · меню, диалоги</dd></div></div>
+      <div class="swatch"><span class="chipcolor" style="background: var(--hover)"></span><div><dt>hover</dt><dd>gray-4</dd></div></div>
+      <div class="swatch"><span class="chipcolor" style="background: var(--active)"></span><div><dt>active</dt><dd>gray-5</dd></div></div>
+      <div class="swatch"><span class="chipcolor" style="background: var(--separator)"></span><div><dt>separator</dt><dd>gray-6 · декоративные линии</dd></div></div>
+      <div class="swatch"><span class="chipcolor" style="background: var(--border)"></span><div><dt>border</dt><dd>gray-9 · границы контролов</dd></div></div>
+    </dl>
+
+    <h3>Текст и состояния</h3>
+    <dl class="swatches">
+      <div class="swatch"><span class="chipcolor" style="background: var(--text)"></span><div><dt>text</dt><dd>gray-12 · 16.28 на фоне</dd></div></div>
+      <div class="swatch"><span class="chipcolor" style="background: var(--text-secondary)"></span><div><dt>text-secondary</dt><dd>gray-11 · 9.11</dd></div></div>
+      <div class="swatch"><span class="chipcolor" style="background: var(--text-muted)"></span><div><dt>text-muted</dt><dd>gray-10 · 4.46, крупный текст</dd></div></div>
+      <div class="swatch"><span class="chipcolor" style="background: var(--accent-solid)"></span><div><dt>accent-solid</dt><dd>red-9 · заливка</dd></div></div>
+      <div class="swatch"><span class="chipcolor" style="background: var(--accent-text)"></span><div><dt>accent-text</dt><dd>red-11 · 8.96</dd></div></div>
+      <div class="swatch"><span class="chipcolor" style="background: var(--success-text)"></span><div><dt>success-text</dt><dd>grass-11 · 9.94</dd></div></div>
+      <div class="swatch"><span class="chipcolor" style="background: var(--warning-text)"></span><div><dt>warning-text</dt><dd>amber-11 · 12.33</dd></div></div>
+    </dl>
+
+    <h3>Проверенный контраст, тёмная тема</h3>
+    <table class="ratios">
+      <thead>
+        <tr><th>Пара</th><th>Значения</th><th>Отношение</th><th>Вердикт</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>text на bg</td><td>#eeeeee / #111111</td><td>16.28</td><td><span class="verdict verdict--pass">AAA</span></td></tr>
+        <tr><td>text-secondary на bg</td><td>#b4b4b4 / #111111</td><td>9.11</td><td><span class="verdict verdict--pass">AAA</span></td></tr>
+        <tr><td>accent-text на bg</td><td>#ff9592 / #111111</td><td>8.96</td><td><span class="verdict verdict--pass">AAA</span></td></tr>
+        <tr><td>accent-on-solid на accent-solid</td><td>#111111 / #e5484d</td><td>4.82</td><td><span class="verdict verdict--pass">AA</span></td></tr>
+        <tr><td>белый на accent-solid</td><td>#ffffff / #e5484d</td><td>3.91</td><td><span class="verdict verdict--fail">не проходит</span></td></tr>
+        <tr><td>border против bg</td><td>#6e6e6e / #111111</td><td>3.70</td><td><span class="verdict verdict--pass">1.4.11</span></td></tr>
+        <tr><td>gray-7 против bg</td><td>#484848 / #111111</td><td>2.06</td><td><span class="verdict verdict--fail">не проходит</span></td></tr>
+        <tr><td>text-muted на bg</td><td>#7b7b7b / #111111</td><td>4.46</td><td><span class="verdict verdict--warn">крупный текст</span></td></tr>
+      </tbody>
+    </table>
+
+    <div class="decision">
+      <h3>Решение 1. На красной кнопке пишем почти чёрным</h3>
+      <p class="note">
+        Наш акцент светлый, и белый текст на нём даёт 3.91 — ниже 4.5, нужных
+        для обычного текста. Почти чёрный даёт 4.82 и проходит одинаково
+        в обеих темах. Затемнить саму заливку нельзя: в светлой теме red-8
+        бледный, и белый на нём падает до 2.39.
+      </p>
+      <div class="pair">
+        <div class="specimen">
+          <button class="btn btn--primary" type="button">Смотреть 1 серию</button>
+          <span class="caption">accent-on-solid · 4.82 · принято</span>
+        </div>
+        <div class="specimen">
+          <button class="btn" type="button" style="background: var(--accent-solid); color: #ffffff">Смотреть 1 серию</button>
+          <span class="caption">белый · 3.91 · отклонено</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="decision">
+      <h3>Решение 2. Опасность отличается формой, а не цветом</h3>
+      <p class="note">
+        Акцент красный, и «удалить» тоже красное. Главное действие — сплошная
+        заливка, опасное — контур. Так их нельзя спутать даже через
+        чёрно-белый фильтр.
+      </p>
+      <div class="pair">
+        <div class="specimen">
+          <div style="display: flex; gap: var(--space-2)">
+            <button class="btn btn--primary" type="button">Смотреть</button>
+            <button class="btn btn--danger" type="button">Удалить скачанное</button>
+          </div>
+          <span class="caption">заливка против контура · принято</span>
+        </div>
+        <div class="specimen">
+          <div style="display: flex; gap: var(--space-2)">
+            <button class="btn" type="button" style="background: var(--accent-solid); color: var(--accent-on-solid)">Смотреть</button>
+            <button class="btn" type="button" style="background: var(--accent-solid); color: var(--accent-on-solid)">Удалить скачанное</button>
+          </div>
+          <span class="caption">две заливки · отклонено</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Типографика</h2>
+    <p class="note">
+      Один системный шрифт: на macOS это San Francisco, на Windows Segoe UI
+      Variable. Девять уровней, каждый с назначением; межступенчатых размеров
+      не бывает — понадобился 16px, значит выбран не тот уровень иерархии.
+    </p>
+    <div>
+      <div class="type-row"><span class="type-meta">display · 28/1.2 · 600</span><span class="t-display">Атака титанов: Финал</span></div>
+      <div class="type-row"><span class="type-meta">title · 22/1.25 · 600</span><span class="t-title">Каталог</span></div>
+      <div class="type-row"><span class="type-meta">section · 18/1.3 · 600</span><span class="t-section">Продолжить просмотр</span></div>
+      <div class="type-row"><span class="type-meta">item · 15/1.4 · 500</span><span class="t-item">Благословение небожителей</span></div>
+      <div class="type-row"><span class="type-meta">body · 14/1.5 · 400</span><span class="t-body">Основной текст: описание релиза, настройки, формы. Строка держится около 68 знаков.</span></div>
+      <div class="type-row"><span class="type-meta">meta · 13/1.4 · 400</span><span class="t-meta">2023 · ТВ-сериал · 28 серий · Wit Studio</span></div>
+      <div class="type-row"><span class="type-meta">caption · 11/1.35 · 500</span><span class="t-caption">просмотрено до 12:34</span></div>
+      <div class="type-row"><span class="type-meta">label · 13/1 · 600</span><span class="t-label">Показать ещё</span></div>
+      <div class="type-row"><span class="type-meta">numeric · tabular</span><span class="t-numeric">128 / 245 · 96 МБ · 52 % · 4:32</span></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Отступы, скругления, подъём</h2>
+    <h3>Отступы — шаг 4px</h3>
+    <div class="scale">
+      <div class="scale-row"><span>xs · 4</span><span class="bar" style="width: 4px"></span></div>
+      <div class="scale-row"><span>sm · 8</span><span class="bar" style="width: 8px"></span></div>
+      <div class="scale-row"><span>md · 12</span><span class="bar" style="width: 12px"></span></div>
+      <div class="scale-row"><span>lg · 16</span><span class="bar" style="width: 16px"></span></div>
+      <div class="scale-row"><span>xl · 24</span><span class="bar" style="width: 24px"></span></div>
+      <div class="scale-row"><span>2xl · 32</span><span class="bar" style="width: 32px"></span></div>
+      <div class="scale-row"><span>3xl · 48</span><span class="bar" style="width: 48px"></span></div>
+      <div class="scale-row"><span>4xl · 64</span><span class="bar" style="width: 64px"></span></div>
+    </div>
+
+    <h3>Скругления — чем крупнее поверхность, тем больше радиус</h3>
+    <div class="radii">
+      <div class="radius-demo" style="border-radius: var(--radius-sm)">sm · 6 · чип</div>
+      <div class="radius-demo" style="border-radius: var(--radius-md)">md · 10 · карточка</div>
+      <div class="radius-demo" style="border-radius: var(--radius-lg)">lg · 14 · диалог</div>
+      <div class="radius-demo" style="border-radius: var(--radius-pill)">full · кнопка</div>
+    </div>
+
+    <h3>Подъём — тень вместе со сменой поверхности</h3>
+    <p class="note">
+      На тёмном фоне одной тени не видно, поэтому уровни 2 и 3 подкрепляются
+      сменой поверхности и границей. Это ошибка, которую легко сделать,
+      перенося светлую систему.
+    </p>
+    <div class="elevations">
+      <div class="elev" style="box-shadow: none">0 · на поверхности,<br />разделено линией</div>
+      <div class="elev" style="box-shadow: var(--shadow-1)">1 · карточка<br />под курсором</div>
+      <div class="elev" style="box-shadow: var(--shadow-2)">2 · меню, поповер,<br />тост</div>
+      <div class="elev" style="box-shadow: var(--shadow-3)">3 · модальный<br />диалог</div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Движение</h2>
+    <p class="note">
+      Одна кривая <code>cubic-bezier(0.2, 0, 0, 1)</code> и пять длительностей,
+      снятых с оригинального приложения. Переходы между экранами и перестроение
+      списка при смене сортировки не анимируются: у оригинала переходов нет
+      вовсе, а анимировать двести карточек не сможет ни один вебвью.
+    </p>
+    <table class="ratios">
+      <thead><tr><th>Токен</th><th>Значение</th><th>Где</th></tr></thead>
+      <tbody>
+        <tr><td>fast</td><td>110 мс</td><td>наведение, нажатие</td></tr>
+        <tr><td>in</td><td>180 мс</td><td>появление меню и поповера</td></tr>
+        <tr><td>fade</td><td>200 мс</td><td>появление содержимого, задержка 80 мс</td></tr>
+        <tr><td>size</td><td>280 мс</td><td>изменение размера панели</td></tr>
+        <tr><td>slow</td><td>360 мс</td><td>смена цвета крупных областей</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section>
+    <h2>Компоненты</h2>
+    <p class="note">
+      Поведение берётся из WAI-ARIA APG, а трудное делает сам вебвью: замер
+      в WKWebView показал, что <code>popover</code>, <code>dialog.showModal()</code>,
+      <code>anchor-name</code>, <code>content-visibility</code> и <code>:has()</code>
+      поддерживаются все. Там же <code>view-transitions</code> — на них
+      делается перелёт постера из карточки на страницу релиза.
+    </p>
+
+    <h3>Кнопки и их состояния</h3>
+    <div class="demo">
+      <button class="btn btn--primary" type="button">Продолжить 7 серию</button>
+      <button class="btn btn--secondary" type="button">В список</button>
+      <button class="btn btn--ghost" type="button">Показать ещё</button>
+      <button class="btn btn--danger" type="button">Удалить</button>
+      <button class="btn btn--primary btn--focus" type="button">В фокусе</button>
+      <button class="btn btn--secondary" type="button" disabled>Недоступно</button>
+    </div>
+
+    <h3>Мелкие элементы</h3>
+    <div class="demo">
+      <span class="chip">Онгоинг</span>
+      <span class="chip">2023</span>
+      <span class="chip">Wit Studio</span>
+      <span class="badge">смотрю</span>
+      <span class="badge badge--success">просмотрено</span>
+      <span class="avatar">АК</span>
+      <input class="input" type="search" placeholder="Поиск в списке «Смотрю»" />
+      <div class="tabs" role="tablist">
+        <button class="tab" role="tab" aria-selected="true" type="button">Аниме</button>
+        <button class="tab" role="tab" aria-selected="false" type="button">Дунхуа</button>
+        <button class="tab" role="tab" aria-selected="false" type="button">Онгоинги</button>
+      </div>
+    </div>
+
+    <h3>Поверхности</h3>
+    <div class="surfaces">
+      <div class="menu" role="menu">
+        <div class="menu-item" role="menuitem"><span>Открыть</span><span class="key">Enter</span></div>
+        <div class="menu-item" role="menuitem"><span>Продолжить с 7 серии</span></div>
+        <div class="menu-item" role="menuitem"><span>Добавить в список</span><span class="key">▸</span></div>
+        <div class="menu-item" role="menuitem"><span>Скачать серию…</span><span class="key">⌘D</span></div>
+        <div class="menu-item menu-item--danger" role="menuitem"><span>Убрать из списка</span></div>
+      </div>
+      <div class="dialog">
+        <h4>Удалить скачанное?</h4>
+        <p>«Наруто», серия 7 — 191 МБ. Файл будет удалён с диска, отметка о просмотре останется.</p>
+        <div class="row">
+          <button class="btn btn--ghost" type="button">Отмена</button>
+          <button class="btn btn--danger" type="button">Удалить</button>
+        </div>
+      </div>
+      <div style="display: grid; gap: var(--space-3); align-content: start">
+        <div class="toast">
+          <span>Добавлено в «Смотрю»</span>
+          <button class="btn btn--ghost" type="button" style="margin-left: auto">Отменить</button>
+        </div>
+        <div class="rating">
+          <div class="rating-row"><span>5</span><span class="rating-bar"><span style="width: 72%"></span></span><span>7 240</span></div>
+          <div class="rating-row"><span>4</span><span class="rating-bar"><span style="width: 41%"></span></span><span>4 118</span></div>
+          <div class="rating-row"><span>3</span><span class="rating-bar"><span style="width: 12%"></span></span><span>1 205</span></div>
+          <div class="rating-row"><span>2</span><span class="rating-bar"><span style="width: 5%"></span></span><span>486</span></div>
+          <div class="rating-row"><span>1</span><span class="rating-bar"><span style="width: 3%"></span></span><span>291</span></div>
+        </div>
+      </div>
+    </div>
+
+    <h3>Строки списка и таблица</h3>
+    <div class="rows">
+      <div class="row-item"><span>Серия 6 · Начало</span><span class="sub">24:12</span><span class="badge badge--success">✓</span></div>
+      <div class="row-item"><span>Серия 7 · Возвращение</span><span class="sub">просмотрено до 12:34</span><span class="chip">720p</span></div>
+      <div class="row-item"><span>Серия 8</span><span class="sub">24:07</span><span class="chip">скачать</span></div>
+    </div>
+    <div style="display: grid; gap: var(--space-2); max-width: 420px">
+      <span class="t-caption">Загрузка: 128 из 245 сегментов</span>
+      <span class="track"><span class="fill" style="width: 52%"></span></span>
+      <span class="t-numeric" style="color: var(--text-secondary)">96 МБ · 4,2 МБ/с · осталось 0:28</span>
+    </div>
+
+    <h3>Состояния списка</h3>
+    <div class="surfaces">
+      <div style="display: grid; gap: var(--space-2)">
+        <span class="skeleton" style="height: 120px"></span>
+        <span class="skeleton" style="height: 12px; width: 80%"></span>
+        <span class="skeleton" style="height: 12px; width: 55%"></span>
+      </div>
+      <div class="state">
+        <h4>Здесь пока пусто</h4>
+        <p>Добавьте релиз в «Смотрю» — он появится здесь и попадёт в «Продолжить».</p>
+        <button class="btn btn--secondary" type="button">Открыть каталог</button>
+      </div>
+      <div class="state state--error">
+        <h4>Не удалось загрузить список</h4>
+        <p>Сервер не ответил за 5 секунд. Возможно, зеркало API недоступно.</p>
+        <button class="btn btn--danger" type="button">Повторить</button>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Правила</h2>
+    <p class="note">
+      Не общие советы, а решения, добытые замерами в этом приложении.
+    </p>
+    <div class="rules">
+      <div class="rule rule--do"><strong>Резервируй место под картинку</strong><p>Постер 2:3 занимает место до загрузки: иначе приезжающая картинка сдвигает всё под собой.</p></div>
+      <div class="rule rule--do"><strong>Приподнимай слои сразу двумя средствами</strong><p>Тень плюс смена поверхности — на тёмном фоне одной тени не видно.</p></div>
+      <div class="rule rule--do"><strong>Отменяй, а не подтверждай</strong><p>У обратимого действия тост с «Отменить» вместо диалога.</p></div>
+      <div class="rule rule--dont"><strong>Не вставляй новое над видимой областью</strong><p>В WebKit нет scroll anchoring: тихое обновление первой страницы увело бы содержимое из-под курсора.</p></div>
+      <div class="rule rule--dont"><strong>Не растворяй экран в экран</strong><p>Кроссфейд целого экрана на двухстах карточках не потянет ни один вебвью. Исключение — перелёт постера средствами платформы: анимируется один элемент.</p></div>
+      <div class="rule rule--do"><strong>Считай палец отдельно от курсора</strong><p>При <code>pointer: coarse</code> цель растёт с 28 до 44 px, действия по наведению становятся видимыми всегда, вложенная прокрутка исчезает.</p></div>
+      <div class="rule rule--dont"><strong>Не ставь блюр поверх непрозрачного фона</strong><p>Блюра не видно, а слой композитора создаётся — на релизе с 220 сериями это сотни слоёв.</p></div>
+      <div class="rule rule--dont"><strong>Не показывай «страница N из M»</strong><p>API не заполняет пагинацию: у <code>/filter</code> <code>total_page_count</code> всегда 0.</p></div>
+      <div class="rule rule--dont"><strong>Не кодируй смысл одним цветом</strong><p>Акцент и опасность у нас один красный — различает форма.</p></div>
+    </div>
+  </section>
+
+  <p class="footer">
+    Токены — <code>DESIGN.md</code> в корне репозитория, формат Google Labs,
+    проверен <code>@google/design.md lint</code>: 0 ошибок, 0 предупреждений.
+    Цвет — Radix Colors 3.0. Контрасты посчитаны по WCAG 2.1 на реальных
+    значениях, не на глаз.
+  </p>
+</div>

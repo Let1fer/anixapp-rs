@@ -1,0 +1,31 @@
+# Спайк: экран «Настройки» на Leptos.
+#
+# Цель — не код, а четыре числа: время пересборки после правки вёрстки, размер
+# WASM, время старта в вебвью и то, видит ли этот экран наша самопроверка.
+# Живёт вне рабочего пространства, чтобы не тянуть wasm-зависимости в сборку
+# приложения.
+# Своё рабочее пространство: у спайка другая цель сборки (wasm32) и свои
+# зависимости, в сборке приложения им места нет.
+[workspace]
+
+[package]
+name = "leptos-settings-spike"
+version = "0.0.0"
+edition = "2024"
+publish = false
+
+[dependencies]
+leptos = { version = "0.8", features = ["csr"] }
+wasm-bindgen = "0.2"
+wasm-bindgen-futures = "0.4"
+serde = { version = "1", features = ["derive"] }
+serde-wasm-bindgen = "0.6"
+js-sys = "0.3"
+web-sys = { version = "0.3", features = ["Performance", "Window"] }
+
+[profile.release]
+opt-level = "z"
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true

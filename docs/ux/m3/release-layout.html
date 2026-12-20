@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Страница релиза: перекомпоновка</title>
+<link rel="stylesheet" href="rb-local.css">
+<link rel="stylesheet" href="release-layout.css">
+</head>
+<body class="rl">
+<h1 id="top">Страница релиза: перекомпоновка</h1>
+<p class="lead"><b>Что решаем.</b> Сейчас страница релиза меняет устройство на каждой ширине окна: плитки то справа от кнопки, то под ней; подпись под кнопкой на 1280 исчезает и становится строкой озвучки; строки «Серии / Озвучка» своей ширины; под постером пустая колонка. Нужна компоновка, у которой части не перестраиваются, а только меняют место целиком.</p>
+<p class="lead"><b>Как смотреть.</b> Окно настоящей ширины, раскладку считает CSS — ползунок перестраивает её так же, как приложение при смене размера окна. <kbd>←</kbd> <kbd>→</kbd> — вариант, <kbd>↑</kbd> <kbd>↓</kbd> — короткое или длинное название, удержание <kbd>Пробел</kbd> — как сейчас. Телефон не трогаем: на нём страница собрана по-своему и не корёжится.</p>
+<div class="ctl">
+  <span>Вариант</span><div class="seg" id="sw-v"></div>
+  <span>Окно</span><div class="seg" id="sw-w"></div>
+  <span>Название</span><div class="seg" id="sw-t"></div>
+</div>
+<div class="what" id="what"></div>
+<div id="stand"></div>
+<h2>Все варианты на шести ширинах</h2>
+<p class="lead">Щелчок по окну открывает его на стенде. Высота окна 900 — видно то, что на экране без прокрутки.</p>
+<div id="grid"></div>
+<script type="module" src="release-layout.js"></script>
+</body>
+</html>

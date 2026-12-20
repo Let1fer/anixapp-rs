@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <title>Спайк: wasp-hls против hls.js</title>
+    <style>
+      body { margin: 0; padding: 24px; background: #111; color: #eee;
+             font: 14px/1.5 -apple-system, system-ui, sans-serif; }
+      h1 { font-size: 22px; margin: 0 0 16px; }
+      video { width: 480px; background: #000; border-radius: 10px; }
+      .row { display: flex; gap: 24px; flex-wrap: wrap; }
+      .card { display: grid; gap: 8px; }
+      pre { background: #191919; padding: 12px; border-radius: 10px; max-width: 1000px;
+            white-space: pre-wrap; font: 12px ui-monospace, Menlo, monospace; }
+    </style>
+    <script src="/vendor/main.js"></script>
+    <script src="/vendor/hls.min.js"></script>
+  </head>
+  <body>
+    <h1>wasp-hls против hls.js на нашем потоке</h1>
+    <div class="row">
+      <div class="card"><strong>wasp-hls</strong><video id="wasp" muted playsinline controls></video></div>
+      <div class="card"><strong>hls.js</strong><video id="hls" muted playsinline controls></video></div>
+    </div>
+    <pre id="log">запуск…</pre>
+    <script type="module" src="/test.js"></script>
+  </body>
+</html>
