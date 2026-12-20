@@ -1,0 +1,62 @@
+# Проверки на каждый пуш и PR: формат, clippy, тесты ядра и фронта,
+# проверка типов самопроверки и CSS. Самопроверка в окне (scripts/smoke.sh)
+# сюда не входит — ей нужен WKWebView на виду, её гоняют локально.
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    # macOS: ядру Tauri здесь не нужны системные библиотеки, как на Linux.
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: wasm32-unknown-unknown
+          components: clippy, rustfmt
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: |
+            .
+            ui
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Зависимости самопроверки и скриптов
+        run: |
+          pnpm --dir harness install --frozen-lockfile
+          pnpm --dir scripts install --frozen-lockfile
+      - name: Формат
+        run: |
+          cargo fmt --all --check
+          cd ui && cargo fmt --check
+      - name: Самопроверка — типы и сборка
+        # probe.js нужен Trunk (copy-file в ui/index.html) и сборке src-tauri.
+        run: pnpm --dir harness check && pnpm --dir harness build
+      - uses: taiki-e/install-action@v2
+        with:
+          tool: trunk@0.21.14
+      - name: Сборка фронта
+        # src-tauri при компиляции встраивает ui/dist — без него не собирается.
+        run: cd ui && trunk build
+      - name: Clippy ядра
+        run: cargo clippy --workspace --all-targets -- -D warnings
+      - name: Clippy фронта
+        run: cd ui && cargo clippy --target wasm32-unknown-unknown -- -D warnings
+      - name: Тесты ядра
+        run: cargo test --workspace
+      - name: Тесты фронта
+        run: cd ui && cargo test
+      - name: CSS
+        run: pnpm --dir scripts lint-css && pnpm --dir scripts css-dead

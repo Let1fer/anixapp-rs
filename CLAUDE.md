@@ -92,6 +92,11 @@ cargo test -p anix-proxy --test kodik_live -- --ignored --nocapture
 # bundle_dmg.sh наводит красоту в окне DMG через AppleScript, а Finder на
 # спящем дисплее отвечает таймаутом (-1712), и сборка падает уже после .app.
 CI=true cargo tauri build
+
+# Релиз для всех платформ — тегом: .github/workflows/release.yml собирает
+# черновик GitHub Release (macOS universal, Windows, Android с ключом из
+# секретов). Перед тегом — scripts/smoke.sh локально: в CI самопроверки нет.
+#   git tag v1.2.3 && git push origin v1.2.3
 ```
 
 Фронт собирает **Trunk** (он же тянет `wasm-bindgen`); самопроверку — **esbuild**

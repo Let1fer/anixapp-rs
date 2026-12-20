@@ -60,7 +60,7 @@ dependencies = [
 
 [[package]]
 name = "anix-api"
-version = "0.1.0"
+version = "1.0.0"
 dependencies = [
  "reqwest 0.12.28",
  "serde",
@@ -74,7 +74,7 @@ dependencies = [
 
 [[package]]
 name = "anix-config"
-version = "0.1.0"
+version = "1.0.0"
 dependencies = [
  "serde",
  "serde_json",
@@ -86,7 +86,7 @@ dependencies = [
 
 [[package]]
 name = "anix-download"
-version = "0.1.0"
+version = "1.0.0"
 dependencies = [
  "anix-api",
  "anix-proxy",
@@ -108,7 +108,7 @@ dependencies = [
 
 [[package]]
 name = "anix-proxy"
-version = "0.1.0"
+version = "1.0.0"
 dependencies = [
  "axum",
  "image",
@@ -124,7 +124,7 @@ dependencies = [
 
 [[package]]
 name = "anix-resolve"
-version = "0.1.0"
+version = "1.0.0"
 dependencies = [
  "anix-api",
  "base64 0.22.1",
@@ -141,7 +141,7 @@ dependencies = [
 
 [[package]]
 name = "anixapp"
-version = "0.1.0"
+version = "1.0.0"
 dependencies = [
  "anix-api",
  "anix-config",

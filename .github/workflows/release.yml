@@ -1,0 +1,158 @@
+# Релиз по тегу v*: черновик GitHub Release с macOS (universal .dmg),
+# Windows (.exe NSIS и .msi) и Android (.apk, подписан ключом из секретов).
+# Перед тегом — локальный прогон scripts/smoke.sh: в CI его нет.
+name: release
+
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write
+
+env:
+  RELEASE_NOTES: |
+    Неофициальный клиент Anixart для macOS, Windows и Android.
+
+    ### Установка
+
+    **macOS** (Apple Silicon и Intel) — `AnixApp_*_universal.dmg`.
+    Приложение не подписано сертификатом Apple, поэтому macOS при первом запуске
+    скажет, что оно «повреждено» или «не может быть проверено». После переноса
+    в «Программы» снимите карантин в Терминале:
+
+    ```sh
+    xattr -cr /Applications/AnixApp.app
+    ```
+
+    Или: щёлкните по приложению правой кнопкой → «Открыть» → «Открыть»; если
+    кнопки нет — «Системные настройки» → «Конфиденциальность и безопасность» →
+    «Всё равно открыть».
+
+    **Windows** — `AnixApp_*_x64-setup.exe` (или `.msi`). Установщик не подписан:
+    SmartScreen покажет предупреждение — «Подробнее» → «Выполнить в любом случае».
+
+    **Android** — `AnixApp_*_android-arm64.apk` (Android 8+, arm64). Разрешите
+    установку из этого источника, когда система спросит.
+
+jobs:
+  create-release:
+    runs-on: ubuntu-latest
+    outputs:
+      id: ${{ steps.release.outputs.id }}
+    steps:
+      - id: release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          id=$(gh api repos/${{ github.repository }}/releases \
+            -f tag_name="$TAG" -f name="AnixApp ${TAG#v}" \
+            -F draft=true -f body="$RELEASE_NOTES" --jq .id)
+          echo "id=$id" >> "$GITHUB_OUTPUT"
+
+  desktop:
+    needs: create-release
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: macos-latest
+            args: --target universal-apple-darwin
+            targets: aarch64-apple-darwin,x86_64-apple-darwin,wasm32-unknown-unknown
+          - os: windows-latest
+            args: ''
+            targets: wasm32-unknown-unknown
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: ${{ matrix.targets }}
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: |
+            .
+            ui
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: taiki-e/install-action@v2
+        with:
+          tool: trunk@0.21.14
+      # Фронт собираем здесь, а не beforeBuildCommand: тот написан для sh,
+      # а на Windows Tauri запускает его через cmd.
+      - name: Фронт
+        shell: bash
+        run: |
+          pnpm --dir harness install --frozen-lockfile
+          pnpm --dir harness build
+          cd ui && trunk build --release
+      - uses: tauri-apps/tauri-action@v0
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        with:
+          releaseId: ${{ needs.create-release.outputs.id }}
+          tauriScript: npx --yes @tauri-apps/cli@2.9.6
+          args: ${{ matrix.args }} --config src-tauri/tauri.ci.conf.json
+
+  android:
+    needs: create-release
+    runs-on: ubuntu-latest
+    env:
+      NDK_VERSION: 26.3.11579264
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: aarch64-linux-android,wasm32-unknown-unknown
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: |
+            .
+            ui
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: taiki-e/install-action@v2
+        with:
+          tool: trunk@0.21.14,tauri-cli@2.9.6
+      - name: NDK
+        run: |
+          yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --install "ndk;$NDK_VERSION" > /dev/null
+          echo "NDK_HOME=$ANDROID_HOME/ndk/$NDK_VERSION" >> "$GITHUB_ENV"
+      - name: Ключ подписи
+        env:
+          KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+        run: |
+          echo "$KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/release.jks"
+          echo "ANDROID_KEYSTORE_PATH=$RUNNER_TEMP/release.jks" >> "$GITHUB_ENV"
+      - name: Сборка APK
+        env:
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: |
+          pnpm --dir harness install --frozen-lockfile
+          cargo tauri android build --target aarch64 --apk
+      - name: Проверка подписи и загрузка
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          apk=$(find src-tauri/gen/android/app/build/outputs/apk -name '*release*.apk' | head -1)
+          test -n "$apk"
+          "$ANDROID_HOME/build-tools/$(ls "$ANDROID_HOME/build-tools" | sort -V | tail -1)/apksigner" verify --print-certs "$apk" | grep -i 'SHA-256'
+          out="AnixApp_${TAG#v}_android-arm64.apk"
+          cp "$apk" "$out"
+          gh release upload "$TAG" "$out" --repo "${{ github.repository }}"
